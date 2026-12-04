@@ -8,6 +8,7 @@ admin.site.index_title = "Archive"
 
 urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
+    path("desk/", include("apps.notices.urls")),
     path("", include("apps.core.urls")),
 ]
 

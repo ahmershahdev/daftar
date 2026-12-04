@@ -7,9 +7,12 @@ dependencies = [
     "cryptography>=51",
     "django>=6.1,<6.2",
     "django-htmx>=1.29",
+    "django-tasks-db>=0.13.0",
     "gunicorn>=27.0.1",
+    "httpx>=0.29.0",
     "pillow>=13.0.0",
     "psycopg[binary]>=3.3",
+    "pypdfium2>=5.15.2",
     "redis>=8.2.0",
     "whitenoise[brotli]>=6.12",
 ]

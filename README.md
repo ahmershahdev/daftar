@@ -21,14 +21,14 @@ makes the text searchable in English, Urdu and Arabic.
 
 ## Status
 
-Foundation in place: design system, public pages, security layer, data model and admin. Next milestones are URL
-fetch and text extraction, search, translations, the public API and the review workflow.
+Reviewers can add a notice from a link or an upload on the desk (`/desk/`). Daftar validates and scans it,
+fingerprints it, links a Wayback snapshot and extracts its text in the background. Search comes next.
 
 | Milestone | State |
 | --- | --- |
 | Models, admin, security, design system | Done |
-| URL fetch, Wayback archiving, text extraction | Next |
-| Full-text search (English), trigram search (Urdu, Arabic) | Planned |
+| URL fetch, Wayback archiving, text extraction (PDF text and OCR) | Done |
+| Full-text search (English), trigram search (Urdu, Arabic) | Next |
 | Public notice pages and translations (RTL) | Planned |
 | JSON API, Atom feeds, CSV/JSON citation export | Planned |
 | Review workflow with edit history | Planned |
@@ -45,11 +45,13 @@ git clone https://github.com/ahmershahdev/daftar.git && cd daftar
 docker compose up -d db redis          # Postgres 18 and Redis on localhost
 uv sync
 uv run python manage.py migrate
+uv run python manage.py seed_issuers      # 7 countries, 25 issuing bodies
 uv run python manage.py createsuperuser
 uv run python manage.py runserver
 ```
 
-Open http://localhost:8000. Development settings disable the virus-scanner requirement; run
+Open http://localhost:8000 and sign in, then go to `/desk/`. Background tasks run inline in development; in
+production the `worker` service runs `manage.py db_worker`. Development settings disable the virus-scanner requirement; run
 `docker compose --profile full up -d clamav` to scan uploads locally.
 
 Tests and linting:
@@ -81,7 +83,8 @@ static/            css/app.css, js/app.js, self-hosted fonts, brand images
 | Uploads | Size limit, extension allow-list, magic-byte check, PDF active-content scan, image verification, ClamAV |
 | Race conditions | Unique SHA-256 constraint with idempotent ingest, optimistic locking on edits, atomic rate counters |
 | Encryption | HTTPS with HSTS preload; contact details encrypted at rest with rotating Fernet keys |
-| Rate limiting | Per-IP fixed windows in Redis; tighter limits on sign-in |
+| Rate limiting | Per-IP fixed windows in Redis; tighter limits on sign-in and ingest |
+| SSRF | Link fetching resolves DNS itself, refuses private and reserved addresses, connects to the checked IP, re-checks every redirect, caps size and type |
 | Headers | HSTS, COOP, CORP, Permissions-Policy, Referrer-Policy, `X-Frame-Options: DENY`, `nosniff` |
 
 Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).

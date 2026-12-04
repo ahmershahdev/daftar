@@ -182,6 +182,17 @@ function initPasswordToggles() {
   }
 }
 
+function initDropzones() {
+  for (const zone of document.querySelectorAll("[data-drop]")) {
+    const input = zone.querySelector("input[type=file]");
+    const text = zone.querySelector("[data-drop-text]");
+    const show = () => input.files[0] && (text.textContent = `${input.files[0].name} · ${(input.files[0].size / 1048576).toFixed(1)} MB`);
+    input.addEventListener("change", show);
+    for (const type of ["dragenter", "dragover"]) zone.addEventListener(type, () => zone.classList.add("is-over"));
+    for (const type of ["dragleave", "drop"]) zone.addEventListener(type, () => zone.classList.remove("is-over"));
+  }
+}
+
 function initYear() {
   for (const el of document.querySelectorAll("[data-year]")) el.textContent = String(new Date().getFullYear());
 }
@@ -195,4 +206,5 @@ initReveal();
 initSpecimen();
 initToTop();
 initPasswordToggles();
+initDropzones();
 initYear();

@@ -9,6 +9,9 @@ RUN DJANGO_SECRET_KEY=build FIELD_ENCRYPTION_KEYS=ZGV2LW9ubHktZmllbGQta2V5LWRvLW
     DJANGO_SETTINGS_MODULE=config.settings.prod .venv/bin/python manage.py collectstatic --noinput
 
 FROM python:3.14-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-urd tesseract-ocr-ara \
+    && rm -rf /var/lib/apt/lists/*
 RUN useradd --system --uid 10001 --no-create-home daftar
 WORKDIR /app
 COPY --from=build --chown=daftar /app /app

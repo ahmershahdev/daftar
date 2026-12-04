@@ -28,6 +28,6 @@ class SecurityHeadersMiddleware:
         response.headers.setdefault("Permissions-Policy", PERMISSIONS_POLICY)
         response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
         response.headers.setdefault("X-Permitted-Cross-Domain-Policies", "none")
-        if request.path.startswith(("/accounts/", f"/{settings.ADMIN_URL}")):
+        if request.path.startswith(("/accounts/", "/desk/", f"/{settings.ADMIN_URL}")):
             response.headers["Cache-Control"] = "no-store"
         return response

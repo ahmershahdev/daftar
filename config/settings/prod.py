@@ -1,5 +1,5 @@
 from .base import *  # noqa: F403
-from .base import env, env_bool
+from .base import env_bool
 
 DEBUG = False
 
@@ -12,5 +12,3 @@ SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_NAME = "__Host-sessionid"
 CSRF_COOKIE_NAME = "__Host-csrftoken"
-
-TASKS = {"default": {"BACKEND": env("DJANGO_TASKS_BACKEND", "django.tasks.backends.immediate.ImmediateBackend")}}

@@ -1,9 +1,17 @@
+from urllib.parse import unquote, urlsplit
+
+from django.conf import settings
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import IntegrityError, transaction
 from django.db.models import F
 
-from apps.core.security.uploads import sha256
+from apps.core.security import safe_http
+from apps.core.security.uploads import SafeUploadValidator, sha256, sniff
 
 from .models import Notice
+from .tasks import schedule_processing
+
+EXTENSION_FOR = {"application/pdf": "pdf", "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp"}
 
 
 class StaleEdit(Exception):
@@ -19,15 +27,33 @@ def ingest(upload, **fields):
     existing = Notice.objects.filter(sha256=digest).first()
     if existing:
         return existing, False
-    notice = Notice(sha256=digest, **fields)
+    upload.seek(0)
+    head = upload.read(16)
+    upload.seek(0)
+    notice = Notice(
+        sha256=digest, mime_type=sniff(head) or "", scan_result=getattr(upload, "scan_result", ""), **fields
+    )
     notice.document.save(upload.name, upload, save=False)
     try:
         with transaction.atomic():
             notice.save(force_insert=True)
+            schedule_processing(notice.pk)
     except IntegrityError:
         notice.document.delete(save=False)
         return Notice.objects.get(sha256=digest), False
     return notice, True
+
+
+def ingest_url(url, **fields):
+    """Fetch a public document, run the full upload checks on it, then ingest it."""
+    fetched = safe_http.fetch(url, allowed_types=settings.FETCH_ALLOWED_TYPES)
+    mime = sniff(fetched.content[:16])
+    if mime is None:
+        raise safe_http.FetchError("The link did not return a PDF or image.")
+    stem = unquote(urlsplit(fetched.url).path.rsplit("/", 1)[-1]).rsplit(".", 1)[0] or "notice"
+    upload = SimpleUploadedFile(f"{stem[:80]}.{EXTENSION_FOR[mime]}", fetched.content, content_type=mime)
+    SafeUploadValidator()(upload)
+    return ingest(upload, source_url=url, **fields)
 
 
 def update_notice(notice_id, expected_version, **changes):
@@ -39,3 +65,10 @@ def update_notice(notice_id, expected_version, **changes):
         if not updated:
             raise StaleEdit(notice_id)
     return Notice.objects.get(pk=notice_id)
+
+
+def reprocess(notice_id):
+    Notice.objects.filter(pk=notice_id).update(
+        archive_status=Notice.Job.PENDING, extraction_status=Notice.Job.PENDING, processing_error=""
+    )
+    schedule_processing(notice_id)

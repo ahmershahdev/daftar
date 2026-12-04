@@ -74,6 +74,7 @@ def robots_txt(request):
     lines = [
         "User-agent: *",
         "Disallow: /accounts/",
+        "Disallow: /desk/",
         "Disallow: /media/",
         "",
         f"Sitemap: {request.build_absolute_uri(reverse('core:sitemap'))}",

@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     "django.contrib.sitemaps",
     "django.contrib.postgres",
     "django_htmx",
+    "django_tasks_db",
     "apps.core",
     "apps.notices",
 ]
@@ -92,7 +93,7 @@ CACHES = {
     }
 }
 
-TASKS = {"default": {"BACKEND": "django.tasks.backends.immediate.ImmediateBackend"}}
+TASKS = {"default": {"BACKEND": "django_tasks_db.DatabaseBackend"}}
 
 # Argon2id first; the others stay only so legacy hashes can be verified and upgraded on login.
 PASSWORD_HASHERS = [
@@ -145,6 +146,14 @@ CLAMAV = {
 }
 
 FIELD_ENCRYPTION_KEYS = env_list("FIELD_ENCRYPTION_KEYS")
+
+FETCH_USER_AGENT = f"DaftarArchiver/0.1 (+{REPOSITORY_URL})"
+FETCH_ALLOWED_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp"]
+WAYBACK_ACCESS_KEY = env("WAYBACK_ACCESS_KEY", "")
+WAYBACK_SECRET_KEY = env("WAYBACK_SECRET_KEY", "")
+TESSERACT_CMD = env("TESSERACT_CMD", "tesseract")
+OCR_LANGUAGES = env("OCR_LANGUAGES", "eng+urd+ara")
+EXTRACT_MAX_PAGES = 60
 
 SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
 SESSION_COOKIE_HTTPONLY = True

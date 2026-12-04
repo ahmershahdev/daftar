@@ -65,6 +65,18 @@ class Notice(models.Model):
         PROVINCE = "province", _("One province or emirate")
         PUBLIC = "public", _("General public")
 
+    class Job(models.TextChoices):
+        PENDING = "pending", _("Pending")
+        RUNNING = "running", _("Running")
+        DONE = "done", _("Done")
+        FAILED = "failed", _("Failed")
+        SKIPPED = "skipped", _("Skipped")
+
+    class TextMethod(models.TextChoices):
+        PDF_TEXT = "pdf_text", _("Embedded PDF text")
+        OCR = "ocr", _("OCR")
+        NONE = "none", _("No text found")
+
     class Status(models.TextChoices):
         DRAFT = "draft", _("Draft")
         REVIEW = "review", _("In review")
@@ -84,7 +96,16 @@ class Notice(models.Model):
     wayback_url = models.URLField(max_length=1000, blank=True, validators=[https_only])
     document = models.FileField(upload_to=document_path, validators=[SafeUploadValidator()])
     sha256 = models.CharField(max_length=64, unique=True, validators=[sha256_hex], editable=False)
+    mime_type = models.CharField(max_length=40, blank=True, editable=False)
+    scan_result = models.CharField(
+        max_length=10, choices=[("clean", _("Clean")), ("skipped", _("Not scanned"))], blank=True, editable=False
+    )
     text = models.TextField(blank=True)
+    text_method = models.CharField(max_length=10, choices=TextMethod.choices, blank=True, editable=False)
+
+    archive_status = models.CharField(max_length=10, choices=Job.choices, default=Job.PENDING, editable=False)
+    extraction_status = models.CharField(max_length=10, choices=Job.choices, default=Job.PENDING, editable=False)
+    processing_error = models.TextField(blank=True, editable=False)
 
     submitter_contact = EncryptedTextField(blank=True, help_text=_("Stored encrypted; never shown publicly."))
 

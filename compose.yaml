@@ -44,6 +44,23 @@ services:
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
 
+  worker:
+    build: .
+    profiles: ["full"]
+    command: ["python", "manage.py", "db_worker", "--queue-name", "default"]
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      REDIS_URL: redis://redis:6379/0
+      CLAMAV_HOST: clamav
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: [media:/app/media]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
 volumes:
   pgdata:
   clamdb:

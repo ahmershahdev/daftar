@@ -101,6 +101,9 @@ class SafeUploadValidator:
                     _("Uploads are paused while the virus scanner is offline. Try again shortly.")
                 ) from exc
             signature = None
+            upload.scan_result = "skipped"
+        else:
+            upload.scan_result = "clean"
         if signature:
             log.warning("Rejected infected upload %r: %s", upload.name, signature)
             raise ValidationError(_("This file was flagged as malicious and was not stored."))
