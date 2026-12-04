@@ -1,0 +1,48 @@
+{% load i18n %}{% url 'core:home' as home_url %}{% url 'core:about' as about_url %}
+<header class="header" data-header>
+  <div class="wrap">
+    <div class="header__bar">
+      <a class="brand" href="{{ home_url }}" aria-label="{% translate 'Daftar home' %}">
+        {% include "partials/logo_mark.html" %}
+        <span class="brand__word">Daftar</span>
+        <span class="brand__ur" lang="ur" aria-hidden="true">دفتر</span>
+      </a>
+
+      <nav class="nav" data-nav aria-label="{% translate 'Primary' %}">
+        <span class="nav__blob" aria-hidden="true"></span>
+        <a href="{{ home_url }}"{% if request.path == home_url %} aria-current="page"{% endif %}>{% translate "Home" %}</a>
+        <a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>{% translate "About" %}</a>
+        <a href="{{ REPOSITORY_URL }}" rel="noopener">{% translate "Source" %}</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{% translate 'Dark theme' %}">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <mask id="moon-mask"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="moon-bite" cx="17" cy="7" r="6" fill="#000"/></mask>
+            <circle class="sun-core" cx="12" cy="12" r="4.5" fill="currentColor" stroke="none" mask="url(#moon-mask)"/>
+            <g class="sun-rays"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+          </svg>
+        </button>
+        {% if user.is_authenticated %}
+          <form class="header__signin" method="post" action="{% url 'core:logout' %}">{% csrf_token %}
+            {% include "partials/button.html" with label=_("Sign out") variant="ghost" size="sm" type="submit" %}
+          </form>
+        {% else %}
+          <span class="header__signin">{% url 'core:login' as login_url %}{% include "partials/button.html" with label=_("Sign in") href=login_url variant="ghost" size="sm" %}</span>
+        {% endif %}
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="drawer" aria-label="{% translate 'Menu' %}"><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="drawer__curtain" aria-hidden="true"></div>
+  <div class="drawer__curtain" aria-hidden="true"></div>
+  <nav class="drawer__inner" aria-label="{% translate 'Mobile' %}">
+    <a href="{{ home_url }}" data-i="0"><small>01</small>{% translate "Home" %}</a>
+    <a href="{{ about_url }}" data-i="1"><small>02</small>{% translate "About" %}</a>
+    <a href="{{ REPOSITORY_URL }}" rel="noopener" data-i="2"><small>03</small>{% translate "Source" %}</a>
+    {% if not user.is_authenticated %}<a href="{% url 'core:login' %}" data-i="3"><small>04</small>{% translate "Sign in" %}</a>{% endif %}
+  </nav>
+</div>

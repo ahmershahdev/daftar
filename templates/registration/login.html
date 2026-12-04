@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="auth wrap">
+  <div class="auth__card reveal">
+    {% include "partials/logo_mark.html" %}
+    <h1>{% translate "Reviewer sign-in" %}</h1>
+    <p>{% translate "For editors who review and publish notices." %}</p>
+
+    {% if form.non_field_errors %}
+      <ul class="errors" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">{% translate "Username" %}</label>
+        <input class="input" type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}"
+               value="{{ form.username.value|default_if_none:'' }}" autocomplete="username" autocapitalize="none"
+               spellcheck="false" maxlength="150" required{% if form.username.errors %} aria-invalid="true"{% endif %}>
+      </div>
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">{% translate "Password" %}</label>
+        <div class="field__control">
+          <input class="input" type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}"
+                 autocomplete="current-password" required{% if form.password.errors %} aria-invalid="true"{% endif %}>
+          <button class="eye" type="button" hidden data-reveal="{{ form.password.id_for_label }}" aria-pressed="false"
+                  aria-label="{% translate 'Show password' %}" data-label-show="{% translate 'Show password' %}" data-label-hide="{% translate 'Hide password' %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <g class="eye__open">
+                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </g>
+              <g class="eye__closed">
+                <path d="M3 11.5c2.4 3.2 5.5 4.8 9 4.8s6.6-1.6 9-4.8"/>
+                <path d="M6 15.2l-1.2 1.9M12 16.6v2.2M18 15.2l1.2 1.9"/>
+              </g>
+              <path class="eye__slash" d="M4 3.5l16 17"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      {% translate "Sign in" as signin %}
+      {% include "partials/button.html" with label=signin type="submit" block=True %}
+    </form>
+  </div>
+</div>
+{% endblock %}

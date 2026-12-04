@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="error-page wrap">
+  <span class="error-page__code">{% translate "Error" %} 429</span>
+  <h1>{% translate "Slow down a little." %}</h1>
+  <p>{% blocktranslate trimmed count s=retry_after|default:60 %}Too many requests from your connection. Try again in {{ s }} second.{% plural %}Too many requests from your connection. Try again in {{ s }} seconds.{% endblocktranslate %}</p>
+  <div>{% url 'core:home' as home_url %}{% translate "Back to the register" as back %}{% include "partials/button.html" with label=back href=home_url %}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <span class="hero__ur" lang="ur" aria-hidden="true">دفتر</span>
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow">{% translate "Pakistan & the Gulf · Official notices" %}</span>
+      <h1 class="hero__title" id="hero-title">
+        <span class="line"><span>{% translate "The official word," %}</span></span>
+        <span class="line"><span><em>{% translate "kept" %}</em> {% translate "and" %}</span></span>
+        <span class="line"><span>{% translate "verifiable." %}</span></span>
+      </h1>
+      <p class="hero__lede">{% blocktranslate trimmed %}
+        Holiday circulars, gazettes and central-bank notices are scattered PDFs that move or vanish.
+        Daftar keeps each one with its Wayback snapshot and SHA-256, and makes the text searchable.
+      {% endblocktranslate %}</p>
+      <div class="hero__ctas">
+        {% url 'core:about' as about_url %}
+        {% include "partials/button.html" with label=_("Why it matters") href=about_url magnetic=True %}
+        {% include "partials/button.html" with label=_("Follow on GitHub") href=REPOSITORY_URL variant="ghost" external=True magnetic=True %}
+      </div>
+      <p class="hero__meta">
+        <span><b>7</b> {% translate "countries planned" %}</span>
+        <span><b>3</b> {% translate "languages" %}</span>
+        <span><b>MIT</b> {% translate "open source" %}</span>
+      </p>
+    </div>
+
+    <figure class="specimen" aria-label="{% translate 'Illustration of an archived notice' %}">
+      <div class="doc" data-tilt>
+        <span class="doc__tag">{% translate "Specimen" %}</span>
+        <div class="doc__head"><span>Govt. Circular</span><span>No. 4-1/2026</span></div>
+        <p class="doc__title">{% translate "Public holiday on account of Eid ul-Fitr" %}</p>
+        <div class="doc__lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <dl>
+          <div class="doc__row"><dt>Issuer</dt><dd>Cabinet Division</dd></div>
+          <div class="doc__row"><dt>Scope</dt><dd>All government offices</dd></div>
+          <div class="doc__row"><dt>Archived</dt><dd>web.archive.org/web/2026…</dd></div>
+          <div class="doc__row"><dt>SHA-256</dt><dd>9f2c4e71…b8a0d3</dd></div>
+        </dl>
+        {% include "partials/logo_mark.html" with extra_class="doc__stamp" %}
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <span class="eyebrow reveal">{% translate "How it works" %}</span>
+        <h2 class="section__title reveal" id="how-title" data-i="1">{% translate "From a fragile link to a permanent record." %}</h2>
+      </div>
+      <p class="section__intro reveal" data-i="2">{% translate "Every notice goes through the same four steps before it appears in the register." %}</p>
+    </div>
+    <ol class="steps">
+      <li data-i="0"><h3>{% translate "Fetch" %}</h3><p>{% translate "Paste a URL or upload the file. It is checked for type, size and malware before anything is stored." %}</p></li>
+      <li data-i="1"><h3>{% translate "Archive" %}</h3><p>{% translate "A Wayback Machine snapshot is requested so the original source stays reachable." %}</p></li>
+      <li data-i="2"><h3>{% translate "Fingerprint" %}</h3><p>{% translate "The file's SHA-256 is recorded. The same file is never stored twice." %}</p></li>
+      <li data-i="3"><h3>{% translate "Catalogue" %}</h3><p>{% translate "Issuer, scope, dates and holidays are recorded, and amendments link to what they replace." %}</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="principles-title">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <span class="eyebrow reveal">{% translate "Principles" %}</span>
+        <h2 class="section__title reveal" id="principles-title" data-i="1">{% translate "Built to be trusted, not just found." %}</h2>
+      </div>
+    </div>
+    <div class="principles">
+      {% for name, text in principles %}
+        <article class="principle reveal" data-i="{{ forloop.counter0 }}">
+          <h3>{{ name }} <small>0{{ forloop.counter }}</small></h3>
+          <p>{{ text }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="coverage-title">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <span class="eyebrow reveal">{% translate "Coverage" %}</span>
+        <h2 class="section__title reveal" id="coverage-title" data-i="1">{% translate "Seven countries, one register." %}</h2>
+      </div>
+      <p class="section__intro reveal" data-i="2">{% translate "The issuers we plan to track first. Nothing is archived yet; this is the roadmap." %}</p>
+    </div>
+    <table class="ledger reveal">
+      <caption class="visually-hidden">{% translate "Planned countries and issuers" %}</caption>
+      <thead><tr><th scope="col">{% translate "Code" %}</th><th scope="col">{% translate "Country" %}</th><th scope="col">{% translate "Planned sources" %}</th></tr></thead>
+      <tbody>
+        {% for code, country, sources in coverage %}
+          <tr><td>{{ code }}</td><td>{{ country }}</td><td>{{ sources }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2 id="cta-title">{% translate "Help build the register." %}</h2>
+        <p>{% translate "Found a circular that should be kept? Open an issue with the link, or pick up a task on GitHub." %}</p>
+      </div>
+      {% with contrib=REPOSITORY_URL|add:"/blob/main/CONTRIBUTING.md" %}
+        {% include "partials/button.html" with label=_("Start contributing") href=contrib external=True magnetic=True %}
+      {% endwith %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<header class="page-head wrap">
+  <span class="eyebrow">{% translate "About" %}</span>
+  <h1>{% translate "Why official notices" %} <em>{% translate "need an archive." %}</em></h1>
+  <p>{% translate "A holiday is decided in a circular, announced in a press post and forgotten within a year. Daftar keeps the paper trail." %}</p>
+</header>
+<div class="wrap">
+  <article class="prose">
+    <h2 class="reveal">{% translate "The problem" %}</h2>
+    <p class="reveal">{% blocktranslate trimmed %}
+      Public holidays in Pakistan and the Gulf are set by cabinet and civil-service circulars, gazettes,
+      and central-bank and stock-exchange notices. They are published as scanned PDFs on ministry sites,
+      shared as images, and quietly replaced when dates change. Links break and amendments overwrite
+      the original.
+    {% endblocktranslate %}</p>
+    <h2 class="reveal">{% translate "What Daftar does" %}</h2>
+    <p class="reveal">{% blocktranslate trimmed %}
+      Each notice is stored with a <strong>Wayback Machine snapshot</strong> and a <strong>SHA-256 fingerprint</strong>,
+      so anyone can check that the file they hold is the one that was issued. Daftar records who issued it,
+      who it applies to and which holidays it decides, and links amendments to the notice they replace.
+    {% endblocktranslate %}</p>
+    <h2 class="reveal">{% translate "Who it is for" %}</h2>
+    <p class="reveal">{% blocktranslate trimmed %}
+      Journalists checking a date, HR and payroll teams planning closures, researchers studying how
+      holidays are decided, and developers who need a reliable public API.
+    {% endblocktranslate %}</p>
+    <h2 class="reveal">{% translate "Open by default" %}</h2>
+    <p class="reveal">{% blocktranslate trimmed %}
+      The code is MIT licensed and developed in public. Contributions of notices, translations and code are welcome.
+    {% endblocktranslate %}</p>
+    <div class="hero__ctas reveal">
+      {% with contrib=REPOSITORY_URL|add:"/blob/main/CONTRIBUTING.md" %}
+        {% include "partials/button.html" with label=_("Read the contributing guide") href=contrib external=True magnetic=True %}
+      {% endwith %}
+    </div>
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% if href %}<a class="btn{% if variant %} btn--{{ variant }}{% endif %}{% if size %} btn--{{ size }}{% endif %}{% if block %} btn--block{% endif %}" href="{{ href }}"{% if external %} rel="noopener"{% endif %}{% if magnetic %} data-magnetic{% endif %}>{% else %}<button class="btn{% if variant %} btn--{{ variant }}{% endif %}{% if size %} btn--{{ size }}{% endif %}{% if block %} btn--block{% endif %}" type="{{ type|default:'button' }}"{% if magnetic %} data-magnetic{% endif %}>{% endif %}
+  <span class="btn__label"><span>{{ label }}</span><span aria-hidden="true">{{ label }}</span></span>
+  <span class="btn__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+  </span>
+{% if href %}</a>{% else %}</button>{% endif %}

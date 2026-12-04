@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="error-page wrap">
+  <span class="error-page__code">{% translate "Error" %} 500</span>
+  <h1>{% translate "Something went wrong on our side." %}</h1>
+  <p>{% translate "The error has been logged. Please try again in a moment." %}</p>
+  <div>{% url 'core:home' as home_url %}{% translate "Back to the register" as back %}{% include "partials/button.html" with label=back href=home_url %}</div>
+</section>
+{% endblock %}
