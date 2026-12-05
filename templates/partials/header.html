@@ -31,6 +31,9 @@
           </svg>
         </button>
         {% if user.is_authenticated %}
+          <a class="header__account" href="{% url 'accounts:security' %}" aria-label="{% translate 'Account security' %}" title="{% translate 'Account security' %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </a>
           <form class="header__signin" method="post" action="{% url 'logout' %}">{% csrf_token %}
             {% include "partials/button.html" with label=_("Sign out") variant="ghost" size="sm" type="submit" %}
           </form>

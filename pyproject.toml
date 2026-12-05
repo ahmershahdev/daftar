@@ -15,6 +15,7 @@ dependencies = [
     "psycopg[binary]>=3.3",
     "pypdfium2>=5.15.2",
     "redis>=8.2.0",
+    "segno>=1.6",
     "whitenoise[brotli]>=6.12",
 ]
 

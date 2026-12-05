@@ -12,6 +12,7 @@ urlpatterns = [
     path("accounts/login/", views.LoginView.as_view(), name="login"),
     path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("accounts/google/login/", views.google_start, name="google_login"),
+    path("accounts/", include("apps.accounts.urls")),
     # Only Google's login and callback routes: allauth's sign-up, password and connection pages stay unrouted.
     path("accounts/", include(default_urlpatterns(GoogleProvider))),
     path("accounts/google/cancelled/", views.google_cancelled, name="socialaccount_login_cancelled"),

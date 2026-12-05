@@ -15,3 +15,9 @@ def client_ip(request):
         return str(ipaddress.ip_address(remote))
     except ValueError:
         return "unknown"
+
+
+def stored_ip(request):
+    """The client address for a database column, or None when it is not a valid address."""
+    ip = client_ip(request)
+    return None if ip == "unknown" else ip

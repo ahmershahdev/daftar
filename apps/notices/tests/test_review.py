@@ -224,3 +224,16 @@ def test_desk_edit_and_status_buttons(client, issuer, reviewer, publisher):
     )
     assert "Done: Publish." in response.content.decode()
     assert Notice.objects.get(pk=notice.pk).status == Notice.Status.PUBLISHED
+
+
+def test_review_actions_reach_the_audit_log(issuer, reviewer, publisher):
+    from apps.accounts.audit import verify_chain
+    from apps.accounts.models import AuditEvent
+
+    notice = draft(issuer, reviewer)
+    step(notice, "submit", reviewer)
+    step(notice, "publish", publisher)
+    events = AuditEvent.objects.filter(action__startswith="notice_").order_by("id")
+    actions = list(events.values_list("action", "actor_name"))
+    assert actions == [("notice_submitted", "rita"), ("notice_published", "paul")]
+    assert verify_chain()[0]

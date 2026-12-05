@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     "allauth.socialaccount.providers.google",
     "apps.core",
+    "apps.accounts",
     "apps.notices",
 ]
 
@@ -46,6 +47,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "apps.accounts.middleware.AccountSecurityMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     "apps.core.security.ratelimit.RateLimitMiddleware",
@@ -114,6 +116,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {"NAME": "apps.accounts.validators.CharacterVarietyValidator"},
 ]
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "core:home"
@@ -212,6 +215,12 @@ SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_AGE = 60 * 60 * 8
+SESSION_IDLE_TIMEOUT = int(env("SESSION_IDLE_TIMEOUT", str(60 * 30)))
+EMAIL_CODE_TTL = 10 * 60
+EMAIL_CODE_MAX_ATTEMPTS = 5
+TWO_FACTOR_MAX_ATTEMPTS = 5
+TWO_FACTOR_REQUIRED_FOR_STAFF = env("TWO_FACTOR_REQUIRED_FOR_STAFF", "true").lower() == "true"
+ADMINS = [("Daftar admin", address.strip()) for address in env("DJANGO_ADMINS", "").split(",") if address.strip()]
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
 CSRF_FAILURE_VIEW = "apps.core.views.csrf_failure"
@@ -247,6 +256,8 @@ REVIEW_REQUIRE_SECOND_PERSON = env_bool("REVIEW_REQUIRE_SECOND_PERSON", True)
 RATE_LIMITS = [
     {"prefix": "/accounts/login/", "methods": ["POST"], "limit": 5, "window": 300},
     {"prefix": f"/{ADMIN_URL}login/", "methods": ["POST"], "limit": 5, "window": 300},
+    {"prefix": "/accounts/password/", "methods": ["POST"], "limit": 10, "window": 900},
+    {"prefix": "/accounts/two-factor/", "methods": ["POST"], "limit": 10, "window": 300},
     {"prefix": "/", "methods": ["POST", "PUT", "PATCH", "DELETE"], "limit": 60, "window": 60},
     {"prefix": "/", "methods": ["GET", "HEAD"], "limit": 300, "window": 60},
 ]

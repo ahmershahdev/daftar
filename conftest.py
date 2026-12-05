@@ -1,5 +1,14 @@
 import pytest
+from django.core.cache import cache
 from django.utils import translation
+
+
+@pytest.fixture(autouse=True)
+def clean_cache():
+    # Rate-limit counters live in the cache; without this, one test's sign-ins count against the next.
+    cache.clear()
+    yield
+    cache.clear()
 
 
 @pytest.fixture(autouse=True)
