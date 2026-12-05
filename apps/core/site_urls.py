@@ -5,7 +5,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 from django.views.decorators.cache import cache_page
 
-from . import views
+from . import llms, views
 from .sitemaps import NoticeSitemap, StaticSitemap
 
 urlpatterns = [
@@ -17,6 +17,8 @@ urlpatterns = [
     path("accounts/google/cancelled/", views.google_cancelled, name="socialaccount_login_cancelled"),
     path("accounts/google/error/", views.google_cancelled, name="socialaccount_login_error"),
     path("robots.txt", views.robots_txt, name="robots"),
+    path("llms.txt", llms.llms_txt, name="llms"),
+    path("llms-full.txt", llms.llms_full_txt, name="llms_full"),
     path(".well-known/security.txt", views.security_txt, name="security_txt"),
     path(
         "sitemap.xml",
