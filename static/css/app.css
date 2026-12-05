@@ -732,7 +732,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
 .setup-steps li::marker { color: var(--seal); font-family: var(--mono); }
 .totp { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-block-start: 0.85rem; }
 .totp__qr { padding: 0.5rem; border-radius: 14px; background: #fff; box-shadow: var(--shadow); line-height: 0; }
-.totp__qr svg { inline-size: 10.5rem; block-size: auto; }
+.totp__qr { inline-size: 11.5rem; block-size: auto; }
 .totp__key { display: grid; gap: 0.3rem; min-inline-size: 0; }
 .totp__key span { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
 .totp__key code { font: 500 0.95rem/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; user-select: all; }

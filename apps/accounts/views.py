@@ -229,7 +229,7 @@ def two_factor_setup(request):
     context = {
         "meta": SETUP,
         "form": form,
-        "qr": totp.qr_svg(uri),
+        "qr": totp.qr_data_uri(uri),
         "secret": " ".join(device.secret[i : i + 4] for i in range(0, len(device.secret), 4)),
         "required": requires_two_factor(user),
         "next": request.GET.get("next", ""),

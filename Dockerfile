@@ -11,9 +11,13 @@ RUN DJANGO_SECRET_KEY="$(.venv/bin/python -c 'import secrets; print(secrets.toke
     DJANGO_SETTINGS_MODULE=config.settings.prod .venv/bin/python manage.py collectstatic --noinput
 
 FROM python:3.14-slim
+# The app runs from its own virtualenv, so the base image's pip (and the packages it vendors) is removed.
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-urd tesseract-ocr-ara \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall -y pip \
+    && rm -rf /usr/local/lib/python3.14/ensurepip
 RUN useradd --system --uid 10001 --no-create-home daftar
 WORKDIR /app
 COPY --from=build --chown=daftar /app /app

@@ -144,9 +144,9 @@ erDiagram
 
 ```sh
 git clone https://github.com/ahmershahdev/daftar.git && cd daftar
-docker compose up -d db redis          # Postgres 18 and Redis on localhost
 uv sync
 uv run python scripts/make_env.py        # writes .env with fresh secrets; add your own API keys
+docker compose up -d db redis          # Postgres 18 and Redis; Compose reads the password from .env
 uv run python manage.py migrate
 uv run python manage.py seed_issuers      # 7 countries, 25 issuing bodies
 uv run python manage.py createsuperuser

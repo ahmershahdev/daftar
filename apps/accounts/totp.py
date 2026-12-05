@@ -27,7 +27,8 @@ def new_secret():
 
 def _code(secret, step):
     key = base64.b32decode(secret + "=" * (-len(secret) % 8))
-    digest = hmac.new(key, struct.pack(">Q", step), hashlib.sha1).digest()
+    # RFC 6238 and every authenticator app use HMAC-SHA1; HMAC keeps it secure despite SHA-1's collision weakness.
+    digest = hmac.new(key, struct.pack(">Q", step), hashlib.sha1).digest()  # NOSONAR
     offset = digest[-1] & 0x0F
     value = struct.unpack(">I", digest[offset : offset + 4])[0] & 0x7FFFFFFF
     return f"{value % 10**DIGITS:0{DIGITS}d}"
@@ -68,12 +69,12 @@ def provisioning_uri(user, secret):
     return f"otpauth://totp/{label}?{query}"
 
 
-def qr_svg(uri):
+def qr_data_uri(uri):
     buffer = io.BytesIO()
     segno.make(uri, error="m").save(
         buffer, kind="svg", xmldecl=False, svgns=True, scale=5, border=2, dark="#181612", light="#ffffff"
     )
-    return buffer.getvalue().decode()
+    return "data:image/svg+xml;base64," + base64.b64encode(buffer.getvalue()).decode()
 
 
 def is_enabled(user):

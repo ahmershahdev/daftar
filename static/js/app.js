@@ -267,16 +267,17 @@ function initConnection() {
     delay = Math.min(delay * 1.5, 30000);
     timer = setTimeout(attempt, delay);
   };
+  const run = () => attempt().catch(() => setState("offline"));
   page.querySelector("[data-offline-retry]")?.addEventListener("click", () => {
     delay = 3000;
-    attempt();
+    run();
   });
-  addEventListener("online", attempt);
+  addEventListener("online", run);
   addEventListener("offline", () => {
     setState("offline");
-    attempt();
+    run();
   });
-  attempt();
+  run();
 }
 
 function initVerify() {
@@ -296,7 +297,8 @@ function initVerify() {
     status.textContent = "";
     form.requestSubmit();
   };
-  input.addEventListener("change", () => check(input.files[0]));
+  const run = (file) => check(file).catch(() => { status.textContent = ""; });
+  input.addEventListener("change", () => run(input.files[0]));
   for (const type of ["dragenter", "dragover"]) {
     zone.addEventListener(type, (event) => {
       event.preventDefault();
@@ -307,7 +309,7 @@ function initVerify() {
   zone.addEventListener("drop", (event) => {
     event.preventDefault();
     zone.classList.remove("is-over");
-    check(event.dataTransfer.files[0]);
+    run(event.dataTransfer.files[0]);
   });
 }
 

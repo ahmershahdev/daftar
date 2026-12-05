@@ -7,7 +7,7 @@
     <p>{% translate "Enter the email address on your account. We will send a 6-digit code that works once and expires in 10 minutes." %}</p>
     <form method="post" novalidate>
       {% csrf_token %}
-      {% include "accounts/_field.html" with field=form.email type="email" autocomplete="email" autofocus=True %}
+      {% include "accounts/_field.html" with field=form.email type="email" autocomplete="email" %}
       {% translate "Send code" as send %}{% include "partials/button.html" with label=send type="submit" full=True %}
     </form>
     <p class="auth__hint"><a href="{% url 'login' %}">{% translate "Back to sign in" %}</a></p>

@@ -8,7 +8,7 @@
     <form method="post" novalidate>
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ next }}">
-      {% include "accounts/_field.html" with field=form.code code=True autocomplete="one-time-code" autofocus=True %}
+      {% include "accounts/_field.html" with field=form.code code=True autocomplete="one-time-code" %}
       {% translate "Verify" as verify %}{% include "partials/button.html" with label=verify type="submit" full=True %}
     </form>
     <form class="auth__hint" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link-button" type="submit">{% translate "Cancel and sign out" %}</button></form>

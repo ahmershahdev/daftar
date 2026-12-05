@@ -1,6 +1,7 @@
 from django.apps import apps
 from django.core.management.base import BaseCommand
 from django.db import connection, transaction
+from psycopg import sql
 
 from apps.core.security import crypto
 from apps.core.security.fields import EncryptedTextField
@@ -20,12 +21,11 @@ class Command(BaseCommand):
     )
 
     def handle(self, *args, **options):
-        q = connection.ops.quote_name
         for table, pk, column in encrypted_columns():
             done = 0
-            # Table and column names come from model metadata and are quoted; values are bound parameters.
-            select = f"SELECT {q(pk)}, {q(column)} FROM {q(table)} WHERE {q(column)} <> ''"  # noqa: S608  # nosec B608
-            update = f"UPDATE {q(table)} SET {q(column)} = %s WHERE {q(pk)} = %s"  # noqa: S608  # nosec B608
+            names = {"table": sql.Identifier(table), "pk": sql.Identifier(pk), "column": sql.Identifier(column)}
+            select = sql.SQL("SELECT {pk}, {column} FROM {table} WHERE {column} <> ''").format(**names)
+            update = sql.SQL("UPDATE {table} SET {column} = %s WHERE {pk} = %s").format(**names)
             with transaction.atomic(), connection.cursor() as cursor:
                 cursor.execute(select)
                 for row_id, token in cursor.fetchall():

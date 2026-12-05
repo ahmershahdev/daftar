@@ -19,7 +19,7 @@ LOCAL = {
     "DJANGO_ADMIN_URL": "admin/",
     "SITE_URL": "http://localhost:8000",
     "TRUSTED_PROXY_COUNT": "0",
-    "POSTGRES_PASSWORD": "daftar-dev",
+    "POSTGRES_PASSWORD": secrets.token_urlsafe(24),
     "FIELD_ENCRYPTION_KEYS": Fernet.generate_key().decode(),
     "DEFAULT_FROM_EMAIL": "Daftar <noreply@localhost>",
     "REVIEW_REQUIRE_SECOND_PERSON": "false",

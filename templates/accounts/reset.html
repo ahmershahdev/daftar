@@ -8,7 +8,7 @@
     {% if form.non_field_errors %}<ul class="errors" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
     <form method="post" novalidate>
       {% csrf_token %}
-      {% include "accounts/_field.html" with field=form.code code=True autocomplete="one-time-code" autofocus=True %}
+      {% include "accounts/_field.html" with field=form.code code=True autocomplete="one-time-code" %}
       {% include "accounts/_field.html" with field=form.new_password1 type="password" autocomplete="new-password" %}
       {% include "accounts/_field.html" with field=form.new_password2 type="password" autocomplete="new-password" %}
       {% translate "Change password" as change %}{% include "partials/button.html" with label=change type="submit" full=True %}

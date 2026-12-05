@@ -10,7 +10,7 @@
       <li>
         {% translate "Scan this code, or enter the key by hand." %}
         <div class="totp">
-          <div class="totp__qr" role="img" aria-label="{% translate 'QR code for your authenticator app' %}">{{ qr|safe }}</div>
+          <img class="totp__qr" src="{{ qr }}" width="185" height="185" alt="{% translate 'QR code for your authenticator app' %}">
           <p class="totp__key"><span>{% translate "Key" %}</span><code>{{ secret }}</code></p>
         </div>
       </li>
