@@ -25,9 +25,14 @@ PASSWORD = os.environ.get("LOADTEST_STAFF_PASSWORD", "")
 STRESS = os.environ.get("STRESS") == "1"
 
 
-def people(n):
-    """Exactly n people in a normal run; under stress the same mix scales up by weight."""
-    return 0 if STRESS else n
+LIGHT = os.environ.get("LIGHT") == "1"
+
+
+def people(n, light=0):
+    """Exact head counts: 20 people normally, 5 with LIGHT=1; under stress the mix scales by weight."""
+    if STRESS:
+        return 0
+    return light if LIGHT else n
 
 
 def pdf(text):
@@ -80,7 +85,7 @@ class Person(HttpUser):
 class Visitor(Person):
     """Someone checking whether there is a holiday: home page, search, filters, one notice, the PDF."""
 
-    fixed_count = people(10)
+    fixed_count = people(10, 2)
     weight = 10
     wait_time = between(2, 8)
 
@@ -124,7 +129,7 @@ class Visitor(Person):
 class UrduVisitor(Visitor):
     """The same journeys in Urdu and Arabic, on a phone."""
 
-    fixed_count = people(3)
+    fixed_count = people(3, 1)
     weight = 3
 
     def on_start(self):
@@ -141,7 +146,7 @@ class UrduVisitor(Visitor):
 class Researcher(Person):
     """A journalist or developer using the API, feed, exports and citations."""
 
-    fixed_count = people(3)
+    fixed_count = people(3, 1)
     weight = 3
     wait_time = between(1, 5)
 
@@ -212,7 +217,7 @@ class Staff(Person):
 class Reviewer(Staff):
     """Archives new notices from PDFs and sends them for review."""
 
-    fixed_count = people(2)
+    fixed_count = people(2, 1)
     weight = 2
     username_prefix = "reviewer"
     _numbers = itertools.cycle(range(1, 4))
@@ -251,7 +256,7 @@ class Reviewer(Staff):
 class Publisher(Staff):
     """Publishes what reviewers sent, a different person from the author as the review rule requires."""
 
-    fixed_count = people(1)
+    fixed_count = people(1, 0)
     weight = 1
     username_prefix = "publisher"
     _numbers = itertools.cycle(range(1, 4))
@@ -266,7 +271,7 @@ class Publisher(Staff):
 class Abuser(Person):
     """Someone poking at the site: guessing passwords, odd URLs, oversized and hostile input."""
 
-    fixed_count = people(1)
+    fixed_count = people(1, 0)
     weight = 1
     wait_time = between(1, 3)
 

@@ -44,8 +44,8 @@ until docker compose exec -T lb wget -q --no-check-certificate -O /dev/null http
 
 mkdir -p results
 label="${variant}-${users}u${stress:+-stress}"
-docker compose --profile run run --rm -e STRESS="${stress:+1}" locust \
-  -f "${stress:+stress.py}${stress:-locustfile.py}" --host https://lb --headless \
+docker compose --profile run run --rm -e STRESS="${stress:+1}" -e LIGHT="$( [ "$users" = 5 ] && echo 1 )" locust \
+  -f "$( [ -n "$stress" ] && echo stress.py || echo locustfile.py )" --host https://lb --headless \
   $( [ -z "$stress" ] && echo "-u $users -r 4 -t $duration" ) \
   --csv "results/$label" --html "results/$label.html" --only-summary 2>&1 | tee "results/$label.log" | grep -E "SUMMARY|Aggregated|Error|error" || true
 docker stats --no-stream --format "{{.Name}} cpu={{.CPUPerc}} mem={{.MemUsage}}" | grep daftar-loadtest | tee -a "results/$label.log"
