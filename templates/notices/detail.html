@@ -12,7 +12,7 @@
     <section class="panel" aria-labelledby="processing-title">
       <h2 id="processing-title">{% translate "Processing" %}</h2>
       {% include "notices/_status.html" %}
-      {% if perms.notices.change_notice %}
+      {% if perms.notices.change_notice and not notice.is_public or perms.notices.publish_notice %}
         <form method="post" action="{% url 'notices:reprocess' notice.public_id %}">{% csrf_token %}
           {% translate "Run again" as again %}{% include "partials/button.html" with label=again type="submit" variant="ghost" size="sm" %}
         </form>
@@ -31,6 +31,51 @@
       {% translate "Download original" as dl %}{% include "partials/button.html" with label=dl href=doc_url size="sm" %}
     </section>
   </div>
+
+  <div class="desk__grid">
+    <section class="panel" aria-labelledby="review-title">
+      <h2 id="review-title">{% translate "Review" %}</h2>
+      <p class="review__state"><span class="chip chip--{{ notice.status }}">{{ notice.get_status_display }}</span>{% if notice.published_at %} <small class="mono">{% translate "first published" %} {{ notice.published_at|date:"Y-m-d H:i" }}</small>{% endif %}</p>
+      {% for key, t in actions %}
+        <form class="review__action" method="post" action="{% url 'notices:change_status' notice.public_id key %}">{% csrf_token %}
+          <input type="hidden" name="version" value="{{ notice.version }}">
+          {% if t.needs_note %}
+            <label class="visually-hidden" for="note-{{ key }}">{% translate "Reason" %}</label>
+            <textarea id="note-{{ key }}" name="note" rows="2" required placeholder="{% translate 'Reason (kept in the history)' %}"></textarea>
+          {% endif %}
+          {% include "partials/button.html" with label=t.label type="submit" variant="ghost" size="sm" %}
+        </form>
+      {% empty %}
+        <p class="review__none">{% translate "No status changes are available to you here." %}</p>
+      {% endfor %}
+      {% if perms.notices.change_notice and not notice.is_public or perms.notices.publish_notice %}
+        {% url 'notices:edit' notice.public_id as edit_url %}{% translate "Edit catalogue" as edit_label %}
+        {% include "partials/button.html" with label=edit_label href=edit_url size="sm" %}
+      {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="days-title">
+      <h2 id="days-title">{% translate "Holidays" %}</h2>
+      {% if holidays %}
+        <ul class="review__days">{% for h in holidays %}<li><span dir="auto">{{ h.name }}</span> <small class="mono">{{ h.starts_on|date:"Y-m-d" }} → {{ h.ends_on|date:"Y-m-d" }}</small></li>{% endfor %}</ul>
+      {% else %}
+        <p class="review__none">{% translate "No holidays recorded yet. Add them from the edit page." %}</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="history-title">
+    <h2 id="history-title">{% translate "History" %}</h2>
+    <ol class="history">
+      {% for r in revisions %}
+        <li>
+          <p class="history__head"><span class="chip chip--{{ r.action }}">{{ r.get_action_display }}</span> <span class="mono">v{{ r.version }} · {{ r.created_at|date:"Y-m-d H:i" }} · {{ r.editor_name|default:_("system") }}</span></p>
+          {% if r.note %}<p class="history__note" dir="auto">{{ r.note }}</p>{% endif %}
+          {% if r.changes %}<p class="history__fields mono">{{ r.changes|join:", " }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
 
   {% if notice.text %}
     <section class="panel" aria-labelledby="text-title">

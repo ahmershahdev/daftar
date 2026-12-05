@@ -6,6 +6,7 @@ import uuid
 from django.conf import settings
 from django.contrib.syndication.views import Feed
 from django.core.serializers.json import DjangoJSONEncoder
+from django.db.models import F
 from django.http import Http404, HttpResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils.feedgenerator import Atom1Feed
@@ -109,7 +110,7 @@ def export(request, fmt):
 class NoticeFeed(Feed):
     feed_type = Atom1Feed
     title = "Daftar: official holiday notices"
-    subtitle = "Newly archived holiday notices from Pakistan and the Gulf, each with its Wayback snapshot and SHA-256."
+    subtitle = "Newly published holiday notices from Pakistan and the Gulf, each with its Wayback snapshot and SHA-256."
     language = "en"
     author_name = "Daftar"
 
@@ -132,8 +133,8 @@ class NoticeFeed(Feed):
 
     def items(self, params):
         return (
-            matching(params, fields=(*EXPORT_FIELDS, "created_at", "updated_at"))
-            .order_by("-created_at", "-pk")
+            matching(params, fields=(*EXPORT_FIELDS, "published_at", "updated_at"))
+            .order_by(F("published_at").desc(nulls_last=True), "-pk")
             .prefetch_related("holidays")[:FEED_SIZE]
         )
 
@@ -159,7 +160,7 @@ class NoticeFeed(Feed):
     item_guid_is_permalink = False
 
     def item_pubdate(self, notice):
-        return notice.created_at
+        return notice.published_at
 
     def item_updateddate(self, notice):
         return notice.updated_at

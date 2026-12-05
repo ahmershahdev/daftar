@@ -2,6 +2,7 @@ import os
 
 os.environ.setdefault("DJANGO_SECRET_KEY", "dev-only-insecure-key-change-me-0123456789abcdef")
 os.environ.setdefault("CLAMAV_REQUIRED", "false")
+os.environ.setdefault("REVIEW_REQUIRE_SECOND_PERSON", "false")
 os.environ.setdefault("POSTGRES_PASSWORD", "daftar-dev")
 os.environ.setdefault("FIELD_ENCRYPTION_KEYS", "ZGV2LW9ubHktZmllbGQta2V5LWRvLW5vdC11c2UtISE=")
 

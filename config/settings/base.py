@@ -185,6 +185,9 @@ SECURE_CSP = {
 
 ADMIN_URL = env("DJANGO_ADMIN_URL", "admin/")
 
+# Four-eyes rule: whoever wrote or changed a version of a notice cannot be the one to publish it.
+REVIEW_REQUIRE_SECOND_PERSON = env_bool("REVIEW_REQUIRE_SECOND_PERSON", True)
+
 # Requests per window, keyed by client IP. Matched on path prefix, first match wins.
 RATE_LIMITS = [
     {"prefix": "/accounts/login/", "methods": ["POST"], "limit": 5, "window": 300},

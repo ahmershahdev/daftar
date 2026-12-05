@@ -59,6 +59,20 @@
     </section>
   </div>
 
+  {% if history %}
+    <section class="panel notice__cite" aria-labelledby="changes-title">
+      <h2 id="changes-title">{% translate "Change history" %}</h2>
+      <ol class="notice__history">
+        {% for h in history %}
+          <li>
+            <time datetime="{{ h.at|date:'c' }}">{{ h.at|date:"Y-m-d" }}</time><strong>{{ h.label }}</strong>{% if h.fields %} · {{ h.fields|join:", " }}{% endif %}
+            {% if h.note %}<p class="history__note" dir="auto">{{ h.note }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
   <section class="panel notice__cite" aria-labelledby="cite-title">
     <h2 id="cite-title">{% translate "Cite this notice" %}</h2>
     <p class="notice__citation" dir="ltr">{{ notice.issuer.name }} ({{ notice.issuer.country.name }}). ({{ notice.issued_on|date:"Y-m-d" }}). <em>{{ notice.title }}</em>{% if notice.reference_number %} (No. {{ notice.reference_number }}){% endif %}. Daftar. {{ SITE_URL }}{{ notice.get_absolute_url }}. SHA-256: <span class="mono">{{ notice.sha256 }}</span></p>

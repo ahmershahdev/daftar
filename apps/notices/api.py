@@ -12,6 +12,7 @@ from django.views.decorators.http import require_safe
 
 from apps.core.security.ratelimit import ratelimit
 
+from . import review
 from .forms import SearchForm
 from .models import Country, Holiday, Issuer, Notice
 from .search import search
@@ -120,7 +121,12 @@ def notice(request, public_id):
             "amended_by": [_link(a) for a in found.amendments.all()],
             "text": found.text or None,
             "text_method": found.text_method or None,
+            "published_at": found.published_at,
             "updated_at": found.updated_at,
+            "history": [
+                {"action": h["action"], "at": h["at"], "fields": h["fields"], "note": h["note"] or None}
+                for h in review.public_history(found)
+            ],
         }
     )
     return _json(data)

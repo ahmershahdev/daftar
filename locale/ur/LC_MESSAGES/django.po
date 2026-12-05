@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Daftar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:02+0000\n"
+"POT-Creation-Date: 2026-12-05 14:18+0000\n"
 "PO-Revision-Date: 2026-12-05 14:00+0000\n"
 "Last-Translator: Daftar contributors\n"
 "Language-Team: Daftar contributors <https://github.com/ahmershahdev/daftar/issues>\n"
@@ -209,7 +209,7 @@ msgstr "نوٹس کا لنک"
 msgid "Or upload the file"
 msgstr "یا فائل اپ لوڈ کریں"
 
-#: apps/notices/forms.py:23 templates/notices/desk.html:14
+#: apps/notices/forms.py:23 templates/notices/desk.html:19
 msgid "Title"
 msgstr "عنوان"
 
@@ -256,7 +256,7 @@ msgid "Eid ul-Fitr, عید الفطر, circular number…"
 msgstr "عید الفطر، Eid ul-Fitr، سرکلر نمبر…"
 
 #: apps/notices/forms.py:50 templates/core/home.html:95
-#: templates/notices/desk.html:14
+#: templates/notices/desk.html:19
 msgid "Country"
 msgstr "ملک"
 
@@ -272,11 +272,13 @@ msgstr "کوئی بھی جاری کنندہ"
 msgid "Anyone"
 msgstr "سب"
 
-#: apps/notices/forms.py:59 templates/notices/notice.html:23
+#: apps/notices/forms.py:59 apps/notices/forms.py:122
+#: templates/notices/notice.html:23
 msgid "From"
 msgstr "سے"
 
-#: apps/notices/forms.py:60 templates/notices/notice.html:23
+#: apps/notices/forms.py:60 apps/notices/forms.py:123
+#: templates/notices/notice.html:23
 msgid "To"
 msgstr "تک"
 
@@ -284,146 +286,311 @@ msgstr "تک"
 msgid "Sort"
 msgstr "ترتیب"
 
-#: apps/notices/forms.py:67
+#: apps/notices/forms.py:67 apps/notices/forms.py:128
 msgid "The end date is before the start date."
 msgstr "اختتامی تاریخ ابتدائی تاریخ سے پہلے ہے۔"
 
-#: apps/notices/models.py:18
+#: apps/notices/forms.py:76
+msgid "Amends notice (ID)"
+msgstr "ترمیم شدہ نوٹس (شناخت)"
+
+#: apps/notices/forms.py:78
+msgid "The ID from the public page of the notice this one changes."
+msgstr "اس نوٹس کی شناخت جسے یہ نوٹس بدلتا ہے، اس کے عوامی صفحے سے۔"
+
+#: apps/notices/forms.py:81
+msgid "Reason for the change"
+msgstr "تبدیلی کی وجہ"
+
+#: apps/notices/forms.py:108
+msgid "A notice cannot amend itself."
+msgstr "کوئی نوٹس خود میں ترمیم نہیں کر سکتا۔"
+
+#: apps/notices/forms.py:111
+msgid "No notice has this ID."
+msgstr "اس شناخت کا کوئی نوٹس نہیں۔"
+
+#: apps/notices/forms.py:121 templates/notices/notice.html:23
+msgid "Holiday"
+msgstr "تعطیل"
+
+#: apps/notices/models.py:19
 msgid "Must be a lowercase SHA-256 hex digest."
 msgstr "چھوٹے حروف میں SHA-256 ہیکس ڈائجسٹ ہونا چاہیے۔"
 
-#: apps/notices/models.py:33
+#: apps/notices/models.py:34
 msgid "ISO 3166-1 alpha-2"
 msgstr "ISO 3166-1 alpha-2"
 
-#: apps/notices/models.py:39
+#: apps/notices/models.py:40
 msgid "countries"
 msgstr "ممالک"
 
-#: apps/notices/models.py:47
+#: apps/notices/models.py:48
 msgid "Cabinet / Prime Minister's office"
 msgstr "کابینہ / وزیرِ اعظم آفس"
 
-#: apps/notices/models.py:48
+#: apps/notices/models.py:49
 msgid "Civil service / establishment"
 msgstr "سول سروس / اسٹیبلشمنٹ"
 
-#: apps/notices/models.py:49
+#: apps/notices/models.py:50
 msgid "Central bank"
 msgstr "مرکزی بینک"
 
-#: apps/notices/models.py:50 apps/notices/models.py:73
+#: apps/notices/models.py:51 apps/notices/models.py:74
 msgid "Stock exchange"
 msgstr "اسٹاک ایکسچینج"
 
-#: apps/notices/models.py:51
+#: apps/notices/models.py:52
 msgid "Ministry or department"
 msgstr "وزارت یا محکمہ"
 
-#: apps/notices/models.py:52
+#: apps/notices/models.py:53
 msgid "Provincial or emirate government"
 msgstr "صوبائی یا اماراتی حکومت"
 
-#: apps/notices/models.py:53
+#: apps/notices/models.py:54
 msgid "Other"
 msgstr "دیگر"
 
-#: apps/notices/models.py:71
+#: apps/notices/models.py:72
 msgid "All government offices"
 msgstr "تمام سرکاری دفاتر"
 
-#: apps/notices/models.py:72
+#: apps/notices/models.py:73
 msgid "Banks"
 msgstr "بینک"
 
-#: apps/notices/models.py:74
+#: apps/notices/models.py:75
 msgid "One ministry or department"
 msgstr "ایک وزارت یا محکمہ"
 
-#: apps/notices/models.py:75
+#: apps/notices/models.py:76
 msgid "One province or emirate"
 msgstr "ایک صوبہ یا امارت"
 
-#: apps/notices/models.py:76
+#: apps/notices/models.py:77
 msgid "General public"
 msgstr "عوام الناس"
 
-#: apps/notices/models.py:79
+#: apps/notices/models.py:80
 msgid "Pending"
 msgstr "زیرِ التوا"
 
-#: apps/notices/models.py:80
+#: apps/notices/models.py:81
 msgid "Running"
 msgstr "جاری"
 
-#: apps/notices/models.py:81
+#: apps/notices/models.py:82
 msgid "Done"
 msgstr "مکمل"
 
-#: apps/notices/models.py:82
+#: apps/notices/models.py:83
 msgid "Failed"
 msgstr "ناکام"
 
-#: apps/notices/models.py:83
+#: apps/notices/models.py:84
 msgid "Skipped"
 msgstr "چھوڑ دیا گیا"
 
-#: apps/notices/models.py:86
+#: apps/notices/models.py:87
 msgid "Embedded PDF text"
 msgstr "PDF میں موجود متن"
 
-#: apps/notices/models.py:87
+#: apps/notices/models.py:88
 msgid "OCR"
 msgstr "OCR"
 
-#: apps/notices/models.py:88
+#: apps/notices/models.py:89
 msgid "No text found"
 msgstr "کوئی متن نہیں ملا"
 
-#: apps/notices/models.py:91
+#: apps/notices/models.py:92
 msgid "Draft"
 msgstr "مسودہ"
 
-#: apps/notices/models.py:92
+#: apps/notices/models.py:93
 msgid "In review"
 msgstr "زیرِ جائزہ"
 
-#: apps/notices/models.py:93
+#: apps/notices/models.py:94 apps/notices/models.py:211
 msgid "Published"
 msgstr "شائع شدہ"
 
-#: apps/notices/models.py:94
+#: apps/notices/models.py:95 apps/notices/models.py:212
 msgid "Withdrawn"
 msgstr "واپس لیا گیا"
 
-#: apps/notices/models.py:111
+#: apps/notices/models.py:112
 msgid "Clean"
 msgstr "صاف"
 
-#: apps/notices/models.py:111
+#: apps/notices/models.py:112
 msgid "Not scanned"
 msgstr "اسکین نہیں ہوا"
 
-#: apps/notices/models.py:137
+#: apps/notices/models.py:138
 msgid "Stored encrypted; never shown publicly."
 msgstr "خفیہ کاری کے ساتھ محفوظ؛ کبھی عوامی طور پر ظاہر نہیں ہوتا۔"
 
-#: apps/notices/seo.py:27 apps/notices/views.py:28
-#: templates/partials/header.html:14 templates/partials/header.html:51
+#: apps/notices/models.py:207
+msgid "Added"
+msgstr "شامل کیا گیا"
+
+#: apps/notices/models.py:208
+msgid "Edited"
+msgstr "ترمیم کی گئی"
+
+#: apps/notices/models.py:209
+msgid "Sent for review"
+msgstr "جائزے کے لیے بھیجا گیا"
+
+#: apps/notices/models.py:210
+msgid "Sent back to draft"
+msgstr "مسودے میں واپس بھیجا گیا"
+
+#: apps/notices/models.py:213
+msgid "Restored"
+msgstr "بحال کیا گیا"
+
+#: apps/notices/review.py:19
+msgid "title"
+msgstr "عنوان"
+
+#: apps/notices/review.py:20
+msgid "issuer"
+msgstr "جاری کنندہ"
+
+#: apps/notices/review.py:21
+msgid "date issued"
+msgstr "تاریخِ اجرا"
+
+#: apps/notices/review.py:22
+msgid "scope"
+msgstr "دائرہ"
+
+#: apps/notices/review.py:23
+msgid "reference number"
+msgstr "حوالہ نمبر"
+
+#: apps/notices/review.py:24
+msgid "amended notice"
+msgstr "ترمیم شدہ نوٹس"
+
+#: apps/notices/review.py:25
+msgid "source link"
+msgstr "ماخذ کا لنک"
+
+#: apps/notices/review.py:26
+msgid "text"
+msgstr "متن"
+
+#: apps/notices/review.py:27
+msgid "holidays"
+msgstr "تعطیلات"
+
+#: apps/notices/review.py:46
+msgid "Send for review"
+msgstr "جائزے کے لیے بھیجیں"
+
+#: apps/notices/review.py:48
+msgid "Send back to draft"
+msgstr "مسودے میں واپس بھیجیں"
+
+#: apps/notices/review.py:50
+msgid "Publish"
+msgstr "شائع کریں"
+
+#: apps/notices/review.py:52
+msgid "Withdraw"
+msgstr "واپس لیں"
+
+#: apps/notices/review.py:55
+msgid "Restore"
+msgstr "بحال کریں"
+
+#: apps/notices/review.py:119
+msgid "Unknown action."
+msgstr "نامعلوم کارروائی۔"
+
+#: apps/notices/review.py:121 apps/notices/review.py:149
+msgid "You do not have permission to do that."
+msgstr "آپ کو اس کی اجازت نہیں۔"
+
+#: apps/notices/review.py:124
+msgid "Give a reason. It is kept in the notice's history."
+msgstr "وجہ لکھیں۔ یہ نوٹس کی تاریخ میں محفوظ رہتی ہے۔"
+
+#: apps/notices/review.py:128
+msgid "This notice is no longer in that state. Reload the page."
+msgstr "یہ نوٹس اب اس حالت میں نہیں ہے۔ صفحہ دوبارہ لوڈ کریں۔"
+
+#: apps/notices/review.py:134
+msgid "Wait until archiving and text extraction have finished."
+msgstr "آرکائیو اور متن نکالنے کا کام مکمل ہونے تک انتظار کریں۔"
+
+#: apps/notices/review.py:136
+msgid "Someone other than its authors must publish this version."
+msgstr "اس ورژن کو اس کے مصنفین کے علاوہ کوئی اور شائع کرے۔"
+
+#: apps/notices/review.py:169
+msgid "Only publishers can correct a public notice."
+msgstr "عوامی نوٹس کی تصحیح صرف ناشر کر سکتے ہیں۔"
+
+#: apps/notices/review.py:171
+msgid "Describe the correction. It is shown publicly on the notice's page."
+msgstr "تصحیح کی وضاحت کریں۔ یہ نوٹس کے صفحے پر عوامی طور پر دکھائی جاتی ہے۔"
+
+#: apps/notices/seo.py:27 apps/notices/views.py:30
+#: templates/notices/desk.html:7 templates/partials/header.html:14
+#: templates/partials/header.html:51
 msgid "Notices"
 msgstr "نوٹس"
 
-#: apps/notices/views.py:22
+#: apps/notices/views.py:24
 msgid "Search official holiday notices · Daftar"
 msgstr "سرکاری تعطیلاتی نوٹس تلاش کریں · دفتر"
 
-#: apps/notices/views.py:24
+#: apps/notices/views.py:26
 msgid ""
 "Search official holiday notices from Pakistan and the Gulf by issuer, "
 "country, scope and date, in English, Urdu and Arabic."
 msgstr ""
 "پاکستان اور خلیج کے سرکاری تعطیلاتی نوٹس جاری کنندہ، ملک، دائرۂ کار اور "
 "تاریخ کے لحاظ سے انگریزی، اردو اور عربی میں تلاش کریں۔"
+
+#: apps/notices/views.py:56
+msgid "All"
+msgstr "سب"
+
+#: apps/notices/views.py:132
+msgid ""
+"Someone else saved this notice while you were editing. Reload and try again."
+msgstr ""
+"آپ کی ترمیم کے دوران کسی اور نے یہ نوٹس محفوظ کر دیا۔ دوبارہ لوڈ کر کے پھر "
+"کوشش کریں۔"
+
+#: apps/notices/views.py:136
+msgid "Changes saved."
+msgstr "تبدیلیاں محفوظ ہو گئیں۔"
+
+#: apps/notices/views.py:136
+msgid "Nothing changed."
+msgstr "کچھ نہیں بدلا۔"
+
+#: apps/notices/views.py:150
+msgid "The request was incomplete. Reload and try again."
+msgstr "درخواست نامکمل تھی۔ دوبارہ لوڈ کر کے پھر کوشش کریں۔"
+
+#: apps/notices/views.py:155
+msgid "Someone else changed this notice first. Check it and try again."
+msgstr "کسی اور نے یہ نوٹس پہلے بدل دیا۔ اسے دیکھ کر دوبارہ کوشش کریں۔"
+
+#: apps/notices/views.py:159
+#, python-format
+msgid "Done: %(action)s."
+msgstr "ہو گیا: %(action)s۔"
 
 #: config/settings/base.py:118
 msgid "English"
@@ -449,7 +616,7 @@ msgstr "مواد پر جائیں"
 msgid "Breadcrumb"
 msgstr "راستہ"
 
-#: templates/base.html:75
+#: templates/base.html:80
 msgid "Back to top"
 msgstr "اوپر جائیں"
 
@@ -635,7 +802,7 @@ msgstr ""
 "URL چسپاں کریں یا فائل اپ لوڈ کریں۔ محفوظ کرنے سے پہلے اس کی قسم، سائز اور "
 "میلویئر کی جانچ ہوتی ہے۔"
 
-#: templates/core/home.html:58 templates/notices/desk.html:14
+#: templates/core/home.html:58 templates/notices/desk.html:19
 msgid "Archive"
 msgstr "آرکائیو"
 
@@ -656,7 +823,8 @@ msgid "The file's SHA-256 is recorded. The same file is never stored twice."
 msgstr ""
 "فائل کا SHA-256 درج کیا جاتا ہے۔ ایک ہی فائل کبھی دو بار محفوظ نہیں ہوتی۔"
 
-#: templates/core/home.html:60 templates/notices/new.html:29
+#: templates/core/home.html:60 templates/notices/edit.html:16
+#: templates/notices/new.html:29
 msgid "Catalogue"
 msgstr "اندراج"
 
@@ -855,28 +1023,33 @@ msgstr "متن کا حصول"
 msgid "characters"
 msgstr "حروف"
 
-#: templates/notices/desk.html:6 templates/notices/new.html:5
-#: templates/partials/header.html:17 templates/partials/header.html:54
+#: templates/notices/desk.html:6 templates/notices/edit.html:5
+#: templates/notices/new.html:5 templates/partials/header.html:17
+#: templates/partials/header.html:54
 msgid "Desk"
 msgstr "ڈیسک"
-
-#: templates/notices/desk.html:7
-msgid "Recent notices"
-msgstr "حالیہ نوٹس"
 
 #: templates/notices/desk.html:9 templates/notices/new.html:6
 msgid "Add a notice"
 msgstr "نوٹس شامل کریں"
 
-#: templates/notices/desk.html:13
-msgid "Most recently added notices"
-msgstr "تازہ ترین شامل کیے گئے نوٹس"
+#: templates/notices/desk.html:11
+msgid "Filter by status"
+msgstr "حیثیت کے لحاظ سے چھانٹیں"
 
-#: templates/notices/desk.html:14
+#: templates/notices/desk.html:18
+msgid "Most recently changed notices"
+msgstr "حال ہی میں بدلے گئے نوٹس"
+
+#: templates/notices/desk.html:19 templates/notices/detail.html:28
+msgid "Status"
+msgstr "حیثیت"
+
+#: templates/notices/desk.html:19 templates/notices/edit.html:48
 msgid "Text"
 msgstr "متن"
 
-#: templates/notices/desk.html:27
+#: templates/notices/desk.html:33
 msgid "Nothing in the register yet. Add the first notice."
 msgstr "رجسٹر ابھی خالی ہے۔ پہلا نوٹس شامل کریں۔"
 
@@ -915,10 +1088,6 @@ msgid "Uploaded file"
 msgstr "اپ لوڈ شدہ فائل"
 
 #: templates/notices/detail.html:28
-msgid "Status"
-msgstr "حیثیت"
-
-#: templates/notices/detail.html:28
 msgid "Public page"
 msgstr "عوامی صفحہ"
 
@@ -927,8 +1096,72 @@ msgid "Download original"
 msgstr "اصل فائل ڈاؤن لوڈ کریں"
 
 #: templates/notices/detail.html:37
+msgid "Review"
+msgstr "جائزہ"
+
+#: templates/notices/detail.html:38
+msgid "first published"
+msgstr "پہلی اشاعت"
+
+#: templates/notices/detail.html:43 templates/notices/edit.html:53
+msgid "Reason"
+msgstr "وجہ"
+
+#: templates/notices/detail.html:44
+msgid "Reason (kept in the history)"
+msgstr "وجہ (تاریخ میں محفوظ رہے گی)"
+
+#: templates/notices/detail.html:49
+msgid "No status changes are available to you here."
+msgstr "یہاں آپ کے لیے حیثیت کی کوئی تبدیلی دستیاب نہیں۔"
+
+#: templates/notices/detail.html:52 templates/notices/edit.html:6
+msgid "Edit catalogue"
+msgstr "فہرست میں ترمیم"
+
+#: templates/notices/detail.html:58 templates/notices/edit.html:33
+msgid "Holidays"
+msgstr "تعطیلات"
+
+#: templates/notices/detail.html:62
+msgid "No holidays recorded yet. Add them from the edit page."
+msgstr "ابھی کوئی تعطیل درج نہیں۔ ترمیم کے صفحے سے شامل کریں۔"
+
+#: templates/notices/detail.html:68
+msgid "History"
+msgstr "تاریخ"
+
+#: templates/notices/detail.html:72
+msgid "system"
+msgstr "سسٹم"
+
+#: templates/notices/detail.html:82
 msgid "Extracted text"
 msgstr "حاصل شدہ متن"
+
+#: templates/notices/edit.html:7
+msgid ""
+"This notice is public. Your change goes live at once and is listed, with "
+"your reason, in the notice's public history."
+msgstr ""
+"یہ نوٹس عوامی ہے۔ آپ کی تبدیلی فوراً نافذ ہو گی اور آپ کی وجہ کے ساتھ نوٹس "
+"کی عوامی تاریخ میں درج ہو گی۔"
+
+#: templates/notices/edit.html:7
+msgid "Changes are recorded in the notice's history."
+msgstr "تبدیلیاں نوٹس کی تاریخ میں درج ہوتی ہیں۔"
+
+#: templates/notices/edit.html:41
+msgid "Remove"
+msgstr "ہٹائیں"
+
+#: templates/notices/edit.html:44
+msgid "Save to get another empty row."
+msgstr "ایک اور خالی قطار کے لیے محفوظ کریں۔"
+
+#: templates/notices/edit.html:57
+msgid "Save changes"
+msgstr "تبدیلیاں محفوظ کریں"
 
 #: templates/notices/new.html:7
 msgid ""
@@ -967,10 +1200,6 @@ msgid "Holidays in this notice"
 msgstr "اس نوٹس میں تعطیلات"
 
 #: templates/notices/notice.html:23
-msgid "Holiday"
-msgstr "تعطیل"
-
-#: templates/notices/notice.html:23
 msgid "Days"
 msgstr "دن"
 
@@ -1002,15 +1231,19 @@ msgstr "فائل کی صورت میں جمع کیا گیا"
 msgid "To check your copy, compare its SHA-256 with the one above."
 msgstr "اپنی نقل جانچنے کے لیے اس کا SHA-256 اوپر والے سے ملائیں۔"
 
-#: templates/notices/notice.html:63
+#: templates/notices/notice.html:64
+msgid "Change history"
+msgstr "تبدیلیوں کی تاریخ"
+
+#: templates/notices/notice.html:77
 msgid "Cite this notice"
 msgstr "اس نوٹس کا حوالہ دیں"
 
-#: templates/notices/notice.html:74
+#: templates/notices/notice.html:88
 msgid "Text of the notice"
 msgstr "نوٹس کا متن"
 
-#: templates/notices/notice.html:75
+#: templates/notices/notice.html:89
 msgid ""
 "Read from the scanned file by OCR, so it may contain mistakes. The original "
 "file is the authority."
@@ -1018,7 +1251,7 @@ msgstr ""
 "یہ متن اسکین شدہ فائل سے OCR کے ذریعے پڑھا گیا ہے، اس لیے غلطیاں ممکن ہیں۔ "
 "اصل فائل ہی مستند ہے۔"
 
-#: templates/notices/notice.html:75
+#: templates/notices/notice.html:89
 msgid ""
 "Taken from the file's own text layer. The original file is the authority."
 msgstr "یہ متن فائل کی اپنی تحریری تہہ سے لیا گیا ہے۔ اصل فائل ہی مستند ہے۔"

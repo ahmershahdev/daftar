@@ -69,3 +69,77 @@ class SearchForm(forms.Form):
 
     def is_filtered(self):
         return any(v for k, v in self.cleaned_data.items() if k != "sort")
+
+
+class NoticeEditForm(forms.ModelForm):
+    amends_id = forms.UUIDField(
+        label=_("Amends notice (ID)"),
+        required=False,
+        help_text=_("The ID from the public page of the notice this one changes."),
+    )
+    note = forms.CharField(
+        label=_("Reason for the change"),
+        required=False,
+        max_length=1000,
+        widget=forms.Textarea(attrs={"rows": 2}),
+    )
+    version = forms.IntegerField(widget=forms.HiddenInput)
+
+    class Meta:
+        model = Notice
+        fields = ["title", "issuer", "issued_on", "scope", "reference_number", "source_url", "text"]
+        widgets = {
+            "issued_on": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "text": forms.Textarea(attrs={"rows": 12, "dir": "auto"}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["issuer"].queryset = Issuer.objects.select_related("country")
+        if self.instance.amends_id and not self.is_bound:
+            self.initial["amends_id"] = self.instance.amends.public_id
+        self.initial.setdefault("version", self.instance.version)
+
+    def clean_amends_id(self):
+        value = self.cleaned_data["amends_id"]
+        if value is None:
+            return None
+        if value == self.instance.public_id:
+            raise forms.ValidationError(_("A notice cannot amend itself."))
+        target = Notice.objects.filter(public_id=value).first()
+        if target is None:
+            raise forms.ValidationError(_("No notice has this ID."))
+        return target
+
+    def changes(self):
+        data = {name: self.cleaned_data[name] for name in self.Meta.fields}
+        data["amends"] = self.cleaned_data["amends_id"]
+        return data
+
+
+class HolidayForm(forms.Form):
+    name = forms.CharField(label=_("Holiday"), max_length=200)
+    starts_on = forms.DateField(label=_("From"), widget=forms.DateInput(attrs={"type": "date"}))
+    ends_on = forms.DateField(label=_("To"), widget=forms.DateInput(attrs={"type": "date"}))
+
+    def clean(self):
+        data = super().clean()
+        if data.get("starts_on") and data.get("ends_on") and data["ends_on"] < data["starts_on"]:
+            self.add_error("ends_on", _("The end date is before the start date."))
+        return data
+
+
+HolidayFormSet = forms.formset_factory(HolidayForm, extra=1, can_delete=True, max_num=60, validate_max=True)
+
+
+def holidays_from(formset):
+    return [
+        {k: f.cleaned_data[k] for k in ("name", "starts_on", "ends_on")}
+        for f in formset.forms
+        if f.cleaned_data and not f.cleaned_data.get("DELETE")
+    ]
+
+
+class TransitionForm(forms.Form):
+    version = forms.IntegerField(widget=forms.HiddenInput)
+    note = forms.CharField(required=False, max_length=1000, widget=forms.Textarea(attrs={"rows": 2}))

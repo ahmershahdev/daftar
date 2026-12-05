@@ -22,7 +22,8 @@ makes the text searchable in English, Urdu and Arabic.
 ## Status
 
 Reviewers can add a notice from a link or an upload on the desk (`/desk/`). Daftar validates and scans it,
-fingerprints it, links a Wayback snapshot and extracts its text in the background. Published notices are
+fingerprints it, links a Wayback snapshot and extracts its text in the background. A second person reviews and
+publishes it, and every change is kept in its history. Published notices are
 searchable at `/notices/` in English, Urdu and Arabic, each with its own page, and are available through a JSON API,
 an Atom feed, CSV and JSON exports, and citation files.
 
@@ -35,7 +36,7 @@ an Atom feed, CSV and JSON exports, and citation files.
 | Translations (Urdu, Arabic, right-to-left) | Done |
 | JSON API | Done |
 | Atom feeds, CSV export, citations | Done |
-| Review workflow with edit history | Next |
+| Review workflow with edit history | Done |
 
 ## Stack
 
@@ -95,13 +96,31 @@ Errors are JSON as well: `{"error": "...", "fields": {...}}` with status 400 or 
 - **Citations:** every notice page offers BibTeX (`/notices/<id>/cite.bib`) and CSL-JSON (`/notices/<id>/cite.json`)
   for Zotero and other reference managers. Both include the SHA-256.
 
+## Review workflow
+
+Every notice moves through **draft → in review → published**, and can later be **withdrawn** and **restored**.
+
+| Role | Django permissions | Can |
+| --- | --- | --- |
+| Reviewer | `add_notice`, `change_notice` | Add notices, edit drafts and notices in review, send them for review |
+| Publisher | the above and `publish_notice` | Publish, send back to draft, withdraw, restore, correct public notices |
+
+- **Four-eyes rule:** whoever added or edited a version cannot publish it. `REVIEW_REQUIRE_SECOND_PERSON=false`
+  turns this off for one-person archives; development settings turn it off by default.
+- **History:** each change is a `Revision` row with the editor, a field-by-field diff and a note. A database trigger
+  rejects any update or delete, so the history cannot be rewritten, even from the Django shell.
+- **Public corrections:** correcting a published notice needs a reason. The notice page and the API show the dates,
+  the fields that changed and the reason, without editors' names.
+- Sending back, withdrawing and restoring need a reason. Edits use optimistic locking, so two people saving at once
+  cannot overwrite each other. The Django admin is read-only for notices so that nothing skips the history.
+
 ## Project layout
 
 ```
 config/            settings (base, dev, test, prod), URLs, WSGI/ASGI
 apps/core/         pages, SEO helpers, sitemap, error views
 apps/core/security rate limiting, headers, upload scanning, field encryption
-apps/notices/      Country, Issuer, Notice, Holiday models, ingest services, admin
+apps/notices/      Country, Issuer, Notice, Holiday, Revision models, ingest and review services, API, feeds
 templates/         base layout, partials (header, footer, button, logo), pages
 static/            css/app.css, js/app.js, self-hosted fonts, brand images
 ```
@@ -115,7 +134,8 @@ static/            css/app.css, js/app.js, self-hosted fonts, brand images
 | XSS | Strict CSP with per-request nonces and `strict-dynamic`, no inline styles or `unsafe-*` |
 | SQL injection | ORM with bound parameters only; ruff's `S608` rule flags string-built SQL |
 | Uploads | Size limit, extension allow-list, magic-byte check, PDF active-content scan, image verification, ClamAV |
-| Race conditions | Unique SHA-256 constraint with idempotent ingest, optimistic locking on edits, atomic rate counters |
+| Race conditions | Unique SHA-256 constraint with idempotent ingest, optimistic locking and row locks on edits, atomic rate counters |
+| Audit trail | Append-only revision history enforced by a database trigger; publishing needs a second person |
 | Encryption | HTTPS with HSTS preload; contact details encrypted at rest with rotating Fernet keys |
 | Rate limiting | Per-IP fixed windows in Redis; tighter limits on sign-in and ingest |
 | SSRF | Link fetching resolves DNS itself, refuses private and reserved addresses, connects to the checked IP, re-checks every redirect, caps size and type |
