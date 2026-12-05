@@ -1,7 +1,10 @@
+from dataclasses import replace
+
 from django.contrib.auth.decorators import permission_required
 from django.core.exceptions import ValidationError
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.cache import patch_vary_headers
 from django.views.decorators.http import require_POST, require_safe
 
 from apps.core.security.ratelimit import ratelimit
@@ -9,8 +12,19 @@ from apps.core.security.safe_http import FetchError
 from apps.core.seo import Meta
 
 from . import services
-from .forms import IngestForm
+from .forms import IngestForm, SearchForm
 from .models import Notice
+from .search import search
+
+REGISTER = Meta(
+    title="Search official holiday notices · Daftar",
+    description=(
+        "Search official holiday notices from Pakistan and the Gulf by issuer, country, scope and date, "
+        "in English, Urdu and Arabic."
+    ),
+    path="/notices/",
+    breadcrumbs=(("Notices", "/notices/"),),
+)
 
 can_add = permission_required("notices.add_notice", raise_exception=True)
 can_change = permission_required("notices.change_notice", raise_exception=True)
@@ -29,7 +43,11 @@ def _meta(title, path, crumbs=()):
 @require_safe
 @can_add
 def desk(request):
-    notices = Notice.objects.select_related("issuer__country").order_by("-created_at")[:50]
+    notices = (
+        Notice.objects.select_related("issuer__country")
+        .defer("text", "search_vector", "search_folded")
+        .order_by("-created_at")[:50]
+    )
     return render(request, "notices/desk.html", {"meta": _meta("Desk · Daftar", "/desk/"), "notices": notices})
 
 
@@ -90,4 +108,29 @@ def document(request, public_id):
     )
     # Even if a browser renders it inline, the file cannot run script or reach the site's origin.
     response.headers["Content-Security-Policy"] = "sandbox; default-src 'none'"
+    return response
+
+
+@require_safe
+@ratelimit("search", limit=60, window=60, methods=("GET", "HEAD"))
+def register(request):
+    form = SearchForm(request.GET)
+    cursor = request.GET.get("cursor")
+    page = search(form.cleaned_data, cursor) if form.is_valid() else None
+    # Result pages are endless permutations of the same records; only the plain register is worth indexing.
+    meta = (
+        REGISTER
+        if form.is_valid() and not form.is_filtered() and not cursor
+        else replace(REGISTER, robots="noindex, follow")
+    )
+
+    if request.htmx and cursor:
+        template = "notices/_page.html"
+    elif request.htmx:
+        template = "notices/_results.html"
+    else:
+        template = "notices/register.html"
+    context = {"meta": meta, "form": form, "page": page, "cursor": cursor}
+    response = render(request, template, context, status=400 if form.errors else 200)
+    patch_vary_headers(response, ["HX-Request"])
     return response

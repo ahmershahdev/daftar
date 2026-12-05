@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="wrap desk register">
+  <header class="desk__head">
+    <span class="eyebrow">{% translate "Register" %}</span>
+    <h1>{% translate "Search the notices" %}</h1>
+    <p>{% translate "Every published notice, with its archived copy. Search in English, Urdu or Arabic, then narrow by country, issuer, scope or date." %}</p>
+  </header>
+
+  {% url 'register' as register_url %}
+  <form class="panel search" method="get" action="{{ register_url }}" role="search" novalidate
+        hx-get="{{ register_url }}" hx-target="#results" hx-push-url="true" hx-sync="this:replace"
+        hx-trigger="submit, change, keyup changed delay:400ms from:#{{ form.q.id_for_label }}">
+    <div class="search__query">
+      {% include "notices/_field.html" with field=form.q plain=True %}
+      {% translate "Search" as search_label %}{% include "partials/button.html" with label=search_label type="submit" %}
+    </div>
+    <fieldset class="search__filters">
+      <legend class="visually-hidden">{% translate "Filters" %}</legend>
+      {% include "notices/_field.html" with field=form.country plain=True %}
+      {% include "notices/_field.html" with field=form.issuer plain=True %}
+      {% include "notices/_field.html" with field=form.scope plain=True %}
+      {% include "notices/_field.html" with field=form.issued_from plain=True %}
+      {% include "notices/_field.html" with field=form.issued_to plain=True %}
+      {% include "notices/_field.html" with field=form.sort plain=True %}
+    </fieldset>
+  </form>
+
+  <p class="results__status" id="results-status" role="status">{% include "notices/_results_status.html" %}</p>
+  <div id="results">{% include "notices/_results.html" %}</div>
+</div>
+{% endblock %}

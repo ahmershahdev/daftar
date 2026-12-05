@@ -28,8 +28,8 @@ fingerprints it, links a Wayback snapshot and extracts its text in the backgroun
 | --- | --- |
 | Models, admin, security, design system | Done |
 | URL fetch, Wayback archiving, text extraction (PDF text and OCR) | Done |
-| Full-text search (English), trigram search (Urdu, Arabic) | Next |
-| Public notice pages and translations (RTL) | Planned |
+| Full-text search (English), trigram search (Urdu, Arabic) | Done |
+| Public notice pages and translations (RTL) | Next |
 | JSON API, Atom feeds, CSV/JSON citation export | Planned |
 | Review workflow with edit history | Planned |
 
@@ -50,7 +50,7 @@ uv run python manage.py createsuperuser
 uv run python manage.py runserver
 ```
 
-Open http://localhost:8000 and sign in, then go to `/desk/`. Background tasks run inline in development; in
+Open http://localhost:8000 and sign in, then go to `/desk/`. Published notices are searchable at `/notices/`. Background tasks run inline in development; in
 production the `worker` service runs `manage.py db_worker`. Development settings disable the virus-scanner requirement; run
 `docker compose --profile full up -d clamav` to scan uploads locally.
 
