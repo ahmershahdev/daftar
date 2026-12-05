@@ -1,0 +1,10 @@
+{% load i18n %}{% if request.htmx %}<p id="results-status" hx-swap-oob="innerHTML">{% include "notices/_results_status.html" %}</p>{% endif %}
+{% if page.notices %}
+  <ol class="results" id="results-list">{% include "notices/_rows.html" %}</ol>
+  {% include "notices/_more.html" %}
+{% elif page %}
+  <div class="panel empty">
+    {% if form.is_filtered %}<p>{% translate "Nothing matches that search. Try fewer words or remove a filter." %}</p>
+    {% else %}<p>{% translate "No notices have been published yet." %}</p>{% endif %}
+  </div>
+{% endif %}

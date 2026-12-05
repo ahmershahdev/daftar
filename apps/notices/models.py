@@ -1,15 +1,24 @@
 import uuid
 
+from django.contrib.postgres.indexes import GinIndex, OpClass
+from django.contrib.postgres.search import SearchVector, SearchVectorField
 from django.core.validators import RegexValidator, URLValidator
 from django.db import models
-from django.db.models import F, Q
+from django.db.models import F, Func, Q, Value
+from django.db.models.functions import Concat, Left, Lower
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.security.fields import EncryptedTextField
 from apps.core.security.uploads import SafeUploadValidator
 
+from .textfold import FOLD_FROM, FOLD_TO
+
 https_only = URLValidator(schemes=["https", "http"])
 sha256_hex = RegexValidator(r"^[0-9a-f]{64}$", _("Must be a lowercase SHA-256 hex digest."))
+
+
+# A tsvector cannot exceed 1 MB, and an over-long OCR dump would make the whole row fail to save.
+SEARCH_TEXT_CHARS = 200_000
 
 
 def document_path(instance, filename):
@@ -107,6 +116,23 @@ class Notice(models.Model):
     extraction_status = models.CharField(max_length=10, choices=Job.choices, default=Job.PENDING, editable=False)
     processing_error = models.TextField(blank=True, editable=False)
 
+    search_vector = models.GeneratedField(
+        expression=SearchVector("title", "reference_number", weight="A", config="english")
+        + SearchVector(Left("text", SEARCH_TEXT_CHARS), weight="B", config="english"),
+        output_field=SearchVectorField(),
+        db_persist=True,
+    )
+    search_folded = models.GeneratedField(
+        expression=Func(
+            Lower(Concat("title", Value(" "), "reference_number", Value(" "), Left("text", SEARCH_TEXT_CHARS))),
+            Value(FOLD_FROM),
+            Value(FOLD_TO),
+            function="translate",
+        ),
+        output_field=models.TextField(),
+        db_persist=True,
+    )
+
     submitter_contact = EncryptedTextField(blank=True, help_text=_("Stored encrypted; never shown publicly."))
 
     # Incremented on every save; see services.update_notice for the compare-and-swap.
@@ -116,7 +142,12 @@ class Notice(models.Model):
 
     class Meta:
         ordering = ["-issued_on", "-id"]
-        indexes = [models.Index(fields=["issuer", "-issued_on"]), models.Index(fields=["status", "-issued_on"])]
+        indexes = [
+            models.Index(fields=["issuer", "-issued_on"]),
+            models.Index(fields=["status", "-issued_on"]),
+            GinIndex(fields=["search_vector"], name="notice_search_vector"),
+            GinIndex(OpClass("search_folded", name="gin_trgm_ops"), name="notice_search_folded_trgm"),
+        ]
         constraints = [
             models.CheckConstraint(condition=~Q(amends=F("id")), name="notice_cannot_amend_itself"),
         ]

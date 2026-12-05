@@ -1,0 +1,13 @@
+{% load i18n %}{% for n in page.notices %}
+  <li class="result">
+    <p class="result__meta"><abbr title="{{ n.issuer.country.name }}">{{ n.issuer.country.code }}</abbr><span>{{ n.issuer.name }}</span><time datetime="{{ n.issued_on|date:'Y-m-d' }}">{{ n.issued_on|date:"j M Y" }}</time></p>
+    <h2 class="result__title" dir="auto">{{ n.title }}</h2>
+    {% if n.snippet %}<p class="result__snippet" dir="auto">{{ n.snippet }}</p>{% endif %}
+    <p class="result__foot">
+      <span>{{ n.get_scope_display }}</span>
+      {% if n.reference_number %}<span class="mono">{{ n.reference_number }}</span>{% endif %}
+      {% if n.archive_link %}<a class="link-u" href="{{ n.archive_link }}" rel="noopener noreferrer nofollow">{% translate "Archived copy" %}</a>{% endif %}
+      {% if n.source_link %}<a class="link-u" href="{{ n.source_link }}" rel="noopener noreferrer nofollow">{% translate "Original source" %}</a>{% endif %}
+    </p>
+  </li>
+{% endfor %}

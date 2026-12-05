@@ -522,3 +522,26 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
 .notice-banner { margin-block-end: 1.5rem; padding: 0.9rem 1.1rem; border-radius: 12px; background: var(--seal-soft); color: var(--seal); font-size: var(--step--1); }
 .ledger small { color: var(--ink-3); }
 @media (max-width: 720px) { .desk__grid, .form__row { grid-template-columns: 1fr; } }
+
+/* ---------- Register ---------- */
+.search { display: grid; gap: 1.25rem; margin-block-end: 1.5rem; }
+.search__query { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.75rem; }
+.search__query .field label { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.search__query input[type="search"] { block-size: 3.6rem; font-size: var(--step-1); }
+.search__filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; border: 0; margin: 0; padding: 0; }
+.results__status { margin-block: 0 1rem; font: 500 var(--step--1)/1.4 var(--mono); color: var(--ink-3); }
+.results { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--rule); }
+.result { display: grid; gap: 0.55rem; padding-block: 1.5rem; border-block-end: 1px solid var(--rule); }
+.result__meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin: 0; font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+.result__meta abbr { text-decoration: none; color: var(--seal); }
+.result__title { font-size: var(--step-2); }
+.result__snippet { margin: 0; max-inline-size: 52rem; color: var(--ink-2); unicode-bidi: plaintext; }
+.result__snippet mark { background: var(--seal-soft); color: var(--ink); border-radius: 3px; padding-inline: 0.15em; }
+.result__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; margin: 0; font-size: var(--step--1); color: var(--ink-2); }
+.more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; padding-block: 2rem; }
+.more:empty { display: none; }
+.search.htmx-request ~ #results { opacity: 0.55; transition: opacity 0.2s var(--ease-out); }
+@media (max-width: 720px) {
+  .search__query { grid-template-columns: 1fr; }
+  .search__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.core.security.uploads import SafeUploadValidator
 
-from .models import Issuer, Notice
+from .models import Country, Issuer, Notice
 
 
 class IngestForm(forms.Form):
@@ -35,3 +35,37 @@ class IngestForm(forms.Form):
     def catalogue_fields(self):
         keys = ("title", "issuer", "issued_on", "scope", "reference_number")
         return {k: self.cleaned_data[k] for k in keys}
+
+
+class SearchForm(forms.Form):
+    SORTS = [("relevance", _("Best match")), ("newest", _("Newest first")), ("oldest", _("Oldest first"))]
+
+    q = forms.CharField(
+        label=_("Search"),
+        required=False,
+        max_length=200,
+        widget=forms.SearchInput(attrs={"placeholder": _("Eid ul-Fitr, عید الفطر, circular number…"), "dir": "auto"}),
+    )
+    country = forms.ModelChoiceField(
+        label=_("Country"), queryset=Country.objects.all(), required=False, empty_label=_("All countries")
+    )
+    issuer = forms.ModelChoiceField(
+        label=_("Issued by"),
+        queryset=Issuer.objects.select_related("country"),
+        required=False,
+        empty_label=_("Any issuer"),
+    )
+    scope = forms.ChoiceField(label=_("Applies to"), choices=[("", _("Anyone")), *Notice.Scope.choices], required=False)
+    issued_from = forms.DateField(label=_("From"), required=False, widget=forms.DateInput(attrs={"type": "date"}))
+    issued_to = forms.DateField(label=_("To"), required=False, widget=forms.DateInput(attrs={"type": "date"}))
+    sort = forms.ChoiceField(label=_("Sort"), choices=SORTS, required=False)
+
+    def clean(self):
+        data = super().clean()
+        start, end = data.get("issued_from"), data.get("issued_to")
+        if start and end and start > end:
+            self.add_error("issued_to", _("The end date is before the start date."))
+        return data
+
+    def is_filtered(self):
+        return any(v for k, v in self.cleaned_data.items() if k != "sort")
