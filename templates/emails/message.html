@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"><title>{{ subject }}</title></head>
+<body bgcolor="#F3EFE6" style="margin:0;padding:0;background:#F3EFE6;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F3EFE6">
+    <tr><td align="center" style="padding:40px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#FBF9F4;border:1px solid #E2DBCD;border-radius:16px;">
+        <tr><td style="padding:32px 32px 8px;font-family:Georgia,'Times New Roman',serif;font-size:26px;color:#181612;">
+          <span style="color:#A6301C;">&#9679;</span> Daftar
+        </td></tr>
+        <tr><td style="padding:8px 32px 0;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.3;color:#181612;">{{ subject }}</td></tr>
+        {% for line in lines %}
+        <tr><td style="padding:14px 32px 0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.6;color:#3F3C35;">{{ line }}</td></tr>
+        {% endfor %}
+        {% if code %}
+        <tr><td style="padding:24px 32px 0;">
+          <div style="display:inline-block;padding:14px 22px;border-radius:12px;background:#F3EFE6;border:1px solid #E2DBCD;font-family:'SFMono-Regular',Consolas,monospace;font-size:30px;letter-spacing:8px;color:#181612;">{{ code }}</div>
+        </td></tr>
+        {% endif %}
+        {% if action %}
+        <tr><td style="padding:24px 32px 0;">
+          <a href="{{ security_url }}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#181612;color:#F3EFE6;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;text-decoration:none;">{{ action }}</a>
+        </td></tr>
+        {% endif %}
+        <tr><td style="padding:28px 32px 32px;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;line-height:1.6;color:#68645A;">
+          Sent {{ sent_at|date:"j F Y, H:i e" }} by <a href="{{ site_url }}" style="color:#68645A;">Daftar</a>. You get these emails because you have a reviewer account.
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

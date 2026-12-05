@@ -1,0 +1,80 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="account wrap">
+  <header class="account__head reveal">
+    <span class="eyebrow">{{ user.get_username }}{% if user.email %} · {{ user.email }}{% endif %}</span>
+    <h1>{% translate "Account security" %}</h1>
+  </header>
+
+  <div class="account__grid">
+    <article class="panel">
+      <h2>{% translate "Password" %}</h2>
+      <p>{% translate "Changing your password signs out every other browser." %}</p>
+      {% url 'accounts:change_password' as change_url %}{% translate "Change password" as change %}{% include "partials/button.html" with label=change href=change_url variant="ghost" size="sm" %}
+    </article>
+
+    <article class="panel">
+      <h2>{% translate "Two-factor sign-in" %}</h2>
+      {% if two_factor %}
+        <p><span class="pill pill--ok">{% translate "On" %}</span> {% blocktranslate count left=recovery_left %}{{ left }} recovery code left.{% plural %}{{ left }} recovery codes left.{% endblocktranslate %}</p>
+        <form class="inline-form" method="post" action="{% url 'accounts:two_factor_manage' 'recovery' %}">
+          {% csrf_token %}
+          <label class="visually-hidden" for="code-recovery">{% translate "Current code" %}</label>
+          <input class="input input--code input--sm" id="code-recovery" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="{% translate '6-digit code' %}" required>
+          <button class="link-button" type="submit">{% translate "New recovery codes" %}</button>
+        </form>
+        <form class="inline-form" method="post" action="{% url 'accounts:two_factor_manage' 'reset' %}">
+          {% csrf_token %}
+          <label class="visually-hidden" for="code-reset">{% translate "Current code" %}</label>
+          <input class="input input--code input--sm" id="code-reset" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="{% translate '6-digit code' %}" required>
+          <button class="link-button" type="submit">{% translate "Move to a new phone" %}</button>
+        </form>
+        {% if not two_factor_required %}
+        <form class="inline-form" method="post" action="{% url 'accounts:two_factor_manage' 'disable' %}">
+          {% csrf_token %}
+          <label class="visually-hidden" for="code-disable">{% translate "Current code" %}</label>
+          <input class="input input--code input--sm" id="code-disable" name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="{% translate '6-digit code' %}" required>
+          <button class="link-button link-button--danger" type="submit">{% translate "Turn off" %}</button>
+        </form>
+        {% endif %}
+      {% else %}
+        <p><span class="pill">{% translate "Off" %}</span> {% translate "Add an authenticator app for a second step at sign-in." %}</p>
+        {% url 'accounts:two_factor_setup' as setup_url %}{% translate "Set up" as setup %}{% include "partials/button.html" with label=setup href=setup_url variant="ghost" size="sm" %}
+      {% endif %}
+    </article>
+  </div>
+
+  <article class="panel panel--wide">
+    <div class="panel__head">
+      <h2>{% translate "Signed-in browsers" %}</h2>
+      {% if sessions|length > 1 %}
+      <form method="post" action="{% url 'accounts:revoke_other_sessions' %}">{% csrf_token %}
+        <button class="link-button link-button--danger" type="submit">{% translate "Sign out all others" %}</button>
+      </form>
+      {% endif %}
+    </div>
+    <ul class="sessions">
+      {% for s in sessions %}
+      <li class="sessions__item">
+        <div>
+          <strong>{{ s.device }}</strong>{% if s.sid == current_sid %} <span class="pill pill--ok">{% translate "This browser" %}</span>{% endif %}
+          <small class="mono">{{ s.method_label }}{% if s.ip %} · {{ s.ip }}{% endif %} · {% if s.recent %}{% translate "active just now" %}{% else %}{% blocktranslate with when=s.last_seen|timesince %}active {{ when }} ago{% endblocktranslate %}{% endif %}</small>
+        </div>
+        {% if s.sid != current_sid %}
+        <form method="post" action="{% url 'accounts:revoke_session' s.sid %}">{% csrf_token %}
+          <button class="link-button" type="submit">{% translate "Sign out" %}</button>
+        </form>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </article>
+
+  <article class="panel panel--wide">
+    <h2>{% translate "Recent security activity" %}</h2>
+    <ul class="activity">
+      {% for e in events %}<li><span class="mono">{{ e.created_at|date:"j M Y, H:i" }}</span><span>{{ e.label }}</span><span class="mono">{{ e.ip|default:"" }}</span></li>{% empty %}<li>{% translate "Nothing yet." %}</li>{% endfor %}
+    </ul>
+  </article>
+</section>
+{% endblock %}

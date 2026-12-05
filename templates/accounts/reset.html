@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="auth wrap">
+  <div class="auth__card reveal">
+    {% include "partials/logo_mark.html" %}
+    <h1>{% translate "Choose a new password" %}</h1>
+    <p>{% blocktranslate %}Enter the code we sent to {{ email }} and your new password. Every browser signed in to your account will be signed out.{% endblocktranslate %}</p>
+    {% if form.non_field_errors %}<ul class="errors" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "accounts/_field.html" with field=form.code code=True autocomplete="one-time-code" %}
+      {% include "accounts/_field.html" with field=form.new_password1 type="password" autocomplete="new-password" %}
+      {% include "accounts/_field.html" with field=form.new_password2 type="password" autocomplete="new-password" %}
+      {% translate "Change password" as change %}{% include "partials/button.html" with label=change type="submit" full=True %}
+    </form>
+    <p class="auth__hint"><a href="{% url 'accounts:forgot_password' %}">{% translate "Send a new code" %}</a></p>
+  </div>
+</div>
+{% endblock %}

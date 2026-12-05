@@ -26,25 +26,33 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U daftar" --health-interval 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
         with:
           enable-cache: true
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run python manage.py makemigrations --check --dry-run
+      - run: uv run python manage.py makemigrations --check --dry-run --settings=config.settings.test
       - name: Translation catalogs
         run: |
           sudo apt-get install -y -qq gettext
           for po in locale/*/LC_MESSAGES/django.po; do msgfmt --check -o /dev/null "$po"; done
       - run: uv run pytest
+      - name: Generate throwaway keys
+        run: |
+          secret=$(.venv/bin/python -c "import secrets; print(secrets.token_urlsafe(50))")
+          fernet=$(.venv/bin/python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
+          echo "::add-mask::$secret"
+          echo "::add-mask::$fernet"
+          echo "DJANGO_SECRET_KEY=$secret" >> "$GITHUB_ENV"
+          echo "FIELD_ENCRYPTION_KEYS=$fernet" >> "$GITHUB_ENV"
       - name: Deploy checklist
         env:
           DJANGO_SETTINGS_MODULE: config.settings.prod
-          DJANGO_SECRET_KEY: ci-${{ github.run_id }}-not-a-real-secret-but-long-enough-for-checks
-          FIELD_ENCRYPTION_KEYS: ZGV2LW9ubHktZmllbGQta2V5LWRvLW5vdC11c2UtISE=
           DJANGO_ALLOWED_HOSTS: example.org
           # Checks for generated columns read the server version, so the deploy check needs the database too.
           POSTGRES_PASSWORD: daftar-dev
+          # Without a key the console backend is used, which the deploy check rightly rejects; nothing is sent here.
+          RESEND_API_KEY: ci-placeholder
         run: uv run python manage.py check --deploy --fail-level WARNING

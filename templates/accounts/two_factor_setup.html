@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="auth wrap">
+  <div class="auth__card auth__card--wide reveal">
+    {% include "partials/logo_mark.html" %}
+    <h1>{% translate "Set up two-factor sign-in" %}</h1>
+    <p>{% if required %}{% translate "Reviewer and admin accounts must use an authenticator app. It takes about a minute." %}{% else %}{% translate "An authenticator app adds a second step when you sign in." %}{% endif %}</p>
+    <ol class="setup-steps">
+      <li>{% translate "Open an authenticator app such as Google Authenticator, Microsoft Authenticator, 1Password or Aegis." %}</li>
+      <li>
+        {% translate "Scan this code, or enter the key by hand." %}
+        <div class="totp">
+          <img class="totp__qr" src="{{ qr }}" width="185" height="185" alt="{% translate 'QR code for your authenticator app' %}">
+          <p class="totp__key"><span>{% translate "Key" %}</span><code>{{ secret }}</code></p>
+        </div>
+      </li>
+      <li>{% translate "Enter the 6-digit code the app shows." %}</li>
+    </ol>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% include "accounts/_field.html" with field=form.code code=True autocomplete="one-time-code" %}
+      {% translate "Turn on two-factor sign-in" as on %}{% include "partials/button.html" with label=on type="submit" full=True %}
+    </form>
+  </div>
+</div>
+{% endblock %}

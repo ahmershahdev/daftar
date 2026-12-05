@@ -1,10 +1,16 @@
 import os
+from pathlib import Path
 
-os.environ.setdefault("DJANGO_SECRET_KEY", "dev-only-insecure-key-change-me-0123456789abcdef")
+from django.core.exceptions import ImproperlyConfigured
+
+from config.env import load_dotenv
+
+ENV_FILE = Path(__file__).resolve().parent.parent.parent / ".env"
+if not ENV_FILE.exists():
+    raise ImproperlyConfigured("No .env file. Create one with: uv run python scripts/make_env.py")
+load_dotenv(ENV_FILE)
 os.environ.setdefault("CLAMAV_REQUIRED", "false")
 os.environ.setdefault("REVIEW_REQUIRE_SECOND_PERSON", "false")
-os.environ.setdefault("POSTGRES_PASSWORD", "daftar-dev")
-os.environ.setdefault("FIELD_ENCRYPTION_KEYS", "ZGV2LW9ubHktZmllbGQta2V5LWRvLW5vdC11c2UtISE=")
 
 from .base import *  # noqa: F403
 
@@ -14,3 +20,5 @@ CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"
 STORAGES["staticfiles"] = {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}
 WHITENOISE_USE_FINDERS = True
 WHITENOISE_AUTOREFRESH = True
+WHITENOISE_MAX_AGE = 0
+MIDDLEWARE = [*MIDDLEWARE, "apps.core.debug.FriendlyNotFoundMiddleware"]

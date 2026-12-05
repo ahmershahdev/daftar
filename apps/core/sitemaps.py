@@ -10,7 +10,7 @@ class StaticSitemap(Sitemap):
     x_default = True
 
     def items(self):
-        return [("core:home", 1.0), ("register", 0.8), ("core:about", 0.6)]
+        return [("core:home", 1.0), ("register", 0.8), ("verify", 0.6), ("core:about", 0.6)]
 
     def location(self, item):
         return reverse(item[0])

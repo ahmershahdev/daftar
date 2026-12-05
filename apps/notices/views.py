@@ -1,11 +1,15 @@
+import hashlib
+import re
 from dataclasses import replace
 
 from django.contrib import messages
-from django.contrib.auth.decorators import permission_required
+from django.contrib.auth.decorators import login_required, permission_required
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db.models import Count
-from django.http import FileResponse
+from django.http import FileResponse, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.cache import patch_vary_headers
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST, require_safe
@@ -14,7 +18,7 @@ from apps.core.security.ratelimit import ratelimit
 from apps.core.security.safe_http import FetchError
 from apps.core.seo import Meta
 
-from . import review, services
+from . import og, review, services
 from .forms import HolidayFormSet, IngestForm, NoticeEditForm, SearchForm, TransitionForm, holidays_from
 from .models import Notice
 from .search import search
@@ -31,8 +35,18 @@ REGISTER = Meta(
     i18n=True,
 )
 
-can_add = permission_required("notices.add_notice", raise_exception=True)
-can_change = permission_required("notices.change_notice", raise_exception=True)
+
+def staff_permission(perm):
+    """Signed-out visitors go to the sign-in page; signed-in users without the permission get a 403."""
+
+    def decorator(view):
+        return login_required(permission_required(perm, raise_exception=True)(view))
+
+    return decorator
+
+
+can_add = staff_permission("notices.add_notice")
+can_change = staff_permission("notices.change_notice")
 
 
 def _meta(title, path, crumbs=()):
@@ -89,7 +103,7 @@ def new(request):
 
 
 def notice_url(notice):
-    return f"/desk/n/{notice.public_id}/"
+    return reverse("notices:detail", args=[notice.public_id])
 
 
 @require_safe
@@ -219,8 +233,11 @@ def _public(public_id):
 
 
 @require_safe
-def notice(request, public_id):
+def notice(request, public_id, slug=""):
     n = _public(public_id)
+    if slug != n.slug:
+        query = request.GET.urlencode()
+        return redirect(n.get_absolute_url() + (f"?{query}" if query else ""), permanent=True)
     amendments = n.amendments.filter(status=Notice.Status.PUBLISHED).select_related("issuer").order_by("issued_on")
     context = {
         "meta": notice_meta(n),
@@ -237,3 +254,50 @@ def notice(request, public_id):
 @ratelimit("public-document", limit=30, window=60, methods=("GET", "HEAD"))
 def public_document(request, public_id):
     return _document_response(_public(public_id))
+
+
+@require_safe
+@ratelimit("og-image", limit=60, window=60, methods=("GET", "HEAD"))
+def og_image(request, public_id):
+    n = _public(public_id)
+    key = f"og:v1:{n.public_id}:{n.version}:{n.status}:{n.updated_at.timestamp()}"
+    png = cache.get(key)
+    if png is None:
+        png = og.render(n)
+        cache.set(key, png, 60 * 60 * 24 * 7)
+    response = HttpResponse(png, content_type="image/png")
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    response.headers["ETag"] = f'"{hashlib.sha256(key.encode()).hexdigest()[:20]}"'
+    return response
+
+
+VERIFY = Meta(
+    title=_("Verify a holiday notice · Daftar"),
+    description=_(
+        "Check whether a PDF matches an archived official notice. The SHA-256 fingerprint is computed "
+        "in your browser; the file is never uploaded."
+    ),
+    path="/verify/",
+    breadcrumbs=((_("Verify"), "/verify/"),),
+    i18n=True,
+)
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
+
+
+@require_safe
+@ratelimit("verify", limit=60, window=60, methods=("GET", "HEAD"))
+def verify(request):
+    raw = request.GET.get("sha256", "").strip().lower()
+    context = {"meta": VERIFY, "sha256": raw[:64], "checked": bool(raw)}
+    if raw:
+        context["valid"] = bool(SHA256.match(raw))
+        if context["valid"]:
+            context["match"] = (
+                Notice.objects.select_related("issuer__country")
+                .filter(sha256=raw, status__in=[Notice.Status.PUBLISHED, Notice.Status.WITHDRAWN])
+                .first()
+            )
+    response = render(request, "notices/verify.html", context)
+    if raw:
+        response.headers["X-Robots-Tag"] = "noindex"
+    return response

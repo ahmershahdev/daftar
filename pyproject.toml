@@ -15,6 +15,7 @@ dependencies = [
     "psycopg[binary]>=3.3",
     "pypdfium2>=5.15.2",
     "redis>=8.2.0",
+    "segno>=1.6",
     "whitenoise[brotli]>=6.12",
 ]
 
@@ -40,6 +41,9 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "DJ", "SIM", "RUF"]
 ignore = ["RUF012"]
 
 [tool.ruff.lint.per-file-ignores]
+# .env must be loaded before the base settings read the environment.
+"config/settings/dev.py" = ["E402"]
+"config/settings/test.py" = ["E402"]
 "*/tests/*" = ["S101", "S105", "S106", "S314"]
 "config/settings/*" = ["F405"]
 # The folding table is Arabic-script letters by design.

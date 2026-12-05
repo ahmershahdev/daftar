@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="auth wrap">
+  <div class="auth__card reveal">
+    {% include "partials/logo_mark.html" %}
+    <h1>{% translate "Two-factor sign-in" %}</h1>
+    <p>{% translate "Enter the 6-digit code from your authenticator app. Lost your phone? Use one of your recovery codes instead." %}</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% include "accounts/_field.html" with field=form.code code=True autocomplete="one-time-code" %}
+      {% translate "Verify" as verify %}{% include "partials/button.html" with label=verify type="submit" full=True %}
+    </form>
+    <form class="auth__hint" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link-button" type="submit">{% translate "Cancel and sign out" %}</button></form>
+  </div>
+</div>
+{% endblock %}

@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
+from django.templatetags.static import static
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _
 
@@ -22,6 +23,8 @@ class Meta:
     robots: str = "index, follow"
     extra_schema: tuple = field(default=())
     i18n: bool = False
+    image: str = ""
+    image_alt: str = ""
 
     def __post_init__(self):
         if len(self.title) > TITLE_MAX:
@@ -39,6 +42,14 @@ class Meta:
         if lang != settings.LANGUAGE_CODE and lang in dict(settings.LANGUAGES):
             return f"/{lang}{path}"
         return path
+
+    @property
+    def image_url(self):
+        return settings.SITE_URL + (self.image or static("img/og.png"))
+
+    @property
+    def image_description(self):
+        return self.image_alt or "Daftar: the official word, kept."
 
     @property
     def canonical(self):

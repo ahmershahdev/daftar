@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="auth wrap">
+  <div class="auth__card auth__card--wide reveal">
+    {% include "partials/logo_mark.html" %}
+    <h1>{% translate "Save your recovery codes" %}</h1>
+    <p>{% translate "Each code signs you in once if you lose your phone. Store them in a password manager or print them. They will not be shown again." %}</p>
+    <ul class="recovery" aria-label="{% translate 'Recovery codes' %}">{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+    {% translate "I have saved them" as done %}{% include "partials/button.html" with label=done href=next full=True %}
+  </div>
+</div>
+{% endblock %}

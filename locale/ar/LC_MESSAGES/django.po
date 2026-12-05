@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Daftar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:47+0000\n"
+"POT-Creation-Date: 2026-12-05 18:10+0000\n"
 "PO-Revision-Date: 2026-12-05 14:00+0000\n"
 "Last-Translator: Daftar contributors\n"
 "Language-Team: Daftar contributors <https://github.com/ahmershahdev/daftar/issues>\n"
@@ -13,6 +13,359 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: apps/accounts/alerts.py:45
+msgid "Your password reset code"
+msgstr "رمز إعادة تعيين كلمة المرور"
+
+#: apps/accounts/alerts.py:47
+#, python-format
+msgid ""
+"Someone asked to reset the password for your Daftar account %(username)s."
+msgstr "طلب أحدهم إعادة تعيين كلمة المرور لحسابك في Daftar ‏%(username)s."
+
+#: apps/accounts/alerts.py:49
+#, python-format
+msgid ""
+"Enter this code on the reset page. It works once and expires in %(minutes)d "
+"minutes."
+msgstr ""
+"أدخل هذا الرمز في صفحة إعادة التعيين. يعمل مرة واحدة وتنتهي صلاحيته خلال "
+"%(minutes)d دقيقة."
+
+#: apps/accounts/alerts.py:51
+msgid "If this was not you, ignore this email. Your password stays the same."
+msgstr "إن لم تكن أنت، فتجاهل هذه الرسالة. ستبقى كلمة مرورك كما هي."
+
+#: apps/accounts/alerts.py:59
+msgid ""
+"If this was not you, reset your password now and tell an administrator."
+msgstr "إن لم تكن أنت، فأعد تعيين كلمة المرور الآن وأبلغ أحد المسؤولين."
+
+#: apps/accounts/alerts.py:61
+msgid "Review your account security"
+msgstr "راجع أمان حسابك"
+
+#: apps/accounts/forms.py:10
+msgid "Email address"
+msgstr "البريد الإلكتروني"
+
+#: apps/accounts/forms.py:14
+msgid "Code from the email"
+msgstr "الرمز الوارد في البريد"
+
+#: apps/accounts/forms.py:19 templates/core/home.html:95
+msgid "Code"
+msgstr "الرمز"
+
+#: apps/accounts/forms.py:27
+msgid "Another account already uses this email address."
+msgstr "هذا البريد الإلكتروني مستخدم في حساب آخر."
+
+#: apps/accounts/middleware.py:52
+msgid "You were signed out of this browser from another session."
+msgstr "تم تسجيل خروجك من هذا المتصفح من جلسة أخرى."
+
+#: apps/accounts/middleware.py:57
+msgid "Your session ended. Please sign in again."
+msgstr "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى."
+
+#: apps/accounts/middleware.py:59
+msgid "You were signed out after a period of inactivity."
+msgstr "تم تسجيل خروجك بعد فترة من عدم النشاط."
+
+#: apps/accounts/signals.py:34
+msgid "New sign-in to your account"
+msgstr "تسجيل دخول جديد إلى حسابك"
+
+#: apps/accounts/signals.py:35
+#, python-format
+msgid "Your Daftar account was signed in from %(device)s."
+msgstr "تم تسجيل الدخول إلى حسابك في Daftar من %(device)s."
+
+#: apps/accounts/signals.py:82 apps/accounts/signals.py:103
+msgid "Your account access changed"
+msgstr "تغيّرت صلاحيات حسابك"
+
+#: apps/accounts/signals.py:83
+#, python-format
+msgid "An administrator changed these settings on your account: %(fields)s."
+msgstr "غيّر أحد المسؤولين هذه الإعدادات في حسابك: %(fields)s."
+
+#: apps/accounts/signals.py:104
+#, python-format
+msgid "An administrator changed the %(kind)s on your account."
+msgstr "غيّر أحد المسؤولين %(kind)s في حسابك."
+
+#: apps/accounts/validators.py:26
+#, python-format
+msgid ""
+"Use at least %(n)d kind of character, or a passphrase of %(length)d or more "
+"characters."
+msgid_plural ""
+"Mix at least %(n)d of: lowercase, uppercase, digits and symbols. Or use a "
+"passphrase of %(length)d or more characters."
+msgstr[0] ""
+"استخدم %(n)d نوعًا على الأقل من الأحرف، أو عبارة مرور من %(length)d حرفًا أو"
+" أكثر."
+msgstr[1] ""
+"امزج %(n)d على الأقل من: أحرف صغيرة وكبيرة وأرقام ورموز. أو استخدم عبارة "
+"مرور من %(length)d حرفًا أو أكثر."
+msgstr[2] ""
+"امزج %(n)d على الأقل من: أحرف صغيرة وكبيرة وأرقام ورموز. أو استخدم عبارة "
+"مرور من %(length)d حرفًا أو أكثر."
+msgstr[3] ""
+"امزج %(n)d على الأقل من: أحرف صغيرة وكبيرة وأرقام ورموز. أو استخدم عبارة "
+"مرور من %(length)d حرفًا أو أكثر."
+msgstr[4] ""
+"امزج %(n)d على الأقل من: أحرف صغيرة وكبيرة وأرقام ورموز. أو استخدم عبارة "
+"مرور من %(length)d حرفًا أو أكثر."
+msgstr[5] ""
+"امزج %(n)d على الأقل من: أحرف صغيرة وكبيرة وأرقام ورموز. أو استخدم عبارة "
+"مرور من %(length)d حرفًا أو أكثر."
+
+#: apps/accounts/validators.py:33
+msgid ""
+"Mix lowercase, uppercase, digits and symbols, or use a long passphrase."
+msgstr ""
+"امزج الأحرف الصغيرة والكبيرة والأرقام والرموز، أو استخدم عبارة مرور طويلة."
+
+#: apps/accounts/views.py:35
+msgid "Forgot password · Daftar"
+msgstr "نسيت كلمة المرور · Daftar"
+
+#: apps/accounts/views.py:37
+msgid ""
+"Reset the password for your Daftar reviewer account with a one-time code "
+"sent by email."
+msgstr ""
+"أعد تعيين كلمة مرور حساب المراجع في Daftar برمز لمرة واحدة يُرسل بالبريد."
+
+#: apps/accounts/views.py:38
+msgid "Forgot password"
+msgstr "نسيت كلمة المرور"
+
+#: apps/accounts/views.py:41
+msgid "Choose a new password · Daftar"
+msgstr "اختر كلمة مرور جديدة · Daftar"
+
+#: apps/accounts/views.py:43
+msgid ""
+"Enter the code from your email and choose a new password for your Daftar "
+"reviewer account."
+msgstr ""
+"أدخل الرمز الوارد في بريدك واختر كلمة مرور جديدة لحساب المراجع في Daftar."
+
+#: apps/accounts/views.py:44
+msgid "New password"
+msgstr "كلمة مرور جديدة"
+
+#: apps/accounts/views.py:47
+msgid "Account security · Daftar"
+msgstr "أمان الحساب · Daftar"
+
+#: apps/accounts/views.py:49
+msgid ""
+"Manage your Daftar password, two-factor sign-in and the browsers signed in "
+"to your account."
+msgstr ""
+"أدر كلمة مرورك في Daftar وتسجيل الدخول بخطوتين والمتصفحات المسجّلة في حسابك."
+
+#: apps/accounts/views.py:50 templates/accounts/security.html:6
+#: templates/partials/header.html:35 templates/partials/header.html:60
+msgid "Account security"
+msgstr "أمان الحساب"
+
+#: apps/accounts/views.py:53
+msgid "Change password · Daftar"
+msgstr "تغيير كلمة المرور · Daftar"
+
+#: apps/accounts/views.py:55
+msgid ""
+"Change the password of your Daftar reviewer account. Other browsers are "
+"signed out afterwards."
+msgstr ""
+"غيّر كلمة مرور حساب المراجع في Daftar. يتم بعدها تسجيل خروج المتصفحات "
+"الأخرى."
+
+#: apps/accounts/views.py:56 templates/accounts/password_change.html:6
+#: templates/accounts/password_change.html:13 templates/accounts/reset.html:14
+#: templates/accounts/security.html:13
+msgid "Change password"
+msgstr "تغيير كلمة المرور"
+
+#: apps/accounts/views.py:59
+msgid "Set up two-factor sign-in · Daftar"
+msgstr "إعداد تسجيل الدخول بخطوتين · Daftar"
+
+#: apps/accounts/views.py:61
+msgid ""
+"Protect your Daftar account with an authenticator app that gives a new code "
+"every 30 seconds."
+msgstr "احمِ حسابك في Daftar بتطبيق مصادقة يعطي رمزًا جديدًا كل 30 ثانية."
+
+#: apps/accounts/views.py:62 apps/accounts/views.py:68
+#: templates/accounts/security.html:17
+#: templates/accounts/two_factor_verify.html:6
+msgid "Two-factor sign-in"
+msgstr "تسجيل الدخول بخطوتين"
+
+#: apps/accounts/views.py:65
+msgid "Two-factor sign-in · Daftar"
+msgstr "تسجيل الدخول بخطوتين · Daftar"
+
+#: apps/accounts/views.py:67
+msgid ""
+"Enter the code from your authenticator app, or a recovery code, to finish "
+"signing in to Daftar."
+msgstr ""
+"أدخل الرمز من تطبيق المصادقة، أو رمز استرداد، لإكمال تسجيل الدخول إلى "
+"Daftar."
+
+#: apps/accounts/views.py:97
+msgid "If an account uses that address, we have sent it a 6-digit code."
+msgstr ""
+"إذا كان هناك حساب يستخدم هذا العنوان، فقد أرسلنا إليه رمزًا من 6 أرقام."
+
+#: apps/accounts/views.py:115 apps/accounts/views.py:179
+msgid "Your password was changed"
+msgstr "تم تغيير كلمة مرورك"
+
+#: apps/accounts/views.py:115
+msgid "Your Daftar password was reset."
+msgstr "تمت إعادة تعيين كلمة مرورك في Daftar."
+
+#: apps/accounts/views.py:117
+msgid "Password changed. Sign in with your new password."
+msgstr "تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة."
+
+#: apps/accounts/views.py:120
+msgid "That code is wrong or has expired. Request a new one if you need to."
+msgstr "هذا الرمز خاطئ أو منتهي الصلاحية. اطلب رمزًا جديدًا إن احتجت."
+
+#: apps/accounts/views.py:125 apps/accounts/views.py:128
+#: templates/accounts/security.html:11 templates/registration/login.html:23
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: apps/accounts/views.py:126
+msgid "Google"
+msgstr "Google"
+
+#: apps/accounts/views.py:127
+msgid "Admin sign-in"
+msgstr "دخول المسؤول"
+
+#: apps/accounts/views.py:131
+msgid "Signed in"
+msgstr "تسجيل الدخول"
+
+#: apps/accounts/views.py:132
+msgid "Signed out"
+msgstr "تسجيل الخروج"
+
+#: apps/accounts/views.py:133
+msgid "Password changed"
+msgstr "تغيير كلمة المرور"
+
+#: apps/accounts/views.py:134
+msgid "Password reset"
+msgstr "إعادة تعيين كلمة المرور"
+
+#: apps/accounts/views.py:135
+msgid "Password reset requested"
+msgstr "طلب إعادة تعيين كلمة المرور"
+
+#: apps/accounts/views.py:136
+msgid "Two-factor turned on"
+msgstr "تفعيل الخطوتين"
+
+#: apps/accounts/views.py:137
+msgid "Two-factor turned off"
+msgstr "إيقاف الخطوتين"
+
+#: apps/accounts/views.py:138
+msgid "Two-factor code accepted"
+msgstr "قبول رمز الخطوتين"
+
+#: apps/accounts/views.py:139
+msgid "Wrong two-factor code"
+msgstr "رمز خطوتين خاطئ"
+
+#: apps/accounts/views.py:140 templates/accounts/security.html:24
+msgid "New recovery codes"
+msgstr "رموز استرداد جديدة"
+
+#: apps/accounts/views.py:141
+msgid "Browser signed out"
+msgstr "تسجيل خروج متصفح"
+
+#: apps/accounts/views.py:142
+msgid "Other browsers signed out"
+msgstr "تسجيل خروج المتصفحات الأخرى"
+
+#: apps/accounts/views.py:179
+msgid "Your Daftar password was changed."
+msgstr "تم تغيير كلمة مرورك في Daftar."
+
+#: apps/accounts/views.py:180
+msgid "Password changed. Your other browsers have been signed out."
+msgstr "تم تغيير كلمة المرور. تم تسجيل خروج متصفحاتك الأخرى."
+
+#: apps/accounts/views.py:190
+msgid "That browser has been signed out."
+msgstr "تم تسجيل خروج ذلك المتصفح."
+
+#: apps/accounts/views.py:199
+msgid "Every other browser has been signed out."
+msgstr "تم تسجيل خروج جميع المتصفحات الأخرى."
+
+#: apps/accounts/views.py:223
+msgid "Two-factor sign-in turned on"
+msgstr "تم تفعيل تسجيل الدخول بخطوتين"
+
+#: apps/accounts/views.py:223
+msgid "An authenticator app now protects your Daftar account."
+msgstr "أصبح تطبيق مصادقة يحمي حسابك في Daftar."
+
+#: apps/accounts/views.py:227
+msgid ""
+"That code did not match. Check the time on your phone and try the newest "
+"code."
+msgstr "الرمز غير مطابق. تحقق من الوقت على هاتفك وجرّب أحدث رمز."
+
+#: apps/accounts/views.py:250
+msgid "Too many wrong codes. Wait a few minutes and try again."
+msgstr "رموز خاطئة كثيرة. انتظر بضع دقائق ثم حاول مجددًا."
+
+#: apps/accounts/views.py:264
+msgid "A recovery code was used"
+msgstr "تم استخدام رمز استرداد"
+
+#: apps/accounts/views.py:265
+#, python-format
+msgid "A recovery code was used to sign in. %(left)d remain."
+msgstr "تم استخدام رمز استرداد لتسجيل الدخول. المتبقي %(left)d."
+
+#: apps/accounts/views.py:270
+msgid "That code did not match. Try the newest code from your app."
+msgstr "الرمز غير مطابق. جرّب أحدث رمز من تطبيقك."
+
+#: apps/accounts/views.py:281
+msgid "Enter a current code from your authenticator app to confirm."
+msgstr "أدخل رمزًا حاليًا من تطبيق المصادقة للتأكيد."
+
+#: apps/accounts/views.py:293
+msgid "Two-factor sign-in turned off"
+msgstr "تم إيقاف تسجيل الدخول بخطوتين"
+
+#: apps/accounts/views.py:293
+msgid "The authenticator app was removed from your account."
+msgstr "تمت إزالة تطبيق المصادقة من حسابك."
+
+#: apps/accounts/views.py:297
+msgid "Two-factor sign-in is off."
+msgstr "تسجيل الدخول بخطوتين متوقف."
 
 #: apps/core/auth.py:34
 msgid "Google did not confirm an email address for this account."
@@ -36,6 +389,18 @@ msgstr "هذا الحساب معطَّل."
 #: apps/core/auth.py:49
 msgid "Google sign-in did not complete. Try again."
 msgstr "لم يكتمل تسجيل الدخول عبر Google. حاول مجددًا."
+
+#: apps/core/offline.py:17
+msgid "You are offline · Daftar"
+msgstr "أنت غير متصل · دفتر"
+
+#: apps/core/offline.py:19
+msgid ""
+"Daftar cannot reach the internet right now. This page reloads by itself as "
+"soon as your connection is back."
+msgstr ""
+"لا يستطيع دفتر الوصول إلى الإنترنت الآن. ستُعاد تحميل هذه الصفحة تلقائيًا "
+"فور عودة الاتصال."
 
 #: apps/core/security/ratelimit.py:46
 msgid "Too many requests · Daftar"
@@ -86,8 +451,8 @@ msgstr ""
 msgid "The image is damaged or too large to process."
 msgstr "الصورة تالفة أو أكبر من أن تُعالَج."
 
-#: apps/core/seo.py:87 templates/base.html:63
-#: templates/partials/header.html:13 templates/partials/header.html:50
+#: apps/core/seo.py:98 templates/base.html:64 templates/errors/404.html:13
+#: templates/partials/header.html:13 templates/partials/header.html:54
 msgid "Home"
 msgstr "الرئيسية"
 
@@ -128,8 +493,8 @@ msgstr ""
 " كل وثيقة، وكيف يمكنك المساهمة."
 
 #: apps/core/views.py:32 templates/core/about.html:4
-#: templates/partials/footer.html:15 templates/partials/header.html:15
-#: templates/partials/header.html:52
+#: templates/partials/footer.html:15 templates/partials/header.html:16
+#: templates/partials/header.html:57
 msgid "About"
 msgstr "عن دفتر"
 
@@ -153,7 +518,7 @@ msgid ""
 "A SHA-256 fingerprint proves the file you read is the file that was issued."
 msgstr "تُثبت بصمة SHA-256 أن الملف الذي تقرؤه هو نفسه الملف الذي صدر."
 
-#: apps/core/views.py:49
+#: apps/core/views.py:49 templates/offline.html:4
 msgid "Connected"
 msgstr "مترابط"
 
@@ -275,7 +640,8 @@ msgstr "الأحدث أولًا"
 msgid "Oldest first"
 msgstr "الأقدم أولًا"
 
-#: apps/notices/forms.py:44 templates/notices/register.html:16
+#: apps/notices/forms.py:44 templates/errors/404.html:10
+#: templates/notices/register.html:16
 msgid "Search"
 msgstr "بحث"
 
@@ -342,245 +708,245 @@ msgstr "لا يوجد إشعار بهذا المعرّف."
 msgid "Holiday"
 msgstr "العطلة"
 
-#: apps/notices/models.py:19
+#: apps/notices/models.py:20
 msgid "Must be a lowercase SHA-256 hex digest."
 msgstr "يجب أن يكون ملخص SHA-256 سداسيًا بأحرف صغيرة."
 
-#: apps/notices/models.py:34
+#: apps/notices/models.py:38
 msgid "ISO 3166-1 alpha-2"
 msgstr "ISO 3166-1 alpha-2"
 
-#: apps/notices/models.py:40
+#: apps/notices/models.py:44
 msgid "countries"
 msgstr "الدول"
 
-#: apps/notices/models.py:48
+#: apps/notices/models.py:52
 msgid "Cabinet / Prime Minister's office"
 msgstr "مجلس الوزراء / مكتب رئيس الوزراء"
 
-#: apps/notices/models.py:49
+#: apps/notices/models.py:53
 msgid "Civil service / establishment"
 msgstr "الخدمة المدنية"
 
-#: apps/notices/models.py:50
+#: apps/notices/models.py:54
 msgid "Central bank"
 msgstr "البنك المركزي"
 
-#: apps/notices/models.py:51 apps/notices/models.py:74
+#: apps/notices/models.py:55 apps/notices/models.py:78
 msgid "Stock exchange"
 msgstr "البورصة"
 
-#: apps/notices/models.py:52
+#: apps/notices/models.py:56
 msgid "Ministry or department"
 msgstr "وزارة أو إدارة"
 
-#: apps/notices/models.py:53
+#: apps/notices/models.py:57
 msgid "Provincial or emirate government"
 msgstr "حكومة إقليم أو إمارة"
 
-#: apps/notices/models.py:54
+#: apps/notices/models.py:58
 msgid "Other"
 msgstr "أخرى"
 
-#: apps/notices/models.py:72
+#: apps/notices/models.py:76
 msgid "All government offices"
 msgstr "جميع الجهات الحكومية"
 
-#: apps/notices/models.py:73
+#: apps/notices/models.py:77
 msgid "Banks"
 msgstr "البنوك"
 
-#: apps/notices/models.py:75
+#: apps/notices/models.py:79
 msgid "One ministry or department"
 msgstr "وزارة أو إدارة واحدة"
 
-#: apps/notices/models.py:76
+#: apps/notices/models.py:80
 msgid "One province or emirate"
 msgstr "إقليم أو إمارة واحدة"
 
-#: apps/notices/models.py:77
+#: apps/notices/models.py:81
 msgid "General public"
 msgstr "عامة الناس"
 
-#: apps/notices/models.py:80
+#: apps/notices/models.py:84
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: apps/notices/models.py:81
+#: apps/notices/models.py:85
 msgid "Running"
 msgstr "قيد التنفيذ"
 
-#: apps/notices/models.py:82
+#: apps/notices/models.py:86
 msgid "Done"
 msgstr "مكتمل"
 
-#: apps/notices/models.py:83
+#: apps/notices/models.py:87
 msgid "Failed"
 msgstr "فشل"
 
-#: apps/notices/models.py:84
+#: apps/notices/models.py:88
 msgid "Skipped"
 msgstr "تم التخطي"
 
-#: apps/notices/models.py:87
+#: apps/notices/models.py:91
 msgid "Embedded PDF text"
 msgstr "نص مضمّن في PDF"
 
-#: apps/notices/models.py:88
+#: apps/notices/models.py:92
 msgid "OCR"
 msgstr "التعرف الضوئي"
 
-#: apps/notices/models.py:89
+#: apps/notices/models.py:93
 msgid "No text found"
 msgstr "لم يُعثر على نص"
 
-#: apps/notices/models.py:92
+#: apps/notices/models.py:96
 msgid "Draft"
 msgstr "مسودة"
 
-#: apps/notices/models.py:93
+#: apps/notices/models.py:97
 msgid "In review"
 msgstr "قيد المراجعة"
 
-#: apps/notices/models.py:94 apps/notices/models.py:211
+#: apps/notices/models.py:98 apps/notices/models.py:226
 msgid "Published"
 msgstr "منشور"
 
-#: apps/notices/models.py:95 apps/notices/models.py:212
+#: apps/notices/models.py:99 apps/notices/models.py:227
 msgid "Withdrawn"
 msgstr "مسحوب"
 
-#: apps/notices/models.py:112
+#: apps/notices/models.py:116
 msgid "Clean"
 msgstr "سليم"
 
-#: apps/notices/models.py:112
+#: apps/notices/models.py:116
 msgid "Not scanned"
 msgstr "لم يُفحص"
 
-#: apps/notices/models.py:138
+#: apps/notices/models.py:142
 msgid "Stored encrypted; never shown publicly."
 msgstr "يُخزَّن مشفّرًا ولا يُعرض علنًا أبدًا."
 
-#: apps/notices/models.py:207
+#: apps/notices/models.py:222
 msgid "Added"
 msgstr "أُضيف"
 
-#: apps/notices/models.py:208
+#: apps/notices/models.py:223
 msgid "Edited"
 msgstr "عُدّل"
 
-#: apps/notices/models.py:209
+#: apps/notices/models.py:224
 msgid "Sent for review"
 msgstr "أُرسل للمراجعة"
 
-#: apps/notices/models.py:210
+#: apps/notices/models.py:225
 msgid "Sent back to draft"
 msgstr "أُعيد إلى المسودة"
 
-#: apps/notices/models.py:213
+#: apps/notices/models.py:228
 msgid "Restored"
 msgstr "استُعيد"
 
-#: apps/notices/review.py:19
+#: apps/notices/review.py:21
 msgid "title"
 msgstr "العنوان"
 
-#: apps/notices/review.py:20
+#: apps/notices/review.py:22
 msgid "issuer"
 msgstr "الجهة المصدرة"
 
-#: apps/notices/review.py:21
+#: apps/notices/review.py:23
 msgid "date issued"
 msgstr "تاريخ الإصدار"
 
-#: apps/notices/review.py:22
+#: apps/notices/review.py:24
 msgid "scope"
 msgstr "النطاق"
 
-#: apps/notices/review.py:23
+#: apps/notices/review.py:25
 msgid "reference number"
 msgstr "الرقم المرجعي"
 
-#: apps/notices/review.py:24
+#: apps/notices/review.py:26
 msgid "amended notice"
 msgstr "الإشعار المعدَّل"
 
-#: apps/notices/review.py:25
+#: apps/notices/review.py:27
 msgid "source link"
 msgstr "رابط المصدر"
 
-#: apps/notices/review.py:26
+#: apps/notices/review.py:28
 msgid "text"
 msgstr "النص"
 
-#: apps/notices/review.py:27
+#: apps/notices/review.py:29
 msgid "holidays"
 msgstr "العطلات"
 
-#: apps/notices/review.py:46
+#: apps/notices/review.py:48
 msgid "Send for review"
 msgstr "إرسال للمراجعة"
 
-#: apps/notices/review.py:48
+#: apps/notices/review.py:50
 msgid "Send back to draft"
 msgstr "إعادة إلى المسودة"
 
-#: apps/notices/review.py:50
+#: apps/notices/review.py:52
 msgid "Publish"
 msgstr "نشر"
 
-#: apps/notices/review.py:52
+#: apps/notices/review.py:54
 msgid "Withdraw"
 msgstr "سحب"
 
-#: apps/notices/review.py:55
+#: apps/notices/review.py:57
 msgid "Restore"
 msgstr "استعادة"
 
-#: apps/notices/review.py:119
+#: apps/notices/review.py:121
 msgid "Unknown action."
 msgstr "إجراء غير معروف."
 
-#: apps/notices/review.py:121 apps/notices/review.py:149
+#: apps/notices/review.py:123 apps/notices/review.py:152
 msgid "You do not have permission to do that."
 msgstr "ليس لديك إذن بذلك."
 
-#: apps/notices/review.py:124
+#: apps/notices/review.py:126
 msgid "Give a reason. It is kept in the notice's history."
 msgstr "اذكر السبب. يُحفظ في سجل الإشعار."
 
-#: apps/notices/review.py:128
+#: apps/notices/review.py:130
 msgid "This notice is no longer in that state. Reload the page."
 msgstr "لم يعد هذا الإشعار في تلك الحالة. أعد تحميل الصفحة."
 
-#: apps/notices/review.py:134
+#: apps/notices/review.py:136
 msgid "Wait until archiving and text extraction have finished."
 msgstr "انتظر حتى تنتهي الأرشفة واستخراج النص."
 
-#: apps/notices/review.py:136
+#: apps/notices/review.py:138
 msgid "Someone other than its authors must publish this version."
 msgstr "يجب أن ينشر هذه النسخة شخص غير من كتبها."
 
-#: apps/notices/review.py:169
+#: apps/notices/review.py:172
 msgid "Only publishers can correct a public notice."
 msgstr "لا يصحّح الإشعار العام إلا الناشرون."
 
-#: apps/notices/review.py:171
+#: apps/notices/review.py:174
 msgid "Describe the correction. It is shown publicly on the notice's page."
 msgstr "صِف التصحيح. يظهر علنًا في صفحة الإشعار."
 
-#: apps/notices/seo.py:27 apps/notices/views.py:30
+#: apps/notices/seo.py:28 apps/notices/views.py:34
 #: templates/notices/desk.html:7 templates/partials/header.html:14
-#: templates/partials/header.html:51
+#: templates/partials/header.html:55
 msgid "Notices"
 msgstr "الإشعارات"
 
-#: apps/notices/views.py:24
+#: apps/notices/views.py:28
 msgid "Search official holiday notices · Daftar"
 msgstr "ابحث في إشعارات العطل الرسمية · دفتر"
 
-#: apps/notices/views.py:26
+#: apps/notices/views.py:30
 msgid ""
 "Search official holiday notices from Pakistan and the Gulf by issuer, "
 "country, scope and date, in English, Urdu and Arabic."
@@ -588,61 +954,293 @@ msgstr ""
 "ابحث في إشعارات العطل الرسمية في باكستان والخليج حسب الجهة والدولة والنطاق "
 "والتاريخ، بالإنجليزية والأردية والعربية."
 
-#: apps/notices/views.py:56
+#: apps/notices/views.py:70
 msgid "All"
 msgstr "الكل"
 
-#: apps/notices/views.py:132
+#: apps/notices/views.py:146
 msgid ""
 "Someone else saved this notice while you were editing. Reload and try again."
 msgstr "حفظ شخص آخر هذا الإشعار أثناء تعديلك. أعد التحميل وحاول مجددًا."
 
-#: apps/notices/views.py:136
+#: apps/notices/views.py:150
 msgid "Changes saved."
 msgstr "حُفظت التغييرات."
 
-#: apps/notices/views.py:136
+#: apps/notices/views.py:150
 msgid "Nothing changed."
 msgstr "لم يتغير شيء."
 
-#: apps/notices/views.py:150
+#: apps/notices/views.py:164
 msgid "The request was incomplete. Reload and try again."
 msgstr "الطلب غير مكتمل. أعد التحميل وحاول مجددًا."
 
-#: apps/notices/views.py:155
+#: apps/notices/views.py:169
 msgid "Someone else changed this notice first. Check it and try again."
 msgstr "غيّر شخص آخر هذا الإشعار أولًا. راجعه وحاول مجددًا."
 
-#: apps/notices/views.py:159
+#: apps/notices/views.py:173
 #, python-format
 msgid "Done: %(action)s."
 msgstr "تم: %(action)s."
 
-#: config/settings/base.py:151
+#: apps/notices/views.py:275
+msgid "Verify a holiday notice · Daftar"
+msgstr "تحقق من إعلان عطلة · Daftar"
+
+#: apps/notices/views.py:277
+msgid ""
+"Check whether a PDF matches an archived official notice. The SHA-256 "
+"fingerprint is computed in your browser; the file is never uploaded."
+msgstr ""
+"تحقق مما إذا كان ملف PDF يطابق إعلانًا رسميًا مؤرشفًا. تُحسب بصمة SHA-256 في"
+" متصفحك ولا يُرفع الملف."
+
+#: apps/notices/views.py:281 templates/accounts/two_factor_verify.html:12
+#: templates/partials/header.html:15 templates/partials/header.html:56
+msgid "Verify"
+msgstr "تحقق"
+
+#: config/settings/base.py:174
 msgid "English"
 msgstr "الإنجليزية"
 
-#: config/settings/base.py:151
+#: config/settings/base.py:174
 msgid "Urdu"
 msgstr "الأردية"
 
-#: config/settings/base.py:151
+#: config/settings/base.py:174
 msgid "Arabic"
 msgstr "العربية"
 
-#: templates/base.html:42
+#: templates/accounts/forgot.html:6 templates/registration/login.html:43
+msgid "Forgot your password?"
+msgstr "نسيت كلمة المرور؟"
+
+#: templates/accounts/forgot.html:7
+msgid ""
+"Enter the email address on your account. We will send a 6-digit code that "
+"works once and expires in 10 minutes."
+msgstr ""
+"أدخل البريد الإلكتروني لحسابك. سنرسل رمزًا من 6 أرقام يعمل مرة واحدة وتنتهي "
+"صلاحيته خلال 10 دقائق."
+
+#: templates/accounts/forgot.html:11
+msgid "Send code"
+msgstr "أرسل الرمز"
+
+#: templates/accounts/forgot.html:13
+msgid "Back to sign in"
+msgstr "العودة إلى تسجيل الدخول"
+
+#: templates/accounts/password_change.html:7
+msgid ""
+"Use at least 12 characters with a mix of letters, digits and symbols, or a "
+"passphrase of 16 or more characters. Your other browsers will be signed out."
+msgstr ""
+"استخدم 12 حرفًا على الأقل تمزج الأحرف والأرقام والرموز، أو عبارة مرور من 16 "
+"حرفًا أو أكثر. سيتم تسجيل خروج متصفحاتك الأخرى."
+
+#: templates/accounts/password_change.html:15
+msgid "Back to account security"
+msgstr "العودة إلى أمان الحساب"
+
+#: templates/accounts/recovery_codes.html:6
+msgid "Save your recovery codes"
+msgstr "احفظ رموز الاسترداد"
+
+#: templates/accounts/recovery_codes.html:7
+msgid ""
+"Each code signs you in once if you lose your phone. Store them in a password"
+" manager or print them. They will not be shown again."
+msgstr ""
+"كل رمز يسجّل دخولك مرة واحدة إن فقدت هاتفك. احفظها في مدير كلمات المرور أو "
+"اطبعها. لن تُعرض مرة أخرى."
+
+#: templates/accounts/recovery_codes.html:8
+msgid "Recovery codes"
+msgstr "رموز الاسترداد"
+
+#: templates/accounts/recovery_codes.html:9
+msgid "I have saved them"
+msgstr "لقد حفظتها"
+
+#: templates/accounts/reset.html:6
+msgid "Choose a new password"
+msgstr "اختر كلمة مرور جديدة"
+
+#: templates/accounts/reset.html:7
+#, python-format
+msgid ""
+"Enter the code we sent to %(email)s and your new password. Every browser "
+"signed in to your account will be signed out."
+msgstr ""
+"أدخل الرمز الذي أرسلناه إلى %(email)s وكلمة مرورك الجديدة. سيتم تسجيل خروج "
+"كل متصفح مسجّل في حسابك."
+
+#: templates/accounts/reset.html:16
+msgid "Send a new code"
+msgstr "أرسل رمزًا جديدًا"
+
+#: templates/accounts/security.html:12
+msgid "Changing your password signs out every other browser."
+msgstr "تغيير كلمة المرور يسجّل خروج جميع المتصفحات الأخرى."
+
+#: templates/accounts/security.html:19
+msgid "On"
+msgstr "مفعّل"
+
+#: templates/accounts/security.html:19
+#, python-format
+msgid "%(left)s recovery code left."
+msgid_plural "%(left)s recovery codes left."
+msgstr[0] "تبقّى %(left)s رمز استرداد."
+msgstr[1] "تبقّى %(left)s رمز استرداد."
+msgstr[2] "تبقّى %(left)s رمز استرداد."
+msgstr[3] "تبقّى %(left)s رمز استرداد."
+msgstr[4] "تبقّى %(left)s رمز استرداد."
+msgstr[5] "تبقّى %(left)s رمز استرداد."
+
+#: templates/accounts/security.html:22 templates/accounts/security.html:28
+#: templates/accounts/security.html:35
+msgid "Current code"
+msgstr "الرمز الحالي"
+
+#: templates/accounts/security.html:23 templates/accounts/security.html:29
+#: templates/accounts/security.html:36
+msgid "6-digit code"
+msgstr "رمز من 6 أرقام"
+
+#: templates/accounts/security.html:30
+msgid "Move to a new phone"
+msgstr "الانتقال إلى هاتف جديد"
+
+#: templates/accounts/security.html:37
+msgid "Turn off"
+msgstr "إيقاف"
+
+#: templates/accounts/security.html:41
+msgid "Off"
+msgstr "متوقف"
+
+#: templates/accounts/security.html:41
+msgid "Add an authenticator app for a second step at sign-in."
+msgstr "أضف تطبيق مصادقة لخطوة ثانية عند تسجيل الدخول."
+
+#: templates/accounts/security.html:42
+msgid "Set up"
+msgstr "إعداد"
+
+#: templates/accounts/security.html:49
+msgid "Signed-in browsers"
+msgstr "المتصفحات المسجّلة"
+
+#: templates/accounts/security.html:52
+msgid "Sign out all others"
+msgstr "تسجيل خروج البقية"
+
+#: templates/accounts/security.html:60
+msgid "This browser"
+msgstr "هذا المتصفح"
+
+#: templates/accounts/security.html:61
+msgid "active just now"
+msgstr "نشط الآن"
+
+#: templates/accounts/security.html:61
+#, python-format
+msgid "active %(when)s ago"
+msgstr "نشط منذ %(when)s"
+
+#: templates/accounts/security.html:65 templates/partials/header.html:39
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: templates/accounts/security.html:74
+msgid "Recent security activity"
+msgstr "نشاط الأمان الأخير"
+
+#: templates/accounts/security.html:76
+msgid "Nothing yet."
+msgstr "لا شيء بعد."
+
+#: templates/accounts/two_factor_setup.html:6
+msgid "Set up two-factor sign-in"
+msgstr "إعداد تسجيل الدخول بخطوتين"
+
+#: templates/accounts/two_factor_setup.html:7
+msgid ""
+"Reviewer and admin accounts must use an authenticator app. It takes about a "
+"minute."
+msgstr ""
+"يجب أن تستخدم حسابات المراجعين والمسؤولين تطبيق مصادقة. يستغرق ذلك دقيقة "
+"تقريبًا."
+
+#: templates/accounts/two_factor_setup.html:7
+msgid "An authenticator app adds a second step when you sign in."
+msgstr "يضيف تطبيق المصادقة خطوة ثانية عند تسجيل الدخول."
+
+#: templates/accounts/two_factor_setup.html:9
+msgid ""
+"Open an authenticator app such as Google Authenticator, Microsoft "
+"Authenticator, 1Password or Aegis."
+msgstr ""
+"افتح تطبيق مصادقة مثل Google Authenticator أو Microsoft Authenticator أو "
+"1Password أو Aegis."
+
+#: templates/accounts/two_factor_setup.html:11
+msgid "Scan this code, or enter the key by hand."
+msgstr "امسح هذا الرمز، أو أدخل المفتاح يدويًا."
+
+#: templates/accounts/two_factor_setup.html:13
+msgid "QR code for your authenticator app"
+msgstr "رمز QR لتطبيق المصادقة"
+
+#: templates/accounts/two_factor_setup.html:14
+msgid "Key"
+msgstr "المفتاح"
+
+#: templates/accounts/two_factor_setup.html:17
+msgid "Enter the 6-digit code the app shows."
+msgstr "أدخل الرمز المكوّن من 6 أرقام الذي يعرضه التطبيق."
+
+#: templates/accounts/two_factor_setup.html:23
+msgid "Turn on two-factor sign-in"
+msgstr "تفعيل تسجيل الدخول بخطوتين"
+
+#: templates/accounts/two_factor_verify.html:7
+msgid ""
+"Enter the 6-digit code from your authenticator app. Lost your phone? Use one"
+" of your recovery codes instead."
+msgstr ""
+"أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة. فقدت هاتفك؟ استخدم أحد رموز"
+" الاسترداد بدلًا منه."
+
+#: templates/accounts/two_factor_verify.html:14
+msgid "Cancel and sign out"
+msgstr "إلغاء وتسجيل الخروج"
+
+#: templates/base.html:43
 msgid "Daftar: new notices"
 msgstr "دفتر: إشعارات جديدة"
 
-#: templates/base.html:54
+#: templates/base.html:55
 msgid "Skip to content"
 msgstr "انتقل إلى المحتوى"
 
-#: templates/base.html:61
+#: templates/base.html:62
 msgid "Breadcrumb"
 msgstr "مسار التنقل"
 
-#: templates/base.html:80
+#: templates/base.html:82
+msgid "You are offline. Pages you open will load when the connection is back."
+msgstr "أنت غير متصل. ستُفتح الصفحات التي تطلبها عند عودة الاتصال."
+
+#: templates/base.html:83
+msgid "Back online."
+msgstr "عاد الاتصال."
+
+#: templates/base.html:87
 msgid "Back to top"
 msgstr "العودة إلى الأعلى"
 
@@ -800,7 +1398,7 @@ msgstr "النطاق"
 msgid "Archived"
 msgstr "مؤرشف"
 
-#: templates/core/home.html:51
+#: templates/core/home.html:51 templates/notices/verify.html:50
 msgid "How it works"
 msgstr "كيف يعمل"
 
@@ -884,10 +1482,6 @@ msgid "Planned countries and issuers"
 msgstr "الدول والجهات المخطط لها"
 
 #: templates/core/home.html:95
-msgid "Code"
-msgstr "الرمز"
-
-#: templates/core/home.html:95
 msgid "Planned sources"
 msgstr "المصادر المخطط لها"
 
@@ -929,8 +1523,8 @@ msgstr "حفاظًا على أمانك تعذّر إرسال النموذج. أ�
 msgid "If you think this is a mistake, sign in with a reviewer account."
 msgstr "إن كنت تظن أن هذا خطأ، فسجّل الدخول بحساب مراجع."
 
-#: templates/errors/403.html:7 templates/errors/404.html:7
-#: templates/errors/429.html:7 templates/errors/500.html:7
+#: templates/errors/403.html:7 templates/errors/429.html:7
+#: templates/errors/500.html:7
 msgid "Back to the register"
 msgstr "العودة إلى السجل"
 
@@ -945,6 +1539,22 @@ msgid ""
 msgstr ""
 "ربما كُتب الرابط خطأً أو نُقلت الصفحة. الإشعارات لا تُحذف أبدًا، بل تُسحب "
 "فقط."
+
+#: templates/errors/404.html:8
+msgid "Search the register"
+msgstr "ابحث في السجل"
+
+#: templates/errors/404.html:9
+msgid "Search notices, e.g. Eid 2026"
+msgstr "ابحث في الإشعارات، مثل عيد 2026"
+
+#: templates/errors/404.html:14
+msgid "All notices"
+msgstr "جميع الإشعارات"
+
+#: templates/errors/404.html:15
+msgid "About Daftar"
+msgstr "عن دفتر"
 
 #: templates/errors/429.html:5
 msgid "Slow down a little."
@@ -1047,8 +1657,8 @@ msgid "characters"
 msgstr "حرفًا"
 
 #: templates/notices/desk.html:6 templates/notices/edit.html:5
-#: templates/notices/new.html:5 templates/partials/header.html:17
-#: templates/partials/header.html:54
+#: templates/notices/new.html:5 templates/partials/header.html:18
+#: templates/partials/header.html:59
 msgid "Desk"
 msgstr "المكتب"
 
@@ -1100,8 +1710,8 @@ msgid "Type"
 msgstr "النوع"
 
 #: templates/notices/detail.html:27 templates/notices/new.html:15
-#: templates/notices/notice.html:54 templates/partials/header.html:16
-#: templates/partials/header.html:53
+#: templates/notices/notice.html:54 templates/partials/header.html:17
+#: templates/partials/header.html:58
 msgid "Source"
 msgstr "المصدر"
 
@@ -1307,9 +1917,148 @@ msgstr "تنزيل CSV"
 msgid "Download JSON"
 msgstr "تنزيل JSON"
 
+#: templates/notices/verify.html:5
+msgid "SHA-256 check"
+msgstr "فحص SHA-256"
+
+#: templates/notices/verify.html:6
+msgid "Is this the official notice?"
+msgstr "هل هذا هو الإعلان الرسمي؟"
+
+#: templates/notices/verify.html:7
+msgid ""
+"Drop a PDF someone sent you. Your browser computes its SHA-256 fingerprint "
+"and we look it up in the archive. The file itself never leaves your device."
+msgstr ""
+"أفلت ملف PDF أرسله إليك أحدهم. يحسب متصفحك بصمة SHA-256 ونبحث عنها في "
+"الأرشيف. لا يغادر الملف جهازك."
+
+#: templates/notices/verify.html:15
+msgid "Choose or drop a file"
+msgstr "اختر ملفًا أو أفلته هنا"
+
+#: templates/notices/verify.html:15
+msgid "PDF or image. Checked on your device."
+msgstr "PDF أو صورة. يُفحص على جهازك."
+
+#: templates/notices/verify.html:17
+msgid "or paste a fingerprint"
+msgstr "أو الصق بصمة"
+
+#: templates/notices/verify.html:19
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: templates/notices/verify.html:22
+msgid "Computing the fingerprint…"
+msgstr "جارٍ حساب البصمة…"
+
+#: templates/notices/verify.html:23
+msgid "Check"
+msgstr "افحص"
+
+#: templates/notices/verify.html:30
+msgid "That is not a SHA-256 fingerprint."
+msgstr "هذه ليست بصمة SHA-256."
+
+#: templates/notices/verify.html:31
+msgid "A fingerprint is 64 characters, 0 to 9 and a to f."
+msgstr "البصمة 64 حرفًا: من 0 إلى 9 ومن a إلى f."
+
+#: templates/notices/verify.html:35
+msgid "Match, withdrawn"
+msgstr "مطابق، مسحوب"
+
+#: templates/notices/verify.html:35
+msgid "Match"
+msgstr "مطابق"
+
+#: templates/notices/verify.html:36
+msgid "This file is in the archive, unchanged."
+msgstr "هذا الملف في الأرشيف، دون أي تغيير."
+
+#: templates/notices/verify.html:39
+msgid "Its issuer later withdrew this notice."
+msgstr "سحبت الجهة المصدرة هذا الإعلان لاحقًا."
+
+#: templates/notices/verify.html:43
+msgid "No archived notice has this fingerprint."
+msgstr "لا يوجد إعلان مؤرشف بهذه البصمة."
+
+#: templates/notices/verify.html:44
+msgid ""
+"The file may have been edited, re-saved or re-scanned, or it is a notice we "
+"have not archived. Even a one-byte change gives a completely different "
+"fingerprint."
+msgstr ""
+"ربما عُدّل الملف أو أعيد حفظه أو مسحه ضوئيًا، أو هو إعلان لم نؤرشفه. حتى "
+"تغيير بايت واحد يعطي بصمة مختلفة تمامًا."
+
+#: templates/notices/verify.html:52
+msgid ""
+"Every notice in Daftar is stored with the SHA-256 fingerprint of the "
+"original file."
+msgstr "كل إعلان في Daftar محفوظ مع بصمة SHA-256 للملف الأصلي."
+
+#: templates/notices/verify.html:53
+msgid "Any change to the file, however small, changes the fingerprint."
+msgstr "أي تغيير في الملف، مهما كان صغيرًا، يغيّر البصمة."
+
+#: templates/notices/verify.html:54
+msgid ""
+"If your copy's fingerprint matches, it is byte-for-byte the archived "
+"document."
+msgstr "إذا طابقت بصمة نسختك، فهي الوثيقة المؤرشفة نفسها بايتًا ببايت."
+
+#: templates/offline.html:4
+msgid "No connection"
+msgstr "لا يوجد اتصال"
+
+#: templates/offline.html:5
+msgid "You are offline."
+msgstr "أنت غير متصل."
+
+#: templates/offline.html:5
+msgid "Your connection is working."
+msgstr "اتصالك يعمل."
+
+#: templates/offline.html:7
+msgid ""
+"Daftar cannot reach the internet right now. Check your Wi-Fi or mobile data."
+" This page reloads by itself as soon as your connection is back."
+msgstr ""
+"لا يستطيع دفتر الوصول إلى الإنترنت الآن. تحقّق من شبكة Wi-Fi أو بيانات "
+"الجوال. ستُعاد تحميل هذه الصفحة تلقائيًا فور عودة الاتصال."
+
+#: templates/offline.html:10
+msgid ""
+"This page is only shown when Daftar cannot load. You are online, so carry on"
+" browsing."
+msgstr "تظهر هذه الصفحة فقط عندما يتعذر تحميل Daftar. أنت متصل، فتابع التصفح."
+
+#: templates/offline.html:13 templates/offline.html:15
+msgid "Checking your connection…"
+msgstr "جارٍ التحقق من الاتصال…"
+
+#: templates/offline.html:14
+msgid "Still offline. Trying again in a few seconds."
+msgstr "ما زلت غير متصل. سنحاول مجددًا خلال ثوانٍ."
+
+#: templates/offline.html:15
+msgid "You are back online."
+msgstr "عاد اتصالك بالإنترنت."
+
+#: templates/offline.html:17
+msgid "Try again"
+msgstr "أعد المحاولة"
+
+#: templates/offline.html:18
+msgid "Go to the register"
+msgstr "اذهب إلى السجل"
+
 #: templates/partials/footer.html:6 templates/partials/header.html:5
 msgid "Daftar home"
-msgstr "الصفحة الرئيسية لدفتر"
+msgstr "Daftar: الصفحة الرئيسية"
 
 #: templates/partials/footer.html:10
 msgid ""
@@ -1368,28 +2117,24 @@ msgstr "قيد التطوير"
 msgid "Primary"
 msgstr "الرئيسي"
 
-#: templates/partials/header.html:22
+#: templates/partials/header.html:23
 msgid "Language"
 msgstr "اللغة"
 
-#: templates/partials/header.html:26
+#: templates/partials/header.html:27
 msgid "Dark theme"
 msgstr "الوضع الداكن"
 
-#: templates/partials/header.html:35
-msgid "Sign out"
-msgstr "تسجيل الخروج"
-
-#: templates/partials/header.html:38 templates/partials/header.html:55
-#: templates/registration/login.html:43
+#: templates/partials/header.html:42 templates/partials/header.html:60
+#: templates/registration/login.html:44
 msgid "Sign in"
 msgstr "تسجيل الدخول"
 
-#: templates/partials/header.html:40
+#: templates/partials/header.html:44
 msgid "Menu"
 msgstr "القائمة"
 
-#: templates/partials/header.html:49
+#: templates/partials/header.html:53
 msgid "Mobile"
 msgstr "الجوال"
 
@@ -1405,10 +2150,6 @@ msgstr "للمحررين الذين يراجعون الإشعارات وينشر
 msgid "Username"
 msgstr "اسم المستخدم"
 
-#: templates/registration/login.html:23
-msgid "Password"
-msgstr "كلمة المرور"
-
 #: templates/registration/login.html:28
 msgid "Show password"
 msgstr "إظهار كلمة المرور"
@@ -1417,17 +2158,29 @@ msgstr "إظهار كلمة المرور"
 msgid "Hide password"
 msgstr "إخفاء كلمة المرور"
 
-#: templates/registration/login.html:48
+#: templates/registration/login.html:49
 msgid "or"
 msgstr "أو"
 
-#: templates/registration/login.html:59
+#: templates/registration/login.html:60
 msgid "Sign in with Google"
 msgstr "تسجيل الدخول عبر Google"
 
-#: templates/registration/login.html:62
+#: templates/registration/login.html:63
 msgid ""
 "Google sign-in works only for an address an administrator has added to your "
 "account."
 msgstr ""
 "يعمل تسجيل الدخول عبر Google فقط لعنوان أضافه أحد المسؤولين إلى حسابك."
+
+msgid "Open source"
+msgstr "مفتوح المصدر"
+
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s يوم"
+msgstr[1] "يوم واحد"
+msgstr[2] "يومان"
+msgstr[3] "%(days)s أيام"
+msgstr[4] "%(days)s يومًا"
+msgstr[5] "%(days)s يوم"

@@ -3,7 +3,7 @@ import logging
 from django.db import transaction
 from django.tasks import task
 
-from . import extract, wayback
+from . import sandbox, wayback
 from .models import Notice
 
 log = logging.getLogger(__name__)
@@ -41,7 +41,7 @@ def extract_text(notice_id):
     notice = Notice.objects.only("document", "mime_type").get(pk=notice_id)
     try:
         with notice.document.open("rb") as fh:
-            text, method = extract.extract(fh.read(), notice.mime_type)
+            text, method = sandbox.extract(fh.read(), notice.mime_type)
     except Exception as exc:
         log.exception("Text extraction failed for notice %s", notice_id)
         Notice.objects.filter(pk=notice_id).update(extraction_status=Job.FAILED, processing_error=f"Extract: {exc}")

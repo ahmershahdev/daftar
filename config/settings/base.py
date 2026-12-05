@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     "allauth.socialaccount.providers.google",
     "apps.core",
+    "apps.accounts",
     "apps.notices",
 ]
 
@@ -46,6 +47,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "apps.accounts.middleware.AccountSecurityMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     "apps.core.security.ratelimit.RateLimitMiddleware",
@@ -114,9 +116,30 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {"NAME": "apps.accounts.validators.CharacterVarietyValidator"},
 ]
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "core:home"
+
+# Resend's SMTP gateway: the API key is the password. Without a key, mail is printed to the console.
+RESEND_API_KEY = env("RESEND_API_KEY", "")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "Daftar <noreply@localhost>")
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.resend.com",
+            "port": 465,
+            "use_ssl": True,
+            "username": "resend",
+            "password": RESEND_API_KEY,
+            "timeout": 10,
+        },
+    }
+    if RESEND_API_KEY
+    else {"BACKEND": "django.core.mail.backends.console.EmailBackend"}
+}
 
 AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",
@@ -163,7 +186,6 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
-WHITENOISE_MAX_AGE = 60 * 60 * 24 * 365
 
 DATA_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 200
@@ -187,11 +209,21 @@ WAYBACK_SECRET_KEY = env("WAYBACK_SECRET_KEY", "")
 TESSERACT_CMD = env("TESSERACT_CMD", "tesseract")
 OCR_LANGUAGES = env("OCR_LANGUAGES", "eng+urd+ara")
 EXTRACT_MAX_PAGES = 60
+EXTRACT_SANDBOX = env("EXTRACT_SANDBOX", "true").lower() == "true"
+EXTRACT_TIMEOUT = 300
+EXTRACT_CPU_SECONDS = 240
+EXTRACT_MEMORY_LIMIT = 1024 * 1024 * 1024
 
 SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_AGE = 60 * 60 * 8
+SESSION_IDLE_TIMEOUT = int(env("SESSION_IDLE_TIMEOUT", str(60 * 30)))
+EMAIL_CODE_TTL = 10 * 60
+EMAIL_CODE_MAX_ATTEMPTS = 5
+TWO_FACTOR_MAX_ATTEMPTS = 5
+TWO_FACTOR_REQUIRED_FOR_STAFF = env("TWO_FACTOR_REQUIRED_FOR_STAFF", "true").lower() == "true"
+ADMINS = [("Daftar admin", address.strip()) for address in env("DJANGO_ADMINS", "").split(",") if address.strip()]
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
 CSRF_FAILURE_VIEW = "apps.core.views.csrf_failure"
@@ -215,6 +247,7 @@ SECURE_CSP = {
     # Browsers apply form-action to redirects after a form post, and the Google button redirects to Google.
     "form-action": [CSP.SELF, "https://accounts.google.com"],
     "manifest-src": [CSP.SELF],
+    "worker-src": [CSP.SELF],
 }
 
 ADMIN_URL = env("DJANGO_ADMIN_URL", "admin/")
@@ -226,6 +259,8 @@ REVIEW_REQUIRE_SECOND_PERSON = env_bool("REVIEW_REQUIRE_SECOND_PERSON", True)
 RATE_LIMITS = [
     {"prefix": "/accounts/login/", "methods": ["POST"], "limit": 5, "window": 300},
     {"prefix": f"/{ADMIN_URL}login/", "methods": ["POST"], "limit": 5, "window": 300},
+    {"prefix": "/accounts/password/", "methods": ["POST"], "limit": 10, "window": 900},
+    {"prefix": "/accounts/two-factor/", "methods": ["POST"], "limit": 10, "window": 300},
     {"prefix": "/", "methods": ["POST", "PUT", "PATCH", "DELETE"], "limit": 60, "window": 60},
     {"prefix": "/", "methods": ["GET", "HEAD"], "limit": 300, "window": 60},
 ]

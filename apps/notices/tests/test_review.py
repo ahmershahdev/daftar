@@ -185,9 +185,9 @@ def test_admin_cannot_change_notices(client, issuer):
 def test_desk_edit_and_status_buttons(client, issuer, reviewer, publisher):
     notice = draft(issuer, reviewer)
     client.force_login(reviewer)
-    page = client.get(f"/desk/n/{notice.public_id}/").content.decode()
+    page = client.get(f"/desk/notices/{notice.public_id}/").content.decode()
     assert "Send for review" in page and ">Publish<" not in page
-    edit_page = client.get(f"/desk/n/{notice.public_id}/edit/")
+    edit_page = client.get(f"/desk/notices/{notice.public_id}/edit/")
     assert edit_page.status_code == 200 and 'name="h-TOTAL_FORMS"' in edit_page.content.decode()
 
     form = {
@@ -207,16 +207,33 @@ def test_desk_edit_and_status_buttons(client, issuer, reviewer, publisher):
         "h-0-starts_on": "2026-03-20",
         "h-0-ends_on": "2026-03-22",
     }
-    assert client.post(f"/desk/n/{notice.public_id}/edit/", form).status_code == 302
+    assert client.post(f"/desk/notices/{notice.public_id}/edit/", form).status_code == 302
     notice.refresh_from_db()
     assert notice.title == "Eid ul-Fitr" and notice.holidays.count() == 1
 
-    stale = client.post(f"/desk/n/{notice.public_id}/edit/", {**form, "title": "Again", "version": notice.version - 1})
+    stale = client.post(
+        f"/desk/notices/{notice.public_id}/edit/", {**form, "title": "Again", "version": notice.version - 1}
+    )
     assert "Someone else saved this notice" in stale.content.decode()
 
-    client.post(f"/desk/n/{notice.public_id}/status/submit/", {"version": notice.version})
+    client.post(f"/desk/notices/{notice.public_id}/status/submit/", {"version": notice.version})
     client.force_login(publisher)
     notice.refresh_from_db()
-    response = client.post(f"/desk/n/{notice.public_id}/status/publish/", {"version": notice.version}, follow=True)
+    response = client.post(
+        f"/desk/notices/{notice.public_id}/status/publish/", {"version": notice.version}, follow=True
+    )
     assert "Done: Publish." in response.content.decode()
     assert Notice.objects.get(pk=notice.pk).status == Notice.Status.PUBLISHED
+
+
+def test_review_actions_reach_the_audit_log(issuer, reviewer, publisher):
+    from apps.accounts.audit import verify_chain
+    from apps.accounts.models import AuditEvent
+
+    notice = draft(issuer, reviewer)
+    step(notice, "submit", reviewer)
+    step(notice, "publish", publisher)
+    events = AuditEvent.objects.filter(action__startswith="notice_").order_by("id")
+    actions = list(events.values_list("action", "actor_name"))
+    assert actions == [("notice_submitted", "rita"), ("notice_published", "paul")]
+    assert verify_chain()[0]

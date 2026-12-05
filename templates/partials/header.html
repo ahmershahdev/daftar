@@ -1,4 +1,4 @@
-{% load i18n daftar %}{% url 'core:home' as home_url %}{% url 'core:about' as about_url %}{% url 'register' as register_url %}
+{% load i18n daftar %}{% url 'core:home' as home_url %}{% url 'core:about' as about_url %}{% url 'register' as register_url %}{% url 'verify' as verify_url %}
 <header class="header" data-header>
   <div class="wrap">
     <div class="header__bar">
@@ -12,6 +12,7 @@
         <span class="nav__blob" aria-hidden="true"></span>
         <a href="{{ home_url }}"{% if request.path == home_url %} aria-current="page"{% endif %}>{% translate "Home" %}</a>
         <a href="{{ register_url }}"{% if request.path == register_url %} aria-current="page"{% endif %}>{% translate "Notices" %}</a>
+        <a href="{{ verify_url }}"{% if request.path == verify_url %} aria-current="page"{% endif %}>{% translate "Verify" %}</a>
         <a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>{% translate "About" %}</a>
         <a href="{{ REPOSITORY_URL }}" rel="noopener">{% translate "Source" %}</a>
         {% if perms.notices.add_notice %}<a href="{% url 'notices:desk' %}"{% if request.path|slice:":6" == "/desk/" %} aria-current="page"{% endif %}>{% translate "Desk" %}</a>{% endif %}
@@ -31,6 +32,9 @@
           </svg>
         </button>
         {% if user.is_authenticated %}
+          <a class="header__account" href="{% url 'accounts:security' %}" aria-label="{% translate 'Account security' %}" title="{% translate 'Account security' %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </a>
           <form class="header__signin" method="post" action="{% url 'logout' %}">{% csrf_token %}
             {% include "partials/button.html" with label=_("Sign out") variant="ghost" size="sm" type="submit" %}
           </form>
@@ -49,12 +53,13 @@
   <nav class="drawer__inner" aria-label="{% translate 'Mobile' %}">
     <a href="{{ home_url }}" data-i="0"><small>01</small>{% translate "Home" %}</a>
     <a href="{{ register_url }}" data-i="1"><small>02</small>{% translate "Notices" %}</a>
-    <a href="{{ about_url }}" data-i="2"><small>03</small>{% translate "About" %}</a>
-    <a href="{{ REPOSITORY_URL }}" rel="noopener" data-i="3"><small>04</small>{% translate "Source" %}</a>
-    {% if perms.notices.add_notice %}<a href="{% url 'notices:desk' %}" data-i="4"><small>05</small>{% translate "Desk" %}</a>{% endif %}
-    {% if not user.is_authenticated %}<a href="{% url 'login' %}" data-i="4"><small>05</small>{% translate "Sign in" %}</a>{% endif %}
+    <a href="{{ verify_url }}" data-i="2"><small>03</small>{% translate "Verify" %}</a>
+    <a href="{{ about_url }}" data-i="3"><small>04</small>{% translate "About" %}</a>
+    <a href="{{ REPOSITORY_URL }}" rel="noopener" data-i="4"><small>05</small>{% translate "Source" %}</a>
+    {% if perms.notices.add_notice %}<a href="{% url 'notices:desk' %}" data-i="5"><small>06</small>{% translate "Desk" %}</a>{% endif %}
+    {% if user.is_authenticated %}<a href="{% url 'accounts:security' %}" data-i="5"><small>06</small>{% translate "Account security" %}</a>{% else %}<a href="{% url 'login' %}" data-i="5"><small>06</small>{% translate "Sign in" %}</a>{% endif %}
     {% if meta.i18n %}{% language_links as langs %}
-      <div class="drawer__langs" data-i="5">{% for l in langs %}<a href="{{ l.url }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.name }}</a>{% endfor %}</div>
+      <div class="drawer__langs" data-i="6">{% for l in langs %}<a href="{{ l.url }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.name }}</a>{% endfor %}</div>
     {% endif %}
   </nav>
 </div>

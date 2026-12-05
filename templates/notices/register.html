@@ -27,9 +27,9 @@
   </form>
 
   <div class="register__tools">
-    <a class="link-u" href="{% url 'notice_feed' %}{% querystring q=None issued_from=None issued_to=None sort=None cursor=None %}">{% translate "Subscribe (Atom feed)" %}</a>
-    <a class="link-u" href="{% url 'notice_export' 'csv' %}{% querystring cursor=None %}" rel="nofollow" download>{% translate "Download CSV" %}</a>
-    <a class="link-u" href="{% url 'notice_export' 'json' %}{% querystring cursor=None %}" rel="nofollow" download>{% translate "Download JSON" %}</a>
+    <a href="{% url 'notice_feed' %}{% querystring q=None issued_from=None issued_to=None sort=None cursor=None %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2"/></svg>{% translate "Subscribe (Atom feed)" %}</a>
+    <a href="{% url 'notice_export' 'csv' %}{% querystring cursor=None %}" rel="nofollow" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>{% translate "Download CSV" %}</a>
+    <a href="{% url 'notice_export' 'json' %}{% querystring cursor=None %}" rel="nofollow" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>{% translate "Download JSON" %}</a>
   </div>
   <p class="results__status" id="results-status" role="status">{% include "notices/_results_status.html" %}</p>
   <div id="results">{% include "notices/_results.html" %}</div>

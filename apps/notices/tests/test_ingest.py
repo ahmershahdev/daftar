@@ -115,7 +115,8 @@ def test_job_cannot_be_claimed_twice(issuer, pdf_bytes):
 
 @pytest.mark.django_db
 def test_desk_requires_permission(client, issuer):
-    assert client.get("/desk/").status_code == 403
+    response = client.get("/desk/")
+    assert response.status_code == 302 and response.headers["Location"].startswith("/accounts/login/?next=/desk/")
     User.objects.create_user("visitor", password="a-long-test-password")
     client.login(username="visitor", password="a-long-test-password")
     assert client.get("/desk/new/").status_code == 403
@@ -138,7 +139,7 @@ def test_reviewer_uploads_and_sees_status(client, reviewer, issuer, pdf_bytes, d
     assert notice.sha256 in page.content.decode()
     partial = client.get(response.url, headers={"HX-Request": "true"})
     assert 'id="status"' in partial.content.decode() and "<html" not in partial.content.decode()
-    download = client.get(f"/desk/n/{notice.public_id}/document/")
+    download = client.get(f"/desk/notices/{notice.public_id}/document/")
     assert download.headers["Content-Security-Policy"].startswith("sandbox")
     assert "attachment" in download.headers["Content-Disposition"]
 

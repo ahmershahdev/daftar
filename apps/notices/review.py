@@ -8,6 +8,8 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from apps.accounts import audit
+
 from .models import Holiday, Notice, Revision
 from .services import StaleEdit
 
@@ -140,6 +142,7 @@ def transition(notice_id, key, user, expected_version, note=""):
         Notice.objects.filter(pk=notice.pk).update(**fields)
         notice.refresh_from_db()
         _record(notice, t.action, user, {"status": [t.source, t.target]}, note)
+        audit.record(f"notice_{t.action}", actor=user, target=str(notice.public_id), version=notice.version)
     return notice
 
 

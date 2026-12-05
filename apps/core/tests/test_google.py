@@ -8,6 +8,7 @@ from django.contrib.auth.models import User
 from django.contrib.messages import get_messages
 from django.contrib.messages.storage.fallback import FallbackStorage
 from django.contrib.sessions.backends.cache import SessionStore
+from django.db import IntegrityError, transaction
 from django.test import RequestFactory
 
 from apps.core.auth import StaffGoogleAdapter
@@ -98,10 +99,9 @@ def test_unverified_addresses_are_refused(google, staff):
     assert "did not confirm" in refused(google_login("rita@example.org", verified=False))[0]
 
 
-def test_disabled_and_ambiguous_accounts_are_refused(google, staff):
-    User.objects.create_user("rita2", email="rita@example.org")
-    assert "No reviewer account" in refused(google_login("rita@example.org"))[0]
-    User.objects.filter(username="rita2").delete()
+def test_disabled_accounts_are_refused_and_emails_cannot_be_shared(google, staff):
+    with pytest.raises(IntegrityError), transaction.atomic():
+        User.objects.create_user("rita2", email="RITA@example.org")
     staff.is_active = False
     staff.save()
     assert "No reviewer account" in refused(google_login("rita@example.org"))[0]
@@ -121,7 +121,7 @@ def test_a_linked_account_is_refused_once_disabled(google, staff):
 
 
 def test_allauth_signup_and_password_pages_are_not_routed(client, db):
-    for path in ("/accounts/signup/", "/accounts/password/reset/", "/accounts/email/", "/accounts/3rdparty/"):
+    for path in ("/accounts/signup/", "/accounts/password/reset/key/1-x/", "/accounts/email/", "/accounts/3rdparty/"):
         assert client.get(path).status_code == 404
 
 

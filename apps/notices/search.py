@@ -83,7 +83,7 @@ def _decode_cursor(cursor, fingerprint):
 
 
 def _highlight(fragment):
-    return mark_safe(escape(fragment).replace(_OPEN, "<mark>").replace(_CLOSE, "</mark>"))  # noqa: S308 - escaped first
+    return mark_safe(escape(fragment).replace(_OPEN, "<mark>").replace(_CLOSE, "</mark>"))  # noqa: S308  # nosec B308 B703 - escaped first
 
 
 def _excerpt(window, needle):
@@ -94,7 +94,7 @@ def _excerpt(window, needle):
         return escape(window)
     end = at + len(needle)
     marked = f"{escape(window[:at])}<mark>{escape(window[at:end])}</mark>{escape(window[end:])}"
-    return mark_safe(marked)  # noqa: S308 - every piece is escaped
+    return mark_safe(marked)  # noqa: S308  # nosec B308 B703 - every piece is escaped
 
 
 def _sort(params):
@@ -164,7 +164,7 @@ def search(params, cursor=None, snippets=True):
     if keys:
         qs = qs.filter(_after(sort, keys))
 
-    rows = list(qs[: PAGE_SIZE + 1])
+    rows = list(qs.prefetch_related("holidays")[: PAGE_SIZE + 1])
     more = len(rows) > PAGE_SIZE
     rows = rows[:PAGE_SIZE]
     for notice in rows:

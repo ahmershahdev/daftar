@@ -1,0 +1,7 @@
+<div class="field{% if field.errors %} field--error{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  <input class="input{% if code %} input--code{% endif %}" type="{{ type|default:'text' }}" name="{{ field.html_name }}" id="{{ field.id_for_label }}"
+         {% if type != "password" %}value="{{ field.value|default_if_none:'' }}"{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if code %} inputmode="numeric" autocapitalize="none" spellcheck="false"{% endif %}
+         required{% if field.errors %} aria-invalid="true" aria-describedby="{{ field.id_for_label }}-error"{% endif %}>
+  {% if field.errors %}<p class="field__error" id="{{ field.id_for_label }}-error">{{ field.errors|join:" " }}</p>{% elif field.help_text and type == "password" %}<p class="field__help">{{ field.help_text|striptags|truncatewords:30 }}</p>{% endif %}
+</div>

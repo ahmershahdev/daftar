@@ -199,6 +199,131 @@ function initYear() {
   for (const el of document.querySelectorAll("[data-year]")) el.textContent = String(new Date().getFullYear());
 }
 
+// navigator.onLine only knows whether a network adapter is up, so a small request to /healthz confirms real access.
+async function reachable() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const response = await fetch("/healthz", { cache: "no-store", signal: controller.signal });
+    return response.ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function initConnection() {
+  const bar = document.querySelector("[data-net]");
+  const page = document.querySelector("[data-offline-page]");
+  let offline = false;
+  let hideTimer;
+
+  const show = (isOffline) => {
+    if (!bar || isOffline === offline) return;
+    offline = isOffline;
+    clearTimeout(hideTimer);
+    bar.querySelector("[data-net-text]").textContent = isOffline ? bar.dataset.offlineText : bar.dataset.onlineText;
+    bar.classList.toggle("net--online", !isOffline);
+    bar.hidden = false;
+    if (!isOffline) hideTimer = setTimeout(() => (bar.hidden = true), 3000);
+  };
+  const check = async () => show(!(await reachable()));
+
+  addEventListener("offline", () => show(true));
+  addEventListener("online", check);
+  document.addEventListener("htmx:sendError", check);
+  if (!navigator.onLine) show(true);
+
+  if (!page) return;
+  const status = page.querySelector("[data-offline-status]");
+  // The service worker serves this page in place of the one that failed, so reloading opens the page the reader wanted.
+  const servedInPlace = location.pathname !== page.dataset.offlinePath;
+  const setState = (state) => {
+    page.dataset.state = state;
+    for (const el of page.querySelectorAll("[data-when]")) el.hidden = el.dataset.when !== state;
+    const title = page.querySelector("[data-offline-title]");
+    title.textContent = state === "online" ? title.dataset.onlineText : title.dataset.offlineText;
+    document.title = `${title.textContent.replace(/[.۔]$/, "")} · Daftar`;
+  };
+  let delay = 3000;
+  let timer;
+  const attempt = async () => {
+    clearTimeout(timer);
+    status.textContent = status.dataset.checking;
+    if (await reachable()) {
+      show(false);
+      if (servedInPlace) {
+        status.textContent = status.dataset.back;
+        location.reload();
+        return;
+      }
+      setState("online");
+      status.textContent = "";
+      return;
+    }
+    setState("offline");
+    status.textContent = status.dataset.waiting;
+    delay = Math.min(delay * 1.5, 30000);
+    timer = setTimeout(attempt, delay);
+  };
+  const run = () => {
+    attempt().catch(() => setState("offline"));
+  };
+  page.querySelector("[data-offline-retry]")?.addEventListener("click", () => {
+    delay = 3000;
+    run();
+  });
+  addEventListener("online", run);
+  addEventListener("offline", () => {
+    setState("offline");
+    run();
+  });
+  run();
+}
+
+function initVerify() {
+  const form = document.querySelector("[data-verify]");
+  if (!form || !crypto.subtle) return;
+  const input = form.querySelector("[data-verify-file]");
+  const hash = form.querySelector("[data-verify-hash]");
+  const name = form.querySelector("[data-verify-name]");
+  const status = form.querySelector("[data-verify-status]");
+  const zone = form.querySelector("[data-verify-drop]");
+  const check = async (file) => {
+    if (!file) return;
+    name.textContent = file.name;
+    status.textContent = status.dataset.hashing;
+    const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    hash.value = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+    status.textContent = "";
+    form.requestSubmit();
+  };
+  const run = (file) => {
+    check(file).catch(() => {
+      status.textContent = "";
+    });
+  };
+  input.addEventListener("change", () => run(input.files[0]));
+  for (const type of ["dragenter", "dragover"]) {
+    zone.addEventListener(type, (event) => {
+      event.preventDefault();
+      zone.classList.add("is-over");
+    });
+  }
+  zone.addEventListener("dragleave", () => zone.classList.remove("is-over"));
+  zone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    zone.classList.remove("is-over");
+    run(event.dataTransfer.files[0]);
+  });
+}
+
+function initServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));
+}
+
 initTheme();
 initHeader();
 initNavBlob();
@@ -210,3 +335,6 @@ initToTop();
 initPasswordToggles();
 initDropzones();
 initYear();
+initConnection();
+initVerify();
+initServiceWorker();

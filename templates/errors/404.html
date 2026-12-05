@@ -4,6 +4,15 @@
   <span class="error-page__code">{% translate "Error" %} 404</span>
   <h1>{% translate "This page is not in the register." %}</h1>
   <p>{% translate "The link may be mistyped, or the page may have moved. Notices themselves are never deleted, only withdrawn." %}</p>
-  <div>{% url 'core:home' as home_url %}{% translate "Back to the register" as back %}{% include "partials/button.html" with label=back href=home_url %}</div>
+  <form class="error-page__search" action="{% url 'register' %}" method="get" role="search">
+    <label class="visually-hidden" for="lost-q">{% translate "Search the register" %}</label>
+    <input id="lost-q" type="search" name="q" maxlength="200" placeholder="{% translate 'Search notices, e.g. Eid 2026' %}">
+    {% translate "Search" as search %}{% include "partials/button.html" with label=search type="submit" %}
+  </form>
+  <ul class="error-page__links">
+    <li><a href="{% url 'core:home' %}">{% translate "Home" %}</a></li>
+    <li><a href="{% url 'register' %}">{% translate "All notices" %}</a></li>
+    <li><a href="{% url 'core:about' %}">{% translate "About Daftar" %}</a></li>
+  </ul>
 </section>
 {% endblock %}

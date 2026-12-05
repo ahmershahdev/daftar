@@ -1,0 +1,12 @@
+{% autoescape off %}{{ subject }}
+
+{% for line in lines %}{{ line }}
+
+{% endfor %}{% if code %}    {{ code }}
+
+{% endif %}{% if action %}{{ action }}: {{ security_url }}
+
+{% endif %}--
+Daftar · {{ site_url }}
+Sent {{ sent_at|date:"j F Y, H:i e" }}. You get these emails because you have a reviewer account.
+{% endautoescape %}

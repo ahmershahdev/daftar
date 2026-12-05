@@ -8,6 +8,7 @@ from django.db import models
 from django.db.models import F, Func, Q, Value
 from django.db.models.functions import Concat, Left, Lower
 from django.urls import reverse
+from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.security.fields import EncryptedTextField
@@ -27,6 +28,9 @@ def document_path(instance, filename):
     # Content-addressed; the uploaded name never reaches the filesystem.
     ext = filename.rsplit(".", 1)[-1].lower()
     return f"documents/{instance.sha256[:2]}/{instance.sha256}.{ext}"
+
+
+SLUG_MAX = 80
 
 
 class Country(models.Model):
@@ -160,7 +164,18 @@ class Notice(models.Model):
         return self.title
 
     def get_absolute_url(self):
+        if slug := self.slug:
+            return reverse("notice", args=[self.public_id, slug])
         return reverse("notice", args=[self.public_id])
+
+    @property
+    def slug(self):
+        """Readable part of the public URL. The UUID alone identifies the notice; the slug only follows the title."""
+        slug = slugify(self.title)
+        if len(slug) > SLUG_MAX:
+            slug = slug[:SLUG_MAX].rsplit("-", 1)[0]
+        # /notices/<uuid>/document/ is the PDF download, so a title that slugifies to "document" gets no slug.
+        return "" if slug == "document" else slug
 
     @property
     def is_public(self):
