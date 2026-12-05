@@ -4,19 +4,25 @@
   <header class="desk__head desk__head--split">
     <div>
       <span class="eyebrow">{% translate "Desk" %}</span>
-      <h1>{% translate "Recent notices" %}</h1>
+      <h1>{% translate "Notices" %}</h1>
     </div>
     {% url 'notices:new' as new_url %}{% translate "Add a notice" as add %}{% include "partials/button.html" with label=add href=new_url magnetic=True %}
   </header>
+  <nav class="tabs" aria-label="{% translate 'Filter by status' %}">
+    {% for value, label, count in tabs %}
+      <a href="{% if value %}?status={{ value }}{% else %}{% url 'notices:desk' %}{% endif %}"{% if value == status %} aria-current="page"{% endif %}>{{ label }} <small>{{ count }}</small></a>
+    {% endfor %}
+  </nav>
   {% if notices %}
     <table class="ledger">
-      <caption class="visually-hidden">{% translate "Most recently added notices" %}</caption>
-      <thead><tr><th scope="col">{% translate "Country" %}</th><th scope="col">{% translate "Title" %}</th><th scope="col">{% translate "Archive" %}</th><th scope="col">{% translate "Text" %}</th></tr></thead>
+      <caption class="visually-hidden">{% translate "Most recently changed notices" %}</caption>
+      <thead><tr><th scope="col">{% translate "Country" %}</th><th scope="col">{% translate "Title" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Archive" %}</th><th scope="col">{% translate "Text" %}</th></tr></thead>
       <tbody>
         {% for n in notices %}
           <tr>
             <td>{{ n.issuer.country_id }}</td>
             <td><a class="link-u" href="{% url 'notices:detail' n.public_id %}">{{ n.title }}</a><br><small class="mono">{{ n.issuer.name }} · {{ n.issued_on|date:"Y-m-d" }}</small></td>
+            <td><span class="chip chip--{{ n.status }}">{{ n.get_status_display }}</span></td>
             <td><span class="chip chip--{{ n.archive_status }}">{{ n.get_archive_status_display }}</span></td>
             <td><span class="chip chip--{{ n.extraction_status }}">{{ n.get_extraction_status_display }}</span></td>
           </tr>

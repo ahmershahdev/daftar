@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Daftar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:02+0000\n"
+"POT-Creation-Date: 2026-12-05 14:18+0000\n"
 "PO-Revision-Date: 2026-12-05 14:00+0000\n"
 "Last-Translator: Daftar contributors\n"
 "Language-Team: Daftar contributors <https://github.com/ahmershahdev/daftar/issues>\n"
@@ -210,7 +210,7 @@ msgstr "رابط الإشعار"
 msgid "Or upload the file"
 msgstr "أو ارفع الملف"
 
-#: apps/notices/forms.py:23 templates/notices/desk.html:14
+#: apps/notices/forms.py:23 templates/notices/desk.html:19
 msgid "Title"
 msgstr "العنوان"
 
@@ -257,7 +257,7 @@ msgid "Eid ul-Fitr, عید الفطر, circular number…"
 msgstr "عيد الفطر، Eid ul-Fitr، رقم التعميم…"
 
 #: apps/notices/forms.py:50 templates/core/home.html:95
-#: templates/notices/desk.html:14
+#: templates/notices/desk.html:19
 msgid "Country"
 msgstr "الدولة"
 
@@ -273,11 +273,13 @@ msgstr "أي جهة"
 msgid "Anyone"
 msgstr "الجميع"
 
-#: apps/notices/forms.py:59 templates/notices/notice.html:23
+#: apps/notices/forms.py:59 apps/notices/forms.py:122
+#: templates/notices/notice.html:23
 msgid "From"
 msgstr "من"
 
-#: apps/notices/forms.py:60 templates/notices/notice.html:23
+#: apps/notices/forms.py:60 apps/notices/forms.py:123
+#: templates/notices/notice.html:23
 msgid "To"
 msgstr "إلى"
 
@@ -285,146 +287,309 @@ msgstr "إلى"
 msgid "Sort"
 msgstr "الترتيب"
 
-#: apps/notices/forms.py:67
+#: apps/notices/forms.py:67 apps/notices/forms.py:128
 msgid "The end date is before the start date."
 msgstr "تاريخ النهاية يسبق تاريخ البداية."
 
-#: apps/notices/models.py:18
+#: apps/notices/forms.py:76
+msgid "Amends notice (ID)"
+msgstr "يعدّل الإشعار (المعرّف)"
+
+#: apps/notices/forms.py:78
+msgid "The ID from the public page of the notice this one changes."
+msgstr "معرّف الإشعار الذي يعدّله هذا الإشعار، من صفحته العامة."
+
+#: apps/notices/forms.py:81
+msgid "Reason for the change"
+msgstr "سبب التغيير"
+
+#: apps/notices/forms.py:108
+msgid "A notice cannot amend itself."
+msgstr "لا يمكن للإشعار أن يعدّل نفسه."
+
+#: apps/notices/forms.py:111
+msgid "No notice has this ID."
+msgstr "لا يوجد إشعار بهذا المعرّف."
+
+#: apps/notices/forms.py:121 templates/notices/notice.html:23
+msgid "Holiday"
+msgstr "العطلة"
+
+#: apps/notices/models.py:19
 msgid "Must be a lowercase SHA-256 hex digest."
 msgstr "يجب أن يكون ملخص SHA-256 سداسيًا بأحرف صغيرة."
 
-#: apps/notices/models.py:33
+#: apps/notices/models.py:34
 msgid "ISO 3166-1 alpha-2"
 msgstr "ISO 3166-1 alpha-2"
 
-#: apps/notices/models.py:39
+#: apps/notices/models.py:40
 msgid "countries"
 msgstr "الدول"
 
-#: apps/notices/models.py:47
+#: apps/notices/models.py:48
 msgid "Cabinet / Prime Minister's office"
 msgstr "مجلس الوزراء / مكتب رئيس الوزراء"
 
-#: apps/notices/models.py:48
+#: apps/notices/models.py:49
 msgid "Civil service / establishment"
 msgstr "الخدمة المدنية"
 
-#: apps/notices/models.py:49
+#: apps/notices/models.py:50
 msgid "Central bank"
 msgstr "البنك المركزي"
 
-#: apps/notices/models.py:50 apps/notices/models.py:73
+#: apps/notices/models.py:51 apps/notices/models.py:74
 msgid "Stock exchange"
 msgstr "البورصة"
 
-#: apps/notices/models.py:51
+#: apps/notices/models.py:52
 msgid "Ministry or department"
 msgstr "وزارة أو إدارة"
 
-#: apps/notices/models.py:52
+#: apps/notices/models.py:53
 msgid "Provincial or emirate government"
 msgstr "حكومة إقليم أو إمارة"
 
-#: apps/notices/models.py:53
+#: apps/notices/models.py:54
 msgid "Other"
 msgstr "أخرى"
 
-#: apps/notices/models.py:71
+#: apps/notices/models.py:72
 msgid "All government offices"
 msgstr "جميع الجهات الحكومية"
 
-#: apps/notices/models.py:72
+#: apps/notices/models.py:73
 msgid "Banks"
 msgstr "البنوك"
 
-#: apps/notices/models.py:74
+#: apps/notices/models.py:75
 msgid "One ministry or department"
 msgstr "وزارة أو إدارة واحدة"
 
-#: apps/notices/models.py:75
+#: apps/notices/models.py:76
 msgid "One province or emirate"
 msgstr "إقليم أو إمارة واحدة"
 
-#: apps/notices/models.py:76
+#: apps/notices/models.py:77
 msgid "General public"
 msgstr "عامة الناس"
 
-#: apps/notices/models.py:79
+#: apps/notices/models.py:80
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: apps/notices/models.py:80
+#: apps/notices/models.py:81
 msgid "Running"
 msgstr "قيد التنفيذ"
 
-#: apps/notices/models.py:81
+#: apps/notices/models.py:82
 msgid "Done"
 msgstr "مكتمل"
 
-#: apps/notices/models.py:82
+#: apps/notices/models.py:83
 msgid "Failed"
 msgstr "فشل"
 
-#: apps/notices/models.py:83
+#: apps/notices/models.py:84
 msgid "Skipped"
 msgstr "تم التخطي"
 
-#: apps/notices/models.py:86
+#: apps/notices/models.py:87
 msgid "Embedded PDF text"
 msgstr "نص مضمّن في PDF"
 
-#: apps/notices/models.py:87
+#: apps/notices/models.py:88
 msgid "OCR"
 msgstr "التعرف الضوئي"
 
-#: apps/notices/models.py:88
+#: apps/notices/models.py:89
 msgid "No text found"
 msgstr "لم يُعثر على نص"
 
-#: apps/notices/models.py:91
+#: apps/notices/models.py:92
 msgid "Draft"
 msgstr "مسودة"
 
-#: apps/notices/models.py:92
+#: apps/notices/models.py:93
 msgid "In review"
 msgstr "قيد المراجعة"
 
-#: apps/notices/models.py:93
+#: apps/notices/models.py:94 apps/notices/models.py:211
 msgid "Published"
 msgstr "منشور"
 
-#: apps/notices/models.py:94
+#: apps/notices/models.py:95 apps/notices/models.py:212
 msgid "Withdrawn"
 msgstr "مسحوب"
 
-#: apps/notices/models.py:111
+#: apps/notices/models.py:112
 msgid "Clean"
 msgstr "سليم"
 
-#: apps/notices/models.py:111
+#: apps/notices/models.py:112
 msgid "Not scanned"
 msgstr "لم يُفحص"
 
-#: apps/notices/models.py:137
+#: apps/notices/models.py:138
 msgid "Stored encrypted; never shown publicly."
 msgstr "يُخزَّن مشفّرًا ولا يُعرض علنًا أبدًا."
 
-#: apps/notices/seo.py:27 apps/notices/views.py:28
-#: templates/partials/header.html:14 templates/partials/header.html:51
+#: apps/notices/models.py:207
+msgid "Added"
+msgstr "أُضيف"
+
+#: apps/notices/models.py:208
+msgid "Edited"
+msgstr "عُدّل"
+
+#: apps/notices/models.py:209
+msgid "Sent for review"
+msgstr "أُرسل للمراجعة"
+
+#: apps/notices/models.py:210
+msgid "Sent back to draft"
+msgstr "أُعيد إلى المسودة"
+
+#: apps/notices/models.py:213
+msgid "Restored"
+msgstr "استُعيد"
+
+#: apps/notices/review.py:19
+msgid "title"
+msgstr "العنوان"
+
+#: apps/notices/review.py:20
+msgid "issuer"
+msgstr "الجهة المصدرة"
+
+#: apps/notices/review.py:21
+msgid "date issued"
+msgstr "تاريخ الإصدار"
+
+#: apps/notices/review.py:22
+msgid "scope"
+msgstr "النطاق"
+
+#: apps/notices/review.py:23
+msgid "reference number"
+msgstr "الرقم المرجعي"
+
+#: apps/notices/review.py:24
+msgid "amended notice"
+msgstr "الإشعار المعدَّل"
+
+#: apps/notices/review.py:25
+msgid "source link"
+msgstr "رابط المصدر"
+
+#: apps/notices/review.py:26
+msgid "text"
+msgstr "النص"
+
+#: apps/notices/review.py:27
+msgid "holidays"
+msgstr "العطلات"
+
+#: apps/notices/review.py:46
+msgid "Send for review"
+msgstr "إرسال للمراجعة"
+
+#: apps/notices/review.py:48
+msgid "Send back to draft"
+msgstr "إعادة إلى المسودة"
+
+#: apps/notices/review.py:50
+msgid "Publish"
+msgstr "نشر"
+
+#: apps/notices/review.py:52
+msgid "Withdraw"
+msgstr "سحب"
+
+#: apps/notices/review.py:55
+msgid "Restore"
+msgstr "استعادة"
+
+#: apps/notices/review.py:119
+msgid "Unknown action."
+msgstr "إجراء غير معروف."
+
+#: apps/notices/review.py:121 apps/notices/review.py:149
+msgid "You do not have permission to do that."
+msgstr "ليس لديك إذن بذلك."
+
+#: apps/notices/review.py:124
+msgid "Give a reason. It is kept in the notice's history."
+msgstr "اذكر السبب. يُحفظ في سجل الإشعار."
+
+#: apps/notices/review.py:128
+msgid "This notice is no longer in that state. Reload the page."
+msgstr "لم يعد هذا الإشعار في تلك الحالة. أعد تحميل الصفحة."
+
+#: apps/notices/review.py:134
+msgid "Wait until archiving and text extraction have finished."
+msgstr "انتظر حتى تنتهي الأرشفة واستخراج النص."
+
+#: apps/notices/review.py:136
+msgid "Someone other than its authors must publish this version."
+msgstr "يجب أن ينشر هذه النسخة شخص غير من كتبها."
+
+#: apps/notices/review.py:169
+msgid "Only publishers can correct a public notice."
+msgstr "لا يصحّح الإشعار العام إلا الناشرون."
+
+#: apps/notices/review.py:171
+msgid "Describe the correction. It is shown publicly on the notice's page."
+msgstr "صِف التصحيح. يظهر علنًا في صفحة الإشعار."
+
+#: apps/notices/seo.py:27 apps/notices/views.py:30
+#: templates/notices/desk.html:7 templates/partials/header.html:14
+#: templates/partials/header.html:51
 msgid "Notices"
 msgstr "الإشعارات"
 
-#: apps/notices/views.py:22
+#: apps/notices/views.py:24
 msgid "Search official holiday notices · Daftar"
 msgstr "ابحث في إشعارات العطل الرسمية · دفتر"
 
-#: apps/notices/views.py:24
+#: apps/notices/views.py:26
 msgid ""
 "Search official holiday notices from Pakistan and the Gulf by issuer, "
 "country, scope and date, in English, Urdu and Arabic."
 msgstr ""
 "ابحث في إشعارات العطل الرسمية في باكستان والخليج حسب الجهة والدولة والنطاق "
 "والتاريخ، بالإنجليزية والأردية والعربية."
+
+#: apps/notices/views.py:56
+msgid "All"
+msgstr "الكل"
+
+#: apps/notices/views.py:132
+msgid ""
+"Someone else saved this notice while you were editing. Reload and try again."
+msgstr "حفظ شخص آخر هذا الإشعار أثناء تعديلك. أعد التحميل وحاول مجددًا."
+
+#: apps/notices/views.py:136
+msgid "Changes saved."
+msgstr "حُفظت التغييرات."
+
+#: apps/notices/views.py:136
+msgid "Nothing changed."
+msgstr "لم يتغير شيء."
+
+#: apps/notices/views.py:150
+msgid "The request was incomplete. Reload and try again."
+msgstr "الطلب غير مكتمل. أعد التحميل وحاول مجددًا."
+
+#: apps/notices/views.py:155
+msgid "Someone else changed this notice first. Check it and try again."
+msgstr "غيّر شخص آخر هذا الإشعار أولًا. راجعه وحاول مجددًا."
+
+#: apps/notices/views.py:159
+#, python-format
+msgid "Done: %(action)s."
+msgstr "تم: %(action)s."
 
 #: config/settings/base.py:118
 msgid "English"
@@ -450,7 +615,7 @@ msgstr "انتقل إلى المحتوى"
 msgid "Breadcrumb"
 msgstr "مسار التنقل"
 
-#: templates/base.html:75
+#: templates/base.html:80
 msgid "Back to top"
 msgstr "العودة إلى الأعلى"
 
@@ -634,7 +799,7 @@ msgstr ""
 "الصق رابطًا أو ارفع الملف. يُفحص نوعه وحجمه وخلوّه من البرمجيات الخبيثة قبل "
 "حفظ أي شيء."
 
-#: templates/core/home.html:58 templates/notices/desk.html:14
+#: templates/core/home.html:58 templates/notices/desk.html:19
 msgid "Archive"
 msgstr "الأرشفة"
 
@@ -652,7 +817,8 @@ msgstr "البصمة"
 msgid "The file's SHA-256 is recorded. The same file is never stored twice."
 msgstr "تُسجَّل بصمة SHA-256 للملف، ولا يُحفظ الملف نفسه مرتين أبدًا."
 
-#: templates/core/home.html:60 templates/notices/new.html:29
+#: templates/core/home.html:60 templates/notices/edit.html:16
+#: templates/notices/new.html:29
 msgid "Catalogue"
 msgstr "الفهرسة"
 
@@ -853,28 +1019,33 @@ msgstr "استخراج النص"
 msgid "characters"
 msgstr "حرفًا"
 
-#: templates/notices/desk.html:6 templates/notices/new.html:5
-#: templates/partials/header.html:17 templates/partials/header.html:54
+#: templates/notices/desk.html:6 templates/notices/edit.html:5
+#: templates/notices/new.html:5 templates/partials/header.html:17
+#: templates/partials/header.html:54
 msgid "Desk"
 msgstr "المكتب"
-
-#: templates/notices/desk.html:7
-msgid "Recent notices"
-msgstr "أحدث الإشعارات"
 
 #: templates/notices/desk.html:9 templates/notices/new.html:6
 msgid "Add a notice"
 msgstr "أضف إشعارًا"
 
-#: templates/notices/desk.html:13
-msgid "Most recently added notices"
-msgstr "آخر الإشعارات المضافة"
+#: templates/notices/desk.html:11
+msgid "Filter by status"
+msgstr "تصفية حسب الحالة"
 
-#: templates/notices/desk.html:14
+#: templates/notices/desk.html:18
+msgid "Most recently changed notices"
+msgstr "أحدث الإشعارات تغييرًا"
+
+#: templates/notices/desk.html:19 templates/notices/detail.html:28
+msgid "Status"
+msgstr "الحالة"
+
+#: templates/notices/desk.html:19 templates/notices/edit.html:48
 msgid "Text"
 msgstr "النص"
 
-#: templates/notices/desk.html:27
+#: templates/notices/desk.html:33
 msgid "Nothing in the register yet. Add the first notice."
 msgstr "السجل فارغ حتى الآن. أضف أول إشعار."
 
@@ -912,10 +1083,6 @@ msgid "Uploaded file"
 msgstr "ملف مرفوع"
 
 #: templates/notices/detail.html:28
-msgid "Status"
-msgstr "الحالة"
-
-#: templates/notices/detail.html:28
 msgid "Public page"
 msgstr "الصفحة العامة"
 
@@ -924,8 +1091,71 @@ msgid "Download original"
 msgstr "تنزيل الأصل"
 
 #: templates/notices/detail.html:37
+msgid "Review"
+msgstr "المراجعة"
+
+#: templates/notices/detail.html:38
+msgid "first published"
+msgstr "نُشر أول مرة"
+
+#: templates/notices/detail.html:43 templates/notices/edit.html:53
+msgid "Reason"
+msgstr "السبب"
+
+#: templates/notices/detail.html:44
+msgid "Reason (kept in the history)"
+msgstr "السبب (يُحفظ في السجل)"
+
+#: templates/notices/detail.html:49
+msgid "No status changes are available to you here."
+msgstr "لا تتوفر لك هنا أي تغييرات في الحالة."
+
+#: templates/notices/detail.html:52 templates/notices/edit.html:6
+msgid "Edit catalogue"
+msgstr "تعديل البيانات"
+
+#: templates/notices/detail.html:58 templates/notices/edit.html:33
+msgid "Holidays"
+msgstr "العطلات"
+
+#: templates/notices/detail.html:62
+msgid "No holidays recorded yet. Add them from the edit page."
+msgstr "لا عطلات مسجلة بعد. أضفها من صفحة التعديل."
+
+#: templates/notices/detail.html:68
+msgid "History"
+msgstr "السجل"
+
+#: templates/notices/detail.html:72
+msgid "system"
+msgstr "النظام"
+
+#: templates/notices/detail.html:82
 msgid "Extracted text"
 msgstr "النص المستخرج"
+
+#: templates/notices/edit.html:7
+msgid ""
+"This notice is public. Your change goes live at once and is listed, with "
+"your reason, in the notice's public history."
+msgstr ""
+"هذا الإشعار عام. يُطبَّق تغييرك فورًا ويُدرج مع سببه في السجل العام للإشعار."
+
+#: templates/notices/edit.html:7
+msgid "Changes are recorded in the notice's history."
+msgstr "تُسجَّل التغييرات في سجل الإشعار."
+
+#: templates/notices/edit.html:41
+msgid "Remove"
+msgstr "إزالة"
+
+#: templates/notices/edit.html:44
+msgid "Save to get another empty row."
+msgstr "احفظ للحصول على صف فارغ آخر."
+
+#: templates/notices/edit.html:57
+msgid "Save changes"
+msgstr "حفظ التغييرات"
 
 #: templates/notices/new.html:7
 msgid ""
@@ -962,10 +1192,6 @@ msgid "Holidays in this notice"
 msgstr "العطل في هذا الإشعار"
 
 #: templates/notices/notice.html:23
-msgid "Holiday"
-msgstr "العطلة"
-
-#: templates/notices/notice.html:23
 msgid "Days"
 msgstr "الأيام"
 
@@ -997,15 +1223,19 @@ msgstr "قُدّم كملف"
 msgid "To check your copy, compare its SHA-256 with the one above."
 msgstr "للتحقق من نسختك، قارن بصمة SHA-256 الخاصة بها بالبصمة أعلاه."
 
-#: templates/notices/notice.html:63
+#: templates/notices/notice.html:64
+msgid "Change history"
+msgstr "سجل التغييرات"
+
+#: templates/notices/notice.html:77
 msgid "Cite this notice"
 msgstr "استشهد بهذا الإشعار"
 
-#: templates/notices/notice.html:74
+#: templates/notices/notice.html:88
 msgid "Text of the notice"
 msgstr "نص الإشعار"
 
-#: templates/notices/notice.html:75
+#: templates/notices/notice.html:89
 msgid ""
 "Read from the scanned file by OCR, so it may contain mistakes. The original "
 "file is the authority."
@@ -1013,7 +1243,7 @@ msgstr ""
 "قُرئ هذا النص من الملف الممسوح بالتعرف الضوئي، لذا قد يحتوي على أخطاء. الملف"
 " الأصلي هو المرجع."
 
-#: templates/notices/notice.html:75
+#: templates/notices/notice.html:89
 msgid ""
 "Taken from the file's own text layer. The original file is the authority."
 msgstr "أُخذ هذا النص من طبقة النص في الملف نفسه. الملف الأصلي هو المرجع."

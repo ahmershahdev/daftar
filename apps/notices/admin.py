@@ -4,7 +4,7 @@ from django.core.exceptions import ValidationError
 
 from apps.core.security.uploads import sha256
 
-from .models import Country, Holiday, Issuer, Notice
+from .models import Country, Holiday, Issuer, Notice, Revision
 
 
 @admin.register(Country)
@@ -24,6 +24,15 @@ class IssuerAdmin(admin.ModelAdmin):
 class HolidayInline(admin.TabularInline):
     model = Holiday
     extra = 0
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 class NoticeForm(forms.ModelForm):
@@ -65,3 +74,30 @@ class NoticeAdmin(admin.ModelAdmin):
     readonly_fields = ["public_id", "sha256", "version", "created_at", "updated_at"]
     inlines = [HolidayInline]
     list_select_related = ["issuer__country"]
+
+    # Edits go through the desk so every change lands in the notice's history.
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(Revision)
+class RevisionAdmin(admin.ModelAdmin):
+    list_display = ["notice", "version", "action", "editor_name", "created_at"]
+    list_filter = ["action"]
+    search_fields = ["notice__title", "editor_name", "note"]
+    list_select_related = ["notice"]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

@@ -67,6 +67,11 @@
         </ol>
       </nav>
     {% endif %}
+    {% if messages %}
+      <div class="wrap messages" role="status">
+        {% for m in messages %}<p class="notice-banner{% if m.tags %} notice-banner--{{ m.tags }}{% endif %}">{{ m }}</p>{% endfor %}
+      </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 

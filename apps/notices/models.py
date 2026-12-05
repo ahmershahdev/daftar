@@ -1,5 +1,6 @@
 import uuid
 
+from django.conf import settings
 from django.contrib.postgres.indexes import GinIndex, OpClass
 from django.contrib.postgres.search import SearchVector, SearchVectorField
 from django.core.validators import RegexValidator, URLValidator
@@ -140,6 +141,7 @@ class Notice(models.Model):
     version = models.PositiveIntegerField(default=1, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    published_at = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         ordering = ["-issued_on", "-id"]
@@ -152,6 +154,7 @@ class Notice(models.Model):
         constraints = [
             models.CheckConstraint(condition=~Q(amends=F("id")), name="notice_cannot_amend_itself"),
         ]
+        permissions = [("publish_notice", "Can publish, withdraw and restore notices")]
 
     def __str__(self):
         return self.title
@@ -195,3 +198,41 @@ class Holiday(models.Model):
     @property
     def days(self):
         return (self.ends_on - self.starts_on).days + 1
+
+
+class Revision(models.Model):
+    """One entry in a notice's history. Rows are never changed or deleted; a database trigger enforces it."""
+
+    class Action(models.TextChoices):
+        CREATED = "created", _("Added")
+        EDITED = "edited", _("Edited")
+        SUBMITTED = "submitted", _("Sent for review")
+        RETURNED = "returned", _("Sent back to draft")
+        PUBLISHED = "published", _("Published")
+        WITHDRAWN = "withdrawn", _("Withdrawn")
+        RESTORED = "restored", _("Restored")
+
+    notice = models.ForeignKey(Notice, on_delete=models.PROTECT, related_name="revisions")
+    version = models.PositiveIntegerField()
+    action = models.CharField(max_length=10, choices=Action.choices)
+    editor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
+    # Kept separately so the history still names the editor after their account is deleted.
+    editor_name = models.CharField(max_length=150, blank=True)
+    changes = models.JSONField(default=dict, blank=True)
+    note = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["notice", "version", "pk"]
+        indexes = [models.Index(fields=["notice", "-created_at"])]
+
+    def __str__(self):
+        return f"{self.notice_id} v{self.version} {self.action}"
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            raise ValueError("Revisions are append-only.")
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValueError("Revisions are append-only.")

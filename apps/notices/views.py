@@ -1,7 +1,9 @@
 from dataclasses import replace
 
+from django.contrib import messages
 from django.contrib.auth.decorators import permission_required
 from django.core.exceptions import ValidationError
+from django.db.models import Count
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.cache import patch_vary_headers
@@ -12,8 +14,8 @@ from apps.core.security.ratelimit import ratelimit
 from apps.core.security.safe_http import FetchError
 from apps.core.seo import Meta
 
-from . import services
-from .forms import IngestForm, SearchForm
+from . import review, services
+from .forms import HolidayFormSet, IngestForm, NoticeEditForm, SearchForm, TransitionForm, holidays_from
 from .models import Notice
 from .search import search
 from .seo import notice_meta
@@ -46,12 +48,21 @@ def _meta(title, path, crumbs=()):
 @require_safe
 @can_add
 def desk(request):
-    notices = (
-        Notice.objects.select_related("issuer__country")
-        .defer("text", "search_vector", "search_folded")
-        .order_by("-created_at")[:50]
-    )
-    return render(request, "notices/desk.html", {"meta": _meta("Desk · Daftar", "/desk/"), "notices": notices})
+    status = request.GET.get("status", "")
+    notices = Notice.objects.select_related("issuer__country").defer("text", "search_vector", "search_folded")
+    if status in Notice.Status.values:
+        notices = notices.filter(status=status)
+    counts = dict(Notice.objects.values_list("status").annotate(n=Count("pk")))
+    tabs = [("", _("All"), sum(counts.values()))] + [
+        (value, label, counts.get(value, 0)) for value, label in Notice.Status.choices
+    ]
+    context = {
+        "meta": _meta("Desk · Daftar", "/desk/"),
+        "notices": notices.order_by("-updated_at")[:50],
+        "tabs": tabs,
+        "status": status,
+    }
+    return render(request, "notices/desk.html", context)
 
 
 @can_add
@@ -70,6 +81,8 @@ def new(request):
         except ValidationError as exc:
             form.add_error("url", exc)
         else:
+            if created:
+                review.record_created(notice, request.user)
             return redirect(f"{notice_url(notice)}{'' if created else '?duplicate=1'}")
     meta = _meta("Add a notice · Daftar", "/desk/new/", (("Add a notice", "/desk/new/"),))
     return render(request, "notices/new.html", {"meta": meta, "form": form}, status=400 if form.errors else 200)
@@ -82,13 +95,69 @@ def notice_url(notice):
 @require_safe
 @can_add
 def detail(request, public_id):
-    notice = get_object_or_404(Notice.objects.select_related("issuer__country"), public_id=public_id)
+    notice = get_object_or_404(Notice.objects.select_related("issuer__country", "amends"), public_id=public_id)
     if request.htmx:
         return render(request, "notices/_status.html", {"notice": notice})
     path = notice_url(notice)
     meta = _meta("Notice · Daftar", path, (("Notice", path),))
-    context = {"meta": meta, "notice": notice, "duplicate": "duplicate" in request.GET}
+    context = {
+        "meta": meta,
+        "notice": notice,
+        "duplicate": "duplicate" in request.GET,
+        "actions": review.available(notice, request.user),
+        "revisions": notice.revisions.order_by("-version", "-pk"),
+        "holidays": notice.holidays.all(),
+    }
     return render(request, "notices/detail.html", context)
+
+
+@can_change
+@ratelimit("desk-edit", limit=60, window=600)
+def edit(request, public_id):
+    notice = get_object_or_404(Notice.objects.select_related("amends"), public_id=public_id)
+    initial_days = [{"name": h.name, "starts_on": h.starts_on, "ends_on": h.ends_on} for h in notice.holidays.all()]
+    form = NoticeEditForm(request.POST or None, instance=notice)
+    days = HolidayFormSet(request.POST or None, initial=initial_days, prefix="h")
+    if request.method == "POST" and form.is_valid() and days.is_valid():
+        try:
+            _notice, changed = review.edit(
+                notice.pk,
+                request.user,
+                form.cleaned_data["version"],
+                form.changes(),
+                holidays_from(days),
+                form.cleaned_data["note"],
+            )
+        except services.StaleEdit:
+            form.add_error(None, _("Someone else saved this notice while you were editing. Reload and try again."))
+        except review.ReviewError as exc:
+            form.add_error("note", str(exc))
+        else:
+            messages.success(request, _("Changes saved.") if changed else _("Nothing changed."))
+            return redirect(notice_url(notice))
+    path = f"{notice_url(notice)}edit/"
+    meta = _meta("Edit notice · Daftar", path, (("Notice", notice_url(notice)), ("Edit", path)))
+    context = {"meta": meta, "notice": notice, "form": form, "days": days}
+    return render(request, "notices/edit.html", context, status=400 if request.method == "POST" else 200)
+
+
+@require_POST
+@can_add
+def change_status(request, public_id, action):
+    notice = get_object_or_404(Notice, public_id=public_id)
+    form = TransitionForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, _("The request was incomplete. Reload and try again."))
+        return redirect(notice_url(notice))
+    try:
+        review.transition(notice.pk, action, request.user, form.cleaned_data["version"], form.cleaned_data["note"])
+    except services.StaleEdit:
+        messages.error(request, _("Someone else changed this notice first. Check it and try again."))
+    except review.ReviewError as exc:
+        messages.error(request, str(exc))
+    else:
+        messages.success(request, _("Done: %(action)s.") % {"action": review.TRANSITIONS[action].label})
+    return redirect(notice_url(notice))
 
 
 @require_POST
@@ -159,6 +228,7 @@ def notice(request, public_id):
         "holidays": n.holidays.all(),
         "amendments": list(amendments),
         "amends": n.amends if n.amends and n.amends.is_public else None,
+        "history": review.public_history(n),
     }
     return render(request, "notices/notice.html", context)
 

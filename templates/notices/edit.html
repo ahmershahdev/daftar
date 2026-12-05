@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="wrap desk">
+  <header class="desk__head">
+    <span class="eyebrow">{% translate "Desk" %} · {{ notice.get_status_display }}</span>
+    <h1>{% translate "Edit catalogue" %}</h1>
+    <p>{% if notice.is_public %}{% translate "This notice is public. Your change goes live at once and is listed, with your reason, in the notice's public history." %}{% else %}{% translate "Changes are recorded in the notice's history." %}{% endif %}</p>
+  </header>
+
+  <form class="panel form" method="post" novalidate>
+    {% csrf_token %}
+    {{ form.version }}
+    {% if form.non_field_errors %}<ul class="errors" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+
+    <fieldset class="form__group">
+      <legend>{% translate "Catalogue" %}</legend>
+      {% include "notices/_field.html" with field=form.title %}
+      <div class="form__row">
+        {% include "notices/_field.html" with field=form.issuer %}
+        {% include "notices/_field.html" with field=form.issued_on %}
+      </div>
+      <div class="form__row">
+        {% include "notices/_field.html" with field=form.scope %}
+        {% include "notices/_field.html" with field=form.reference_number %}
+      </div>
+      <div class="form__row">
+        {% include "notices/_field.html" with field=form.source_url %}
+        {% include "notices/_field.html" with field=form.amends_id %}
+      </div>
+    </fieldset>
+
+    <fieldset class="form__group">
+      <legend>{% translate "Holidays" %}</legend>
+      {{ days.management_form }}
+      {% if days.non_form_errors %}<ul class="errors" role="alert">{% for e in days.non_form_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      {% for f in days %}
+        <div class="holiday-row">
+          {% include "notices/_field.html" with field=f.name plain=True %}
+          {% include "notices/_field.html" with field=f.starts_on plain=True %}
+          {% include "notices/_field.html" with field=f.ends_on plain=True %}
+          {% if f.initial %}<label class="holiday-row__delete">{{ f.DELETE }} {% translate "Remove" %}</label>{% endif %}
+        </div>
+      {% endfor %}
+      <p class="field__opt">{% translate "Save to get another empty row." %}</p>
+    </fieldset>
+
+    <fieldset class="form__group">
+      <legend>{% translate "Text" %}</legend>
+      {% include "notices/_field.html" with field=form.text %}
+    </fieldset>
+
+    <fieldset class="form__group">
+      <legend>{% translate "Reason" %}</legend>
+      {% include "notices/_field.html" with field=form.note plain=notice.is_public %}
+    </fieldset>
+
+    <div>{% translate "Save changes" as save %}{% include "partials/button.html" with label=save type="submit" magnetic=True %}</div>
+  </form>
+</div>
+{% endblock %}
