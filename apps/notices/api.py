@@ -189,5 +189,6 @@ def holidays(request):
     return _json({"year": year, "results": results})
 
 
+@require_safe
 def not_found(request, exception=None):
     return _error(404, "Unknown API endpoint.")
