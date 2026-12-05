@@ -41,4 +41,6 @@ jobs:
           DJANGO_SECRET_KEY: ci-${{ github.run_id }}-not-a-real-secret-but-long-enough-for-checks
           FIELD_ENCRYPTION_KEYS: ZGV2LW9ubHktZmllbGQta2V5LWRvLW5vdC11c2UtISE=
           DJANGO_ALLOWED_HOSTS: example.org
+          # Checks for generated columns read the server version, so the deploy check needs the database too.
+          POSTGRES_PASSWORD: daftar-dev
         run: uv run python manage.py check --deploy --fail-level WARNING
