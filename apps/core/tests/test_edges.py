@@ -150,7 +150,8 @@ def test_upload_helpers():
     for fmt, mime in (("JPEG", "image/jpeg"), ("WEBP", "image/webp")):
         with Image.open(uploads.strip_image_metadata(io.BytesIO(image_bytes(fmt)), mime)) as img:
             assert img.format == fmt
-    assert uploads.SafeUploadValidator() == uploads.SafeUploadValidator()
+    first, second = uploads.SafeUploadValidator(), uploads.SafeUploadValidator()
+    assert first == second
     assert uploads.SafeUploadValidator() != "something else"
 
 
@@ -187,3 +188,12 @@ def test_llms_full_lists_reference_and_archive(client, db):
     make(issuer, "Eid", reference_number="ECD/38", wayback_url="https://web.archive.org/web/2026/https://x.org/a.pdf")
     body = client.get("/llms-full.txt").content.decode()
     assert "Reference: ECD/38" in body and "Archived copy:" in body
+
+
+def test_unresolvable_hosts_are_refused(monkeypatch):
+    def fail(*args, **kwargs):
+        raise socket.gaierror("no such host")
+
+    monkeypatch.setattr(safe_http.socket, "getaddrinfo", fail)
+    with pytest.raises(safe_http.FetchError, match="could not be resolved"):
+        safe_http.resolve_public("nowhere.invalid", 443)

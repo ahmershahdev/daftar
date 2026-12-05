@@ -317,3 +317,13 @@ def test_seed_commands(settings, db):
     call_command("seed_demo")
     call_command("seed_demo")
     assert Notice.objects.filter(title__startswith="[Sample]").count() == 8
+
+
+def test_long_lines_are_clipped_with_an_ellipsis():
+    from PIL import ImageDraw
+
+    draw = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    font = og._font("instrument-serif-latin-400-normal.woff2", 40)
+    assert og._clip(draw, "Short", font, 1000) == "Short"
+    clipped = og._clip(draw, "A holiday notice with far too many words to fit, really", font, 200)
+    assert clipped.endswith("…") and draw.textlength(clipped, font=font) <= 200

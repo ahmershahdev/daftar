@@ -1,4 +1,5 @@
 import os
+import secrets
 
 import pytest
 from django.contrib.auth.models import Permission, User
@@ -12,7 +13,7 @@ from apps.notices.samplepdf import text_pdf
 # Playwright's sync API runs an event loop in this thread; the ORM calls made by fixtures are still synchronous.
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
 
-PASSWORD = "e2e-Passw0rd-long"
+PASSWORD = secrets.token_urlsafe(18)
 
 
 @pytest.fixture(autouse=True)

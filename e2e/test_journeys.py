@@ -63,10 +63,13 @@ def test_verify_page_recognises_an_archived_file(page, live_server, published, n
 
 def test_language_and_theme_switches(page, live_server, published):
     page.goto(live_server.url + "/")
+    html = page.locator("html")
+    before = html.get_attribute("data-theme")
     page.locator("[data-theme-toggle]").click()
-    theme = page.locator("html").get_attribute("data-theme")
+    expect(html).not_to_have_attribute("data-theme", before or "")
+    chosen = html.get_attribute("data-theme")
     page.reload()
-    assert page.locator("html").get_attribute("data-theme") == theme
+    expect(html).to_have_attribute("data-theme", chosen)
 
     page.goto(live_server.url + "/ur/notices/")
     expect(page.locator("html")).to_have_attribute("dir", "rtl")
