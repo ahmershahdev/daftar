@@ -2,12 +2,11 @@ import datetime
 
 import pytest
 from django.contrib.auth.models import Permission, User
-from django.core.cache import cache
 from django.db import connection, transaction
 from django.db.utils import InternalError, ProgrammingError
 
 from apps.notices import review
-from apps.notices.models import Country, Issuer, Notice
+from apps.notices.models import Notice
 from apps.notices.services import StaleEdit
 
 from .factories import make
@@ -16,15 +15,8 @@ DONE = Notice.Job.DONE
 
 
 @pytest.fixture(autouse=True)
-def fresh_cache(settings):
-    cache.clear()
+def second_person_rule(settings):
     settings.REVIEW_REQUIRE_SECOND_PERSON = True
-
-
-@pytest.fixture
-def issuer(db):
-    country = Country.objects.create(code="PK", name="Pakistan")
-    return Issuer.objects.create(country=country, name="Cabinet Division", slug="cabinet", kind="cabinet")
 
 
 def user(name, *codenames):
