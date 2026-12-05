@@ -14,3 +14,18 @@ class StaticSitemap(Sitemap):
 
     def priority(self, item):
         return item[1]
+
+
+class NoticeSitemap(Sitemap):
+    changefreq = "yearly"
+    protocol = "https"
+    priority = 0.7
+    limit = 5000
+
+    def items(self):
+        from apps.notices.models import Notice
+
+        return Notice.objects.filter(status=Notice.Status.PUBLISHED).only("public_id", "updated_at").order_by("pk")
+
+    def lastmod(self, notice):
+        return notice.updated_at

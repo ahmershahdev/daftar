@@ -4,7 +4,7 @@ from django.urls import path
 from django.views.decorators.cache import cache_page
 
 from . import views
-from .sitemaps import StaticSitemap
+from .sitemaps import NoticeSitemap, StaticSitemap
 
 app_name = "core"
 
@@ -18,7 +18,7 @@ urlpatterns = [
     path(
         "sitemap.xml",
         cache_page(60 * 60)(sitemap),
-        {"sitemaps": {"static": StaticSitemap}},
+        {"sitemaps": {"static": StaticSitemap, "notices": NoticeSitemap}},
         name="sitemap",
     ),
 ]

@@ -15,6 +15,7 @@ from . import services
 from .forms import IngestForm, SearchForm
 from .models import Notice
 from .search import search
+from .seo import notice_meta
 
 REGISTER = Meta(
     title="Search official holiday notices · Daftar",
@@ -99,7 +100,10 @@ def reprocess(request, public_id):
 @require_safe
 @can_add
 def document(request, public_id):
-    notice = get_object_or_404(Notice, public_id=public_id)
+    return _document_response(get_object_or_404(Notice, public_id=public_id))
+
+
+def _document_response(notice):
     response = FileResponse(
         notice.document.open("rb"),
         as_attachment=True,
@@ -134,3 +138,30 @@ def register(request):
     response = render(request, template, context, status=400 if form.errors else 200)
     patch_vary_headers(response, ["HX-Request"])
     return response
+
+
+def _public(public_id):
+    notices = Notice.objects.select_related("issuer__country", "amends__issuer").filter(
+        status__in=[Notice.Status.PUBLISHED, Notice.Status.WITHDRAWN]
+    )
+    return get_object_or_404(notices, public_id=public_id)
+
+
+@require_safe
+def notice(request, public_id):
+    n = _public(public_id)
+    amendments = n.amendments.filter(status=Notice.Status.PUBLISHED).select_related("issuer").order_by("issued_on")
+    context = {
+        "meta": notice_meta(n),
+        "notice": n,
+        "holidays": n.holidays.all(),
+        "amendments": list(amendments),
+        "amends": n.amends if n.amends and n.amends.is_public else None,
+    }
+    return render(request, "notices/notice.html", context)
+
+
+@require_safe
+@ratelimit("public-document", limit=30, window=60, methods=("GET", "HEAD"))
+def public_document(request, public_id):
+    return _document_response(_public(public_id))

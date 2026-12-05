@@ -6,6 +6,7 @@ from django.core.validators import RegexValidator, URLValidator
 from django.db import models
 from django.db.models import F, Func, Q, Value
 from django.db.models.functions import Concat, Left, Lower
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.security.fields import EncryptedTextField
@@ -155,6 +156,26 @@ class Notice(models.Model):
     def __str__(self):
         return self.title
 
+    def get_absolute_url(self):
+        return reverse("notice", args=[self.public_id])
+
+    @property
+    def is_public(self):
+        return self.status in (self.Status.PUBLISHED, self.Status.WITHDRAWN)
+
+    @property
+    def source_link(self):
+        return _web_url(self.source_url)
+
+    @property
+    def archive_link(self):
+        return _web_url(self.wayback_url)
+
+
+def _web_url(url):
+    # Rows saved without full_clean() never ran the URL validator, so a javascript: link must not reach an href.
+    return url if url.startswith(("https://", "http://")) else ""
+
 
 class Holiday(models.Model):
     notice = models.ForeignKey(Notice, on_delete=models.CASCADE, related_name="holidays")
@@ -170,3 +191,7 @@ class Holiday(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.starts_on:%Y-%m-%d})"
+
+    @property
+    def days(self):
+        return (self.ends_on - self.starts_on).days + 1

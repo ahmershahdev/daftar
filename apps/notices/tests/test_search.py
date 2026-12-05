@@ -1,6 +1,4 @@
 import datetime
-import hashlib
-import itertools
 
 import pytest
 from django.core.cache import cache
@@ -9,7 +7,7 @@ from apps.notices.models import Country, Issuer, Notice
 from apps.notices.search import PAGE_SIZE, search
 from apps.notices.textfold import FOLD_FROM, fold
 
-_seq = itertools.count()
+from .factories import make
 
 
 @pytest.fixture(autouse=True)
@@ -27,21 +25,6 @@ def pk_issuer(db):
 def ae_issuer(db):
     country = Country.objects.create(code="AE", name="United Arab Emirates")
     return Issuer.objects.create(country=country, name="FAHR", slug="fahr", kind="civil_service")
-
-
-def make(issuer, title="Notice", text="", status=Notice.Status.PUBLISHED, **extra):
-    n = next(_seq)
-    sha = hashlib.sha256(f"{title}{n}".encode()).hexdigest()
-    defaults = {"issued_on": datetime.date(2026, 3, 18), "scope": Notice.Scope.ALL_GOVERNMENT}
-    return Notice.objects.create(
-        title=title,
-        text=text,
-        issuer=issuer,
-        status=status,
-        sha256=sha,
-        document=f"documents/{sha[:2]}/{sha}.pdf",
-        **{**defaults, **extra},
-    )
 
 
 def titles(page):

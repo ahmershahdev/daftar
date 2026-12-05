@@ -1,0 +1,70 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<article class="wrap desk notice" aria-labelledby="notice-title">
+  {% if notice.status == "withdrawn" %}
+    <p class="notice-banner" role="note">{% translate "This notice was withdrawn by its issuer. It stays in the register as a record of what was announced." %}</p>
+  {% elif amendments %}
+    {% with latest=amendments|last %}
+      <p class="notice-banner" role="note">{% translate "A later notice amends this one:" %} <a class="link-u" href="{{ latest.get_absolute_url }}">{{ latest.title }}</a> ({{ latest.issued_on|date:"j F Y" }})</p>
+    {% endwith %}
+  {% endif %}
+
+  <header class="desk__head">
+    <span class="eyebrow">{{ notice.issuer.country.name }} · {{ notice.issuer.name }}</span>
+    <h1 id="notice-title" dir="auto">{{ notice.title }}</h1>
+    <p class="mono"><time datetime="{{ notice.issued_on|date:'Y-m-d' }}">{{ notice.issued_on|date:"j F Y" }}</time>{% if notice.reference_number %} · {{ notice.reference_number }}{% endif %} · {{ notice.get_scope_display }}</p>
+  </header>
+
+  {% if holidays %}
+    <section class="panel notice__holidays" aria-labelledby="holidays-title">
+      <h2 id="holidays-title">{% translate "Holidays announced" %}</h2>
+      <table class="ledger">
+        <caption class="visually-hidden">{% translate "Holidays in this notice" %}</caption>
+        <thead><tr><th scope="col">{% translate "Holiday" %}</th><th scope="col">{% translate "From" %}</th><th scope="col">{% translate "To" %}</th><th scope="col">{% translate "Days" %}</th></tr></thead>
+        <tbody>
+          {% for h in holidays %}
+            <tr>
+              <td dir="auto">{{ h.name }}</td>
+              <td><time datetime="{{ h.starts_on|date:'Y-m-d' }}">{{ h.starts_on|date:"D j M Y" }}</time></td>
+              <td><time datetime="{{ h.ends_on|date:'Y-m-d' }}">{{ h.ends_on|date:"D j M Y" }}</time></td>
+              <td>{{ h.days }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% endif %}
+
+  <div class="desk__grid">
+    <section class="panel" aria-labelledby="record-title">
+      <h2 id="record-title">{% translate "Record" %}</h2>
+      <dl class="facts">
+        <div><dt>{% translate "Issued by" %}</dt><dd>{% if notice.issuer.website %}<a class="link-u" href="{{ notice.issuer.website }}" rel="noopener noreferrer">{{ notice.issuer.name }}</a>{% else %}{{ notice.issuer.name }}{% endif %}</dd></div>
+        <div><dt>{% translate "Applies to" %}</dt><dd>{{ notice.get_scope_display }}</dd></div>
+        {% if amends %}<div><dt>{% translate "Amends" %}</dt><dd><a class="link-u" href="{{ amends.get_absolute_url }}">{{ amends.title }}</a></dd></div>{% endif %}
+        {% if amendments %}<div><dt>{% translate "Amended by" %}</dt><dd>{% for a in amendments %}<a class="link-u" href="{{ a.get_absolute_url }}">{{ a.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="proof-title">
+      <h2 id="proof-title">{% translate "Proof" %}</h2>
+      <dl class="facts">
+        <div><dt>SHA-256</dt><dd class="mono">{{ notice.sha256 }}</dd></div>
+        <div><dt>{% translate "Archived copy" %}</dt><dd>{% if notice.archive_link %}<a class="link-u" href="{{ notice.archive_link }}" rel="noopener noreferrer nofollow">{% translate "Wayback Machine" %}</a>{% else %}{% translate "Not archived yet" %}{% endif %}</dd></div>
+        <div><dt>{% translate "Source" %}</dt><dd>{% if notice.source_link %}<a class="link-u" href="{{ notice.source_link }}" rel="noopener noreferrer nofollow">{{ notice.source_link|truncatechars:48 }}</a>{% else %}{% translate "Submitted as a file" %}{% endif %}</dd></div>
+      </dl>
+      {% url 'notice_document' notice.public_id as doc_url %}
+      {% translate "Download original" as dl %}{% include "partials/button.html" with label=dl href=doc_url size="sm" %}
+      <p class="notice__verify">{% translate "To check your copy, compare its SHA-256 with the one above." %} <code>sha256sum file.pdf</code></p>
+    </section>
+  </div>
+
+  {% if notice.text %}
+    <section class="panel" aria-labelledby="text-title">
+      <h2 id="text-title">{% translate "Text of the notice" %}</h2>
+      <p class="notice__textnote">{% if notice.text_method == "ocr" %}{% translate "Read from the scanned file by OCR, so it may contain mistakes. The original file is the authority." %}{% else %}{% translate "Taken from the file's own text layer. The original file is the authority." %}{% endif %}</p>
+      <pre class="extracted" dir="auto">{{ notice.text|truncatechars:20000 }}</pre>
+    </section>
+  {% endif %}
+</article>
+{% endblock %}

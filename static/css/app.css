@@ -545,3 +545,10 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
   .search__query { grid-template-columns: 1fr; }
   .search__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Notice ---------- */
+.notice__holidays { margin-block-end: 1.25rem; }
+.notice__verify, .notice__textnote { margin-block: 1rem 0; font-size: var(--step--1); color: var(--ink-3); }
+.notice__textnote { margin-block: -0.5rem 1rem; }
+.result__title a { color: inherit; text-decoration: none; }
+.result__title a:hover, .result__title a:focus-visible { color: var(--seal); }
