@@ -74,4 +74,4 @@ For the load tests only, nginx passes the client's `X-Forwarded-For` through unc
 
 ### Results
 
-See [the wiki's Testing page](https://github.com/ahmershahdev/daftar/wiki/Testing) for the latest numbers.
+See [the wiki Testing page](https://github.com/ahmershahdev/daftar/wiki/Testing) for the latest results.

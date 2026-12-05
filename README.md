@@ -160,9 +160,13 @@ production the `worker` service runs `manage.py db_worker`. Development settings
 Tests and linting:
 
 ```sh
-uv run pytest
+uv run pytest --cov          # 100% line coverage is required
+uv run pytest e2e            # browser journeys (uv run playwright install chromium first)
+python scripts/smoke.py http://127.0.0.1:8000
 uv run ruff check . && uv run ruff format --check .
 ```
+
+Load and stress tests run the production image in Docker; see [docs/testing.md](docs/testing.md).
 
 ## Checking a document
 
