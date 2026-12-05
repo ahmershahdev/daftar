@@ -3,6 +3,8 @@ from dataclasses import dataclass, field
 
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
+from django.utils import translation
+from django.utils.translation import gettext_lazy as _
 
 TITLE_MAX = 60
 DESCRIPTION_MAX = 160
@@ -19,6 +21,7 @@ class Meta:
     og_type: str = "website"
     robots: str = "index, follow"
     extra_schema: tuple = field(default=())
+    i18n: bool = False
 
     def __post_init__(self):
         if len(self.title) > TITLE_MAX:
@@ -28,9 +31,29 @@ class Meta:
                 f"Description is {len(self.description)} chars (50-{DESCRIPTION_MAX}): {self.description!r}"
             )
 
+    def localize(self, path, lang=None):
+        """Prefix a path for a language. Pages outside i18n_patterns keep their path as is."""
+        if not self.i18n:
+            return path
+        lang = lang or translation.get_language()
+        if lang != settings.LANGUAGE_CODE and lang in dict(settings.LANGUAGES):
+            return f"/{lang}{path}"
+        return path
+
     @property
     def canonical(self):
-        return settings.SITE_URL + self.path
+        return settings.SITE_URL + self.localize(self.path)
+
+    @property
+    def alternates(self):
+        if not self.i18n:
+            return []
+        links = [(code, settings.SITE_URL + self.localize(self.path, code)) for code, _name in settings.LANGUAGES]
+        return [*links, ("x-default", settings.SITE_URL + self.path)]
+
+    @property
+    def localized_breadcrumbs(self):
+        return [(name, self.localize(path)) for name, path in self.breadcrumbs]
 
     def schema(self):
         graph = [
@@ -56,11 +79,12 @@ class Meta:
                 "url": self.canonical,
                 "name": self.title,
                 "description": self.description,
+                "inLanguage": translation.get_language(),
                 "isPartOf": {"@id": f"{settings.SITE_URL}/#website"},
             },
         ]
         if self.breadcrumbs:
-            items = [("Home", "/"), *self.breadcrumbs]
+            items = [(_("Home"), self.localize("/")), *self.localized_breadcrumbs]
             graph.append(
                 {
                     "@type": "BreadcrumbList",
@@ -72,5 +96,5 @@ class Meta:
             )
         graph.extend(self.extra_schema)
         # Escape so a value containing "</script>" cannot break out of the tag.
-        raw = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+        raw = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, default=str)
         return raw.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")

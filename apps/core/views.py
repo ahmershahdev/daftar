@@ -3,6 +3,7 @@ from django.http import HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_safe
 
@@ -10,21 +11,23 @@ from .security.ratelimit import ratelimit
 from .seo import Meta
 
 HOME = Meta(
-    title="Daftar: Pakistan & Gulf holiday notices archive",
-    description=(
+    title=_("Daftar: Pakistan & Gulf holiday notices archive"),
+    description=_(
         "An open archive of official holiday circulars from Pakistan and the Gulf, each kept with its "
         "Wayback snapshot, SHA-256 fingerprint and searchable text."
     ),
     path="/",
+    i18n=True,
 )
 ABOUT = Meta(
-    title="About Daftar: why official notices need an archive",
-    description=(
+    title=_("About Daftar: why official notices need an archive"),
+    description=_(
         "Why Daftar keeps verifiable copies of government holiday circulars, how each document is "
         "fingerprinted, and how you can contribute."
     ),
     path="/about/",
-    breadcrumbs=(("About", "/about/"),),
+    breadcrumbs=((_("About"), "/about/"),),
+    i18n=True,
 )
 LOGIN = Meta(
     title="Sign in · Daftar",
@@ -35,19 +38,22 @@ LOGIN = Meta(
 )
 
 PRINCIPLES = [
-    ("Kept", "Every circular is stored with a Wayback snapshot, so a moved or deleted link is never the end of it."),
-    ("Verifiable", "A SHA-256 fingerprint proves the file you read is the file that was issued."),
-    ("Connected", "Amendments link back to the notice they replace, so the latest word is always clear."),
-    ("Readable", "Full text in English, Urdu and Arabic, searchable by issuer, scope and date."),
+    (
+        _("Kept"),
+        _("Every circular is stored with a Wayback snapshot, so a moved or deleted link is never the end of it."),
+    ),
+    (_("Verifiable"), _("A SHA-256 fingerprint proves the file you read is the file that was issued.")),
+    (_("Connected"), _("Amendments link back to the notice they replace, so the latest word is always clear.")),
+    (_("Readable"), _("Full text in English, Urdu and Arabic, searchable by issuer, scope and date.")),
 ]
 COVERAGE = [
-    ("PK", "Pakistan", "Cabinet Division, Establishment Division, State Bank, PSX"),
-    ("AE", "United Arab Emirates", "FAHR, Central Bank of the UAE, DFM, ADX"),
-    ("SA", "Saudi Arabia", "HRSD, SAMA, Tadawul"),
-    ("QA", "Qatar", "Amiri Diwan, QCB, QSE"),
-    ("KW", "Kuwait", "Civil Service Commission, CBK, Boursa Kuwait"),
-    ("BH", "Bahrain", "Prime Minister's Court, CBB, Bahrain Bourse"),
-    ("OM", "Oman", "Ministry of Labour, CBO, MSX"),
+    ("PK", _("Pakistan"), "Cabinet Division, Establishment Division, State Bank, PSX"),
+    ("AE", _("United Arab Emirates"), "FAHR, Central Bank of the UAE, DFM, ADX"),
+    ("SA", _("Saudi Arabia"), "HRSD, SAMA, Tadawul"),
+    ("QA", _("Qatar"), "Amiri Diwan, QCB, QSE"),
+    ("KW", _("Kuwait"), "Civil Service Commission, CBK, Boursa Kuwait"),
+    ("BH", _("Bahrain"), "Prime Minister's Court, CBB, Bahrain Bourse"),
+    ("OM", _("Oman"), "Ministry of Labour, CBO, MSX"),
 ]
 
 
@@ -77,7 +83,7 @@ def robots_txt(request):
         "Disallow: /desk/",
         "Disallow: /media/",
         "",
-        f"Sitemap: {request.build_absolute_uri(reverse('core:sitemap'))}",
+        f"Sitemap: {request.build_absolute_uri(reverse('sitemap'))}",
     ]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
 
@@ -97,7 +103,7 @@ def security_txt(request):
 def _error_meta(title, path):
     return Meta(
         title=title,
-        description="This page of the Daftar archive of government holiday notices could not be shown.",
+        description=_("This page of the Daftar archive of government holiday notices could not be shown."),
         path=path,
         robots="noindex, nofollow",
     )
@@ -105,22 +111,26 @@ def _error_meta(title, path):
 
 def page_not_found(request, exception):
     return render(
-        request, "errors/404.html", {"meta": _error_meta("Page not found · Daftar", request.path)}, status=404
+        request, "errors/404.html", {"meta": _error_meta(_("Page not found · Daftar"), request.path)}, status=404
     )
 
 
 def server_error(request):
-    return render(request, "errors/500.html", {"meta": _error_meta("Something went wrong · Daftar", "/")}, status=500)
+    return render(
+        request, "errors/500.html", {"meta": _error_meta(_("Something went wrong · Daftar"), "/")}, status=500
+    )
 
 
 def permission_denied(request, exception):
-    return render(request, "errors/403.html", {"meta": _error_meta("Access denied · Daftar", request.path)}, status=403)
+    return render(
+        request, "errors/403.html", {"meta": _error_meta(_("Access denied · Daftar"), request.path)}, status=403
+    )
 
 
 def csrf_failure(request, reason=""):
     return render(
         request,
         "errors/403.html",
-        {"meta": _error_meta("Session expired · Daftar", request.path), "csrf": True},
+        {"meta": _error_meta(_("Session expired · Daftar"), request.path), "csrf": True},
         status=403,
     )

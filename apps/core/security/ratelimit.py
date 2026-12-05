@@ -38,11 +38,13 @@ def _key(scope, request):
 
 
 def too_many(request, retry_after):
+    from django.utils.translation import gettext as _
+
     from apps.core.seo import Meta
 
     meta = Meta(
-        title="Too many requests · Daftar",
-        description="Too many requests reached the Daftar archive from your connection. Please wait and retry.",
+        title=_("Too many requests · Daftar"),
+        description=_("Too many requests reached the Daftar archive from your connection. Please wait and retry."),
         path=request.path,
         robots="noindex, nofollow",
     )

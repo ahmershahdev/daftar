@@ -5,6 +5,9 @@ from django.urls import reverse
 class StaticSitemap(Sitemap):
     changefreq = "monthly"
     protocol = "https"
+    i18n = True
+    alternates = True
+    x_default = True
 
     def items(self):
         return [("core:home", 1.0), ("register", 0.8), ("core:about", 0.6)]
@@ -21,6 +24,9 @@ class NoticeSitemap(Sitemap):
     protocol = "https"
     priority = 0.7
     limit = 5000
+    i18n = True
+    alternates = True
+    x_default = True
 
     def items(self):
         from apps.notices.models import Notice
