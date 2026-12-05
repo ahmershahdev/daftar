@@ -235,6 +235,7 @@ SECURE_CSP = {
     # Browsers apply form-action to redirects after a form post, and the Google button redirects to Google.
     "form-action": [CSP.SELF, "https://accounts.google.com"],
     "manifest-src": [CSP.SELF],
+    "worker-src": [CSP.SELF],
 }
 
 ADMIN_URL = env("DJANGO_ADMIN_URL", "admin/")

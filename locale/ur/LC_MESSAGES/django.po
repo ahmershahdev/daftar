@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Daftar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:47+0000\n"
+"POT-Creation-Date: 2026-12-05 16:47+0000\n"
 "PO-Revision-Date: 2026-12-05 14:00+0000\n"
 "Last-Translator: Daftar contributors\n"
 "Language-Team: Daftar contributors <https://github.com/ahmershahdev/daftar/issues>\n"
@@ -37,6 +37,18 @@ msgstr "یہ اکاؤنٹ غیر فعال ہے۔"
 #: apps/core/auth.py:49
 msgid "Google sign-in did not complete. Try again."
 msgstr "گوگل سے سائن ان مکمل نہیں ہوا۔ دوبارہ کوشش کریں۔"
+
+#: apps/core/offline.py:17
+msgid "You are offline · Daftar"
+msgstr "آپ آف لائن ہیں · دفتر"
+
+#: apps/core/offline.py:19
+msgid ""
+"Daftar cannot reach the internet right now. This page reloads by itself as "
+"soon as your connection is back."
+msgstr ""
+"دفتر اس وقت انٹرنیٹ تک نہیں پہنچ پا رہا۔ کنکشن بحال ہوتے ہی یہ صفحہ خود بخود"
+" دوبارہ کھل جائے گا۔"
 
 #: apps/core/security/ratelimit.py:46
 msgid "Too many requests · Daftar"
@@ -87,7 +99,7 @@ msgstr "اسکرپٹ، منسلکات یا خودکار عمل والی PDF فا
 msgid "The image is damaged or too large to process."
 msgstr "تصویر خراب ہے یا پروسیس کرنے کے لیے بہت بڑی ہے۔"
 
-#: apps/core/seo.py:87 templates/base.html:63
+#: apps/core/seo.py:87 templates/base.html:63 templates/errors/404.html:13
 #: templates/partials/header.html:13 templates/partials/header.html:50
 msgid "Home"
 msgstr "صفحۂ اوّل"
@@ -275,7 +287,8 @@ msgstr "نئے پہلے"
 msgid "Oldest first"
 msgstr "پرانے پہلے"
 
-#: apps/notices/forms.py:44 templates/notices/register.html:16
+#: apps/notices/forms.py:44 templates/errors/404.html:10
+#: templates/notices/register.html:16
 msgid "Search"
 msgstr "تلاش"
 
@@ -342,143 +355,143 @@ msgstr "اس شناخت کا کوئی نوٹس نہیں۔"
 msgid "Holiday"
 msgstr "تعطیل"
 
-#: apps/notices/models.py:19
+#: apps/notices/models.py:20
 msgid "Must be a lowercase SHA-256 hex digest."
 msgstr "چھوٹے حروف میں SHA-256 ہیکس ڈائجسٹ ہونا چاہیے۔"
 
-#: apps/notices/models.py:34
+#: apps/notices/models.py:38
 msgid "ISO 3166-1 alpha-2"
 msgstr "ISO 3166-1 alpha-2"
 
-#: apps/notices/models.py:40
+#: apps/notices/models.py:44
 msgid "countries"
 msgstr "ممالک"
 
-#: apps/notices/models.py:48
+#: apps/notices/models.py:52
 msgid "Cabinet / Prime Minister's office"
 msgstr "کابینہ / وزیرِ اعظم آفس"
 
-#: apps/notices/models.py:49
+#: apps/notices/models.py:53
 msgid "Civil service / establishment"
 msgstr "سول سروس / اسٹیبلشمنٹ"
 
-#: apps/notices/models.py:50
+#: apps/notices/models.py:54
 msgid "Central bank"
 msgstr "مرکزی بینک"
 
-#: apps/notices/models.py:51 apps/notices/models.py:74
+#: apps/notices/models.py:55 apps/notices/models.py:78
 msgid "Stock exchange"
 msgstr "اسٹاک ایکسچینج"
 
-#: apps/notices/models.py:52
+#: apps/notices/models.py:56
 msgid "Ministry or department"
 msgstr "وزارت یا محکمہ"
 
-#: apps/notices/models.py:53
+#: apps/notices/models.py:57
 msgid "Provincial or emirate government"
 msgstr "صوبائی یا اماراتی حکومت"
 
-#: apps/notices/models.py:54
+#: apps/notices/models.py:58
 msgid "Other"
 msgstr "دیگر"
 
-#: apps/notices/models.py:72
+#: apps/notices/models.py:76
 msgid "All government offices"
 msgstr "تمام سرکاری دفاتر"
 
-#: apps/notices/models.py:73
+#: apps/notices/models.py:77
 msgid "Banks"
 msgstr "بینک"
 
-#: apps/notices/models.py:75
+#: apps/notices/models.py:79
 msgid "One ministry or department"
 msgstr "ایک وزارت یا محکمہ"
 
-#: apps/notices/models.py:76
+#: apps/notices/models.py:80
 msgid "One province or emirate"
 msgstr "ایک صوبہ یا امارت"
 
-#: apps/notices/models.py:77
+#: apps/notices/models.py:81
 msgid "General public"
 msgstr "عوام الناس"
 
-#: apps/notices/models.py:80
+#: apps/notices/models.py:84
 msgid "Pending"
 msgstr "زیرِ التوا"
 
-#: apps/notices/models.py:81
+#: apps/notices/models.py:85
 msgid "Running"
 msgstr "جاری"
 
-#: apps/notices/models.py:82
+#: apps/notices/models.py:86
 msgid "Done"
 msgstr "مکمل"
 
-#: apps/notices/models.py:83
+#: apps/notices/models.py:87
 msgid "Failed"
 msgstr "ناکام"
 
-#: apps/notices/models.py:84
+#: apps/notices/models.py:88
 msgid "Skipped"
 msgstr "چھوڑ دیا گیا"
 
-#: apps/notices/models.py:87
+#: apps/notices/models.py:91
 msgid "Embedded PDF text"
 msgstr "PDF میں موجود متن"
 
-#: apps/notices/models.py:88
+#: apps/notices/models.py:92
 msgid "OCR"
 msgstr "OCR"
 
-#: apps/notices/models.py:89
+#: apps/notices/models.py:93
 msgid "No text found"
 msgstr "کوئی متن نہیں ملا"
 
-#: apps/notices/models.py:92
+#: apps/notices/models.py:96
 msgid "Draft"
 msgstr "مسودہ"
 
-#: apps/notices/models.py:93
+#: apps/notices/models.py:97
 msgid "In review"
 msgstr "زیرِ جائزہ"
 
-#: apps/notices/models.py:94 apps/notices/models.py:211
+#: apps/notices/models.py:98 apps/notices/models.py:226
 msgid "Published"
 msgstr "شائع شدہ"
 
-#: apps/notices/models.py:95 apps/notices/models.py:212
+#: apps/notices/models.py:99 apps/notices/models.py:227
 msgid "Withdrawn"
 msgstr "واپس لیا گیا"
 
-#: apps/notices/models.py:112
+#: apps/notices/models.py:116
 msgid "Clean"
 msgstr "صاف"
 
-#: apps/notices/models.py:112
+#: apps/notices/models.py:116
 msgid "Not scanned"
 msgstr "اسکین نہیں ہوا"
 
-#: apps/notices/models.py:138
+#: apps/notices/models.py:142
 msgid "Stored encrypted; never shown publicly."
 msgstr "خفیہ کاری کے ساتھ محفوظ؛ کبھی عوامی طور پر ظاہر نہیں ہوتا۔"
 
-#: apps/notices/models.py:207
+#: apps/notices/models.py:222
 msgid "Added"
 msgstr "شامل کیا گیا"
 
-#: apps/notices/models.py:208
+#: apps/notices/models.py:223
 msgid "Edited"
 msgstr "ترمیم کی گئی"
 
-#: apps/notices/models.py:209
+#: apps/notices/models.py:224
 msgid "Sent for review"
 msgstr "جائزے کے لیے بھیجا گیا"
 
-#: apps/notices/models.py:210
+#: apps/notices/models.py:225
 msgid "Sent back to draft"
 msgstr "مسودے میں واپس بھیجا گیا"
 
-#: apps/notices/models.py:213
+#: apps/notices/models.py:228
 msgid "Restored"
 msgstr "بحال کیا گیا"
 
@@ -570,17 +583,17 @@ msgstr "عوامی نوٹس کی تصحیح صرف ناشر کر سکتے ہیں
 msgid "Describe the correction. It is shown publicly on the notice's page."
 msgstr "تصحیح کی وضاحت کریں۔ یہ نوٹس کے صفحے پر عوامی طور پر دکھائی جاتی ہے۔"
 
-#: apps/notices/seo.py:27 apps/notices/views.py:30
+#: apps/notices/seo.py:27 apps/notices/views.py:31
 #: templates/notices/desk.html:7 templates/partials/header.html:14
 #: templates/partials/header.html:51
 msgid "Notices"
 msgstr "نوٹس"
 
-#: apps/notices/views.py:24
+#: apps/notices/views.py:25
 msgid "Search official holiday notices · Daftar"
 msgstr "سرکاری تعطیلاتی نوٹس تلاش کریں · دفتر"
 
-#: apps/notices/views.py:26
+#: apps/notices/views.py:27
 msgid ""
 "Search official holiday notices from Pakistan and the Gulf by issuer, "
 "country, scope and date, in English, Urdu and Arabic."
@@ -588,47 +601,47 @@ msgstr ""
 "پاکستان اور خلیج کے سرکاری تعطیلاتی نوٹس جاری کنندہ، ملک، دائرۂ کار اور "
 "تاریخ کے لحاظ سے انگریزی، اردو اور عربی میں تلاش کریں۔"
 
-#: apps/notices/views.py:56
+#: apps/notices/views.py:67
 msgid "All"
 msgstr "سب"
 
-#: apps/notices/views.py:132
+#: apps/notices/views.py:143
 msgid ""
 "Someone else saved this notice while you were editing. Reload and try again."
 msgstr ""
 "آپ کی ترمیم کے دوران کسی اور نے یہ نوٹس محفوظ کر دیا۔ دوبارہ لوڈ کر کے پھر "
 "کوشش کریں۔"
 
-#: apps/notices/views.py:136
+#: apps/notices/views.py:147
 msgid "Changes saved."
 msgstr "تبدیلیاں محفوظ ہو گئیں۔"
 
-#: apps/notices/views.py:136
+#: apps/notices/views.py:147
 msgid "Nothing changed."
 msgstr "کچھ نہیں بدلا۔"
 
-#: apps/notices/views.py:150
+#: apps/notices/views.py:161
 msgid "The request was incomplete. Reload and try again."
 msgstr "درخواست نامکمل تھی۔ دوبارہ لوڈ کر کے پھر کوشش کریں۔"
 
-#: apps/notices/views.py:155
+#: apps/notices/views.py:166
 msgid "Someone else changed this notice first. Check it and try again."
 msgstr "کسی اور نے یہ نوٹس پہلے بدل دیا۔ اسے دیکھ کر دوبارہ کوشش کریں۔"
 
-#: apps/notices/views.py:159
+#: apps/notices/views.py:170
 #, python-format
 msgid "Done: %(action)s."
 msgstr "ہو گیا: %(action)s۔"
 
-#: config/settings/base.py:151
+#: config/settings/base.py:171
 msgid "English"
 msgstr "انگریزی"
 
-#: config/settings/base.py:151
+#: config/settings/base.py:171
 msgid "Urdu"
 msgstr "اردو"
 
-#: config/settings/base.py:151
+#: config/settings/base.py:171
 msgid "Arabic"
 msgstr "عربی"
 
@@ -644,7 +657,15 @@ msgstr "مواد پر جائیں"
 msgid "Breadcrumb"
 msgstr "راستہ"
 
-#: templates/base.html:80
+#: templates/base.html:81
+msgid "You are offline. Pages you open will load when the connection is back."
+msgstr "آپ آف لائن ہیں۔ جو صفحات آپ کھولیں گے وہ کنکشن بحال ہونے پر کھلیں گے۔"
+
+#: templates/base.html:82
+msgid "Back online."
+msgstr "دوبارہ آن لائن۔"
+
+#: templates/base.html:86
 msgid "Back to top"
 msgstr "اوپر جائیں"
 
@@ -940,8 +961,8 @@ msgstr ""
 msgid "If you think this is a mistake, sign in with a reviewer account."
 msgstr "اگر آپ کے خیال میں یہ غلطی ہے تو جائزہ کار اکاؤنٹ سے سائن ان کریں۔"
 
-#: templates/errors/403.html:7 templates/errors/404.html:7
-#: templates/errors/429.html:7 templates/errors/500.html:7
+#: templates/errors/403.html:7 templates/errors/429.html:7
+#: templates/errors/500.html:7
 msgid "Back to the register"
 msgstr "رجسٹر پر واپس"
 
@@ -956,6 +977,22 @@ msgid ""
 msgstr ""
 "ممکن ہے لنک غلط لکھا گیا ہو یا صفحہ منتقل ہو گیا ہو۔ نوٹس کبھی حذف نہیں "
 "ہوتے، صرف واپس لیے جاتے ہیں۔"
+
+#: templates/errors/404.html:8
+msgid "Search the register"
+msgstr "رجسٹر میں تلاش کریں"
+
+#: templates/errors/404.html:9
+msgid "Search notices, e.g. Eid 2026"
+msgstr "نوٹس تلاش کریں، مثلاً عید 2026"
+
+#: templates/errors/404.html:14
+msgid "All notices"
+msgstr "تمام نوٹس"
+
+#: templates/errors/404.html:15
+msgid "About Daftar"
+msgstr "دفتر کے بارے میں"
 
 #: templates/errors/429.html:5
 msgid "Slow down a little."
@@ -1316,9 +1353,41 @@ msgstr "CSV ڈاؤن لوڈ کریں"
 msgid "Download JSON"
 msgstr "JSON ڈاؤن لوڈ کریں"
 
+#: templates/offline.html:4
+msgid "No connection"
+msgstr "کنکشن نہیں"
+
+#: templates/offline.html:5
+msgid "You are offline."
+msgstr "آپ آف لائن ہیں۔"
+
+#: templates/offline.html:6
+msgid ""
+"Daftar cannot reach the internet right now. Check your Wi-Fi or mobile data."
+" This page reloads by itself as soon as your connection is back."
+msgstr ""
+"دفتر اس وقت انٹرنیٹ تک نہیں پہنچ پا رہا۔ اپنا وائی فائی یا موبائل ڈیٹا چیک "
+"کریں۔ کنکشن بحال ہوتے ہی یہ صفحہ خود بخود دوبارہ کھل جائے گا۔"
+
+#: templates/offline.html:8 templates/offline.html:10
+msgid "Checking your connection…"
+msgstr "کنکشن چیک کیا جا رہا ہے…"
+
+#: templates/offline.html:9
+msgid "Still offline. Trying again in a few seconds."
+msgstr "ابھی تک آف لائن۔ چند سیکنڈ میں دوبارہ کوشش کی جائے گی۔"
+
+#: templates/offline.html:10
+msgid "You are back online."
+msgstr "آپ دوبارہ آن لائن ہیں۔"
+
+#: templates/offline.html:11
+msgid "Try again"
+msgstr "دوبارہ کوشش کریں"
+
 #: templates/partials/footer.html:6 templates/partials/header.html:5
 msgid "Daftar home"
-msgstr "دفتر کا صفحۂ اوّل"
+msgstr "Daftar: صفحۂ اوّل"
 
 #: templates/partials/footer.html:10
 msgid ""

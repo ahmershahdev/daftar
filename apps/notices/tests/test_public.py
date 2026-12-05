@@ -29,14 +29,14 @@ def test_published_notice_has_a_public_page(client, issuer):
     Holiday.objects.create(
         notice=notice, name="Eid ul-Fitr", starts_on=datetime.date(2026, 3, 20), ends_on=datetime.date(2026, 3, 23)
     )
-    response = client.get(f"/notices/{notice.public_id}/")
+    response = client.get(notice.get_absolute_url())
     body = response.content.decode()
     assert response.status_code == 200
     assert body.count("<h1") == 1
     assert "Public holiday for Eid ul-Fitr" in body
     assert notice.sha256 in body
     assert "<td>4</td>" in body
-    assert f'<link rel="canonical" href="http://localhost:8000/notices/{notice.public_id}/">' in body
+    assert f'<link rel="canonical" href="http://localhost:8000{notice.get_absolute_url()}">' in body
     document = schema(body)["DigitalDocument"]
     assert document["datePublished"] == "2026-03-18"
     assert document["identifier"][0] == {"@type": "PropertyValue", "propertyID": "SHA-256", "value": notice.sha256}
@@ -52,7 +52,7 @@ def test_unpublished_notices_are_not_public(client, issuer, status):
 
 def test_withdrawn_notice_stays_visible_but_unindexed(client, issuer):
     notice = make(issuer, "Withdrawn holiday", status=Notice.Status.WITHDRAWN)
-    body = client.get(f"/notices/{notice.public_id}/").content.decode()
+    body = client.get(notice.get_absolute_url()).content.decode()
     assert "This notice was withdrawn by its issuer." in body
     assert 'content="noindex, follow"' in body
 
@@ -62,7 +62,7 @@ def test_amendments_link_both_ways_and_hide_unpublished_ones(client, issuer):
     later = make(issuer, "Eid holidays extended", amends=original, issued_on=datetime.date(2026, 3, 19))
     make(issuer, "Draft correction", amends=original, status=Notice.Status.DRAFT)
 
-    body = client.get(f"/notices/{original.public_id}/").content.decode()
+    body = client.get(original.get_absolute_url()).content.decode()
     assert "A later notice amends this one:" in body
     assert later.get_absolute_url() in body
     assert "Draft correction" not in body
@@ -109,3 +109,22 @@ def test_sitemap_lists_published_notices_only(client, issuer):
     body = client.get("/sitemap.xml").content.decode()
     assert str(published.public_id) in body
     assert str(draft.public_id) not in body
+
+
+def test_notice_urls_carry_a_readable_slug_and_redirect_to_it(client, issuer):
+    notice = make(issuer, "Eid ul-Fitr holidays 2026!")
+    url = notice.get_absolute_url()
+    assert url == f"/notices/{notice.public_id}/eid-ul-fitr-holidays-2026/"
+    for old in (f"/notices/{notice.public_id}/", f"/notices/{notice.public_id}/old-title/"):
+        response = client.get(old + "?ref=feed")
+        assert response.status_code == 301
+        assert response.headers["Location"] == url + "?ref=feed"
+    assert client.get(f"/ur/notices/{notice.public_id}/").headers["Location"] == f"/ur{url}"
+
+
+def test_slugs_stay_short_and_never_hide_the_document_route(issuer):
+    long = make(issuer, "Notification " + "regarding public holidays " * 10)
+    assert len(long.slug) <= 80 and not long.slug.endswith("-")
+    document = make(issuer, "Document")
+    assert document.slug == "" and document.get_absolute_url() == f"/notices/{document.public_id}/"
+    assert make(issuer, "عید الفطر").slug == ""

@@ -1,11 +1,12 @@
 from dataclasses import replace
 
 from django.contrib import messages
-from django.contrib.auth.decorators import permission_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.core.exceptions import ValidationError
 from django.db.models import Count
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.cache import patch_vary_headers
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST, require_safe
@@ -31,8 +32,18 @@ REGISTER = Meta(
     i18n=True,
 )
 
-can_add = permission_required("notices.add_notice", raise_exception=True)
-can_change = permission_required("notices.change_notice", raise_exception=True)
+
+def staff_permission(perm):
+    """Signed-out visitors go to the sign-in page; signed-in users without the permission get a 403."""
+
+    def decorator(view):
+        return login_required(permission_required(perm, raise_exception=True)(view))
+
+    return decorator
+
+
+can_add = staff_permission("notices.add_notice")
+can_change = staff_permission("notices.change_notice")
 
 
 def _meta(title, path, crumbs=()):
@@ -89,7 +100,7 @@ def new(request):
 
 
 def notice_url(notice):
-    return f"/desk/n/{notice.public_id}/"
+    return reverse("notices:detail", args=[notice.public_id])
 
 
 @require_safe
@@ -219,8 +230,11 @@ def _public(public_id):
 
 
 @require_safe
-def notice(request, public_id):
+def notice(request, public_id, slug=""):
     n = _public(public_id)
+    if slug != n.slug:
+        query = request.GET.urlencode()
+        return redirect(n.get_absolute_url() + (f"?{query}" if query else ""), permanent=True)
     amendments = n.amendments.filter(status=Notice.Status.PUBLISHED).select_related("issuer").order_by("issued_on")
     context = {
         "meta": notice_meta(n),

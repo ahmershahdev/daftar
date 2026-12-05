@@ -199,6 +199,74 @@ function initYear() {
   for (const el of document.querySelectorAll("[data-year]")) el.textContent = String(new Date().getFullYear());
 }
 
+// navigator.onLine only knows whether a network adapter is up, so a small request to /healthz confirms real access.
+async function reachable() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const response = await fetch("/healthz", { cache: "no-store", signal: controller.signal });
+    return response.ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function initConnection() {
+  const bar = document.querySelector("[data-net]");
+  const page = document.querySelector("[data-offline-page]");
+  let offline = false;
+  let hideTimer;
+
+  const show = (isOffline) => {
+    if (!bar || isOffline === offline) return;
+    offline = isOffline;
+    clearTimeout(hideTimer);
+    bar.querySelector("[data-net-text]").textContent = isOffline ? bar.dataset.offlineText : bar.dataset.onlineText;
+    bar.classList.toggle("net--online", !isOffline);
+    bar.hidden = false;
+    if (!isOffline) hideTimer = setTimeout(() => (bar.hidden = true), 3000);
+  };
+  const check = async () => show(!(await reachable()));
+
+  addEventListener("offline", () => show(true));
+  addEventListener("online", check);
+  document.addEventListener("htmx:sendError", check);
+  if (!navigator.onLine) show(true);
+
+  if (!page) return;
+  const status = page.querySelector("[data-offline-status]");
+  // The service worker serves this page in place of the one that failed, so reloading opens the page the reader wanted.
+  const servedInPlace = location.pathname !== page.dataset.offlinePath;
+  let delay = 3000;
+  let timer;
+  const attempt = async () => {
+    clearTimeout(timer);
+    status.textContent = status.dataset.checking;
+    if (await reachable()) {
+      status.textContent = status.dataset.back;
+      show(false);
+      if (servedInPlace) location.reload();
+      return;
+    }
+    status.textContent = status.dataset.waiting;
+    delay = Math.min(delay * 1.5, 30000);
+    timer = setTimeout(attempt, delay);
+  };
+  page.querySelector("[data-offline-retry]")?.addEventListener("click", () => {
+    delay = 3000;
+    attempt();
+  });
+  addEventListener("online", attempt);
+  attempt();
+}
+
+function initServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));
+}
+
 initTheme();
 initHeader();
 initNavBlob();
@@ -210,3 +278,5 @@ initToTop();
 initPasswordToggles();
 initDropzones();
 initYear();
+initConnection();
+initServiceWorker();

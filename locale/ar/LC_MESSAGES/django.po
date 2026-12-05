@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Daftar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:47+0000\n"
+"POT-Creation-Date: 2026-12-05 16:47+0000\n"
 "PO-Revision-Date: 2026-12-05 14:00+0000\n"
 "Last-Translator: Daftar contributors\n"
 "Language-Team: Daftar contributors <https://github.com/ahmershahdev/daftar/issues>\n"
@@ -36,6 +36,18 @@ msgstr "هذا الحساب معطَّل."
 #: apps/core/auth.py:49
 msgid "Google sign-in did not complete. Try again."
 msgstr "لم يكتمل تسجيل الدخول عبر Google. حاول مجددًا."
+
+#: apps/core/offline.py:17
+msgid "You are offline · Daftar"
+msgstr "أنت غير متصل · دفتر"
+
+#: apps/core/offline.py:19
+msgid ""
+"Daftar cannot reach the internet right now. This page reloads by itself as "
+"soon as your connection is back."
+msgstr ""
+"لا يستطيع دفتر الوصول إلى الإنترنت الآن. ستُعاد تحميل هذه الصفحة تلقائيًا "
+"فور عودة الاتصال."
 
 #: apps/core/security/ratelimit.py:46
 msgid "Too many requests · Daftar"
@@ -86,7 +98,7 @@ msgstr ""
 msgid "The image is damaged or too large to process."
 msgstr "الصورة تالفة أو أكبر من أن تُعالَج."
 
-#: apps/core/seo.py:87 templates/base.html:63
+#: apps/core/seo.py:87 templates/base.html:63 templates/errors/404.html:13
 #: templates/partials/header.html:13 templates/partials/header.html:50
 msgid "Home"
 msgstr "الرئيسية"
@@ -275,7 +287,8 @@ msgstr "الأحدث أولًا"
 msgid "Oldest first"
 msgstr "الأقدم أولًا"
 
-#: apps/notices/forms.py:44 templates/notices/register.html:16
+#: apps/notices/forms.py:44 templates/errors/404.html:10
+#: templates/notices/register.html:16
 msgid "Search"
 msgstr "بحث"
 
@@ -342,143 +355,143 @@ msgstr "لا يوجد إشعار بهذا المعرّف."
 msgid "Holiday"
 msgstr "العطلة"
 
-#: apps/notices/models.py:19
+#: apps/notices/models.py:20
 msgid "Must be a lowercase SHA-256 hex digest."
 msgstr "يجب أن يكون ملخص SHA-256 سداسيًا بأحرف صغيرة."
 
-#: apps/notices/models.py:34
+#: apps/notices/models.py:38
 msgid "ISO 3166-1 alpha-2"
 msgstr "ISO 3166-1 alpha-2"
 
-#: apps/notices/models.py:40
+#: apps/notices/models.py:44
 msgid "countries"
 msgstr "الدول"
 
-#: apps/notices/models.py:48
+#: apps/notices/models.py:52
 msgid "Cabinet / Prime Minister's office"
 msgstr "مجلس الوزراء / مكتب رئيس الوزراء"
 
-#: apps/notices/models.py:49
+#: apps/notices/models.py:53
 msgid "Civil service / establishment"
 msgstr "الخدمة المدنية"
 
-#: apps/notices/models.py:50
+#: apps/notices/models.py:54
 msgid "Central bank"
 msgstr "البنك المركزي"
 
-#: apps/notices/models.py:51 apps/notices/models.py:74
+#: apps/notices/models.py:55 apps/notices/models.py:78
 msgid "Stock exchange"
 msgstr "البورصة"
 
-#: apps/notices/models.py:52
+#: apps/notices/models.py:56
 msgid "Ministry or department"
 msgstr "وزارة أو إدارة"
 
-#: apps/notices/models.py:53
+#: apps/notices/models.py:57
 msgid "Provincial or emirate government"
 msgstr "حكومة إقليم أو إمارة"
 
-#: apps/notices/models.py:54
+#: apps/notices/models.py:58
 msgid "Other"
 msgstr "أخرى"
 
-#: apps/notices/models.py:72
+#: apps/notices/models.py:76
 msgid "All government offices"
 msgstr "جميع الجهات الحكومية"
 
-#: apps/notices/models.py:73
+#: apps/notices/models.py:77
 msgid "Banks"
 msgstr "البنوك"
 
-#: apps/notices/models.py:75
+#: apps/notices/models.py:79
 msgid "One ministry or department"
 msgstr "وزارة أو إدارة واحدة"
 
-#: apps/notices/models.py:76
+#: apps/notices/models.py:80
 msgid "One province or emirate"
 msgstr "إقليم أو إمارة واحدة"
 
-#: apps/notices/models.py:77
+#: apps/notices/models.py:81
 msgid "General public"
 msgstr "عامة الناس"
 
-#: apps/notices/models.py:80
+#: apps/notices/models.py:84
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: apps/notices/models.py:81
+#: apps/notices/models.py:85
 msgid "Running"
 msgstr "قيد التنفيذ"
 
-#: apps/notices/models.py:82
+#: apps/notices/models.py:86
 msgid "Done"
 msgstr "مكتمل"
 
-#: apps/notices/models.py:83
+#: apps/notices/models.py:87
 msgid "Failed"
 msgstr "فشل"
 
-#: apps/notices/models.py:84
+#: apps/notices/models.py:88
 msgid "Skipped"
 msgstr "تم التخطي"
 
-#: apps/notices/models.py:87
+#: apps/notices/models.py:91
 msgid "Embedded PDF text"
 msgstr "نص مضمّن في PDF"
 
-#: apps/notices/models.py:88
+#: apps/notices/models.py:92
 msgid "OCR"
 msgstr "التعرف الضوئي"
 
-#: apps/notices/models.py:89
+#: apps/notices/models.py:93
 msgid "No text found"
 msgstr "لم يُعثر على نص"
 
-#: apps/notices/models.py:92
+#: apps/notices/models.py:96
 msgid "Draft"
 msgstr "مسودة"
 
-#: apps/notices/models.py:93
+#: apps/notices/models.py:97
 msgid "In review"
 msgstr "قيد المراجعة"
 
-#: apps/notices/models.py:94 apps/notices/models.py:211
+#: apps/notices/models.py:98 apps/notices/models.py:226
 msgid "Published"
 msgstr "منشور"
 
-#: apps/notices/models.py:95 apps/notices/models.py:212
+#: apps/notices/models.py:99 apps/notices/models.py:227
 msgid "Withdrawn"
 msgstr "مسحوب"
 
-#: apps/notices/models.py:112
+#: apps/notices/models.py:116
 msgid "Clean"
 msgstr "سليم"
 
-#: apps/notices/models.py:112
+#: apps/notices/models.py:116
 msgid "Not scanned"
 msgstr "لم يُفحص"
 
-#: apps/notices/models.py:138
+#: apps/notices/models.py:142
 msgid "Stored encrypted; never shown publicly."
 msgstr "يُخزَّن مشفّرًا ولا يُعرض علنًا أبدًا."
 
-#: apps/notices/models.py:207
+#: apps/notices/models.py:222
 msgid "Added"
 msgstr "أُضيف"
 
-#: apps/notices/models.py:208
+#: apps/notices/models.py:223
 msgid "Edited"
 msgstr "عُدّل"
 
-#: apps/notices/models.py:209
+#: apps/notices/models.py:224
 msgid "Sent for review"
 msgstr "أُرسل للمراجعة"
 
-#: apps/notices/models.py:210
+#: apps/notices/models.py:225
 msgid "Sent back to draft"
 msgstr "أُعيد إلى المسودة"
 
-#: apps/notices/models.py:213
+#: apps/notices/models.py:228
 msgid "Restored"
 msgstr "استُعيد"
 
@@ -570,17 +583,17 @@ msgstr "لا يصحّح الإشعار العام إلا الناشرون."
 msgid "Describe the correction. It is shown publicly on the notice's page."
 msgstr "صِف التصحيح. يظهر علنًا في صفحة الإشعار."
 
-#: apps/notices/seo.py:27 apps/notices/views.py:30
+#: apps/notices/seo.py:27 apps/notices/views.py:31
 #: templates/notices/desk.html:7 templates/partials/header.html:14
 #: templates/partials/header.html:51
 msgid "Notices"
 msgstr "الإشعارات"
 
-#: apps/notices/views.py:24
+#: apps/notices/views.py:25
 msgid "Search official holiday notices · Daftar"
 msgstr "ابحث في إشعارات العطل الرسمية · دفتر"
 
-#: apps/notices/views.py:26
+#: apps/notices/views.py:27
 msgid ""
 "Search official holiday notices from Pakistan and the Gulf by issuer, "
 "country, scope and date, in English, Urdu and Arabic."
@@ -588,45 +601,45 @@ msgstr ""
 "ابحث في إشعارات العطل الرسمية في باكستان والخليج حسب الجهة والدولة والنطاق "
 "والتاريخ، بالإنجليزية والأردية والعربية."
 
-#: apps/notices/views.py:56
+#: apps/notices/views.py:67
 msgid "All"
 msgstr "الكل"
 
-#: apps/notices/views.py:132
+#: apps/notices/views.py:143
 msgid ""
 "Someone else saved this notice while you were editing. Reload and try again."
 msgstr "حفظ شخص آخر هذا الإشعار أثناء تعديلك. أعد التحميل وحاول مجددًا."
 
-#: apps/notices/views.py:136
+#: apps/notices/views.py:147
 msgid "Changes saved."
 msgstr "حُفظت التغييرات."
 
-#: apps/notices/views.py:136
+#: apps/notices/views.py:147
 msgid "Nothing changed."
 msgstr "لم يتغير شيء."
 
-#: apps/notices/views.py:150
+#: apps/notices/views.py:161
 msgid "The request was incomplete. Reload and try again."
 msgstr "الطلب غير مكتمل. أعد التحميل وحاول مجددًا."
 
-#: apps/notices/views.py:155
+#: apps/notices/views.py:166
 msgid "Someone else changed this notice first. Check it and try again."
 msgstr "غيّر شخص آخر هذا الإشعار أولًا. راجعه وحاول مجددًا."
 
-#: apps/notices/views.py:159
+#: apps/notices/views.py:170
 #, python-format
 msgid "Done: %(action)s."
 msgstr "تم: %(action)s."
 
-#: config/settings/base.py:151
+#: config/settings/base.py:171
 msgid "English"
 msgstr "الإنجليزية"
 
-#: config/settings/base.py:151
+#: config/settings/base.py:171
 msgid "Urdu"
 msgstr "الأردية"
 
-#: config/settings/base.py:151
+#: config/settings/base.py:171
 msgid "Arabic"
 msgstr "العربية"
 
@@ -642,7 +655,15 @@ msgstr "انتقل إلى المحتوى"
 msgid "Breadcrumb"
 msgstr "مسار التنقل"
 
-#: templates/base.html:80
+#: templates/base.html:81
+msgid "You are offline. Pages you open will load when the connection is back."
+msgstr "أنت غير متصل. ستُفتح الصفحات التي تطلبها عند عودة الاتصال."
+
+#: templates/base.html:82
+msgid "Back online."
+msgstr "عاد الاتصال."
+
+#: templates/base.html:86
 msgid "Back to top"
 msgstr "العودة إلى الأعلى"
 
@@ -929,8 +950,8 @@ msgstr "حفاظًا على أمانك تعذّر إرسال النموذج. أ�
 msgid "If you think this is a mistake, sign in with a reviewer account."
 msgstr "إن كنت تظن أن هذا خطأ، فسجّل الدخول بحساب مراجع."
 
-#: templates/errors/403.html:7 templates/errors/404.html:7
-#: templates/errors/429.html:7 templates/errors/500.html:7
+#: templates/errors/403.html:7 templates/errors/429.html:7
+#: templates/errors/500.html:7
 msgid "Back to the register"
 msgstr "العودة إلى السجل"
 
@@ -945,6 +966,22 @@ msgid ""
 msgstr ""
 "ربما كُتب الرابط خطأً أو نُقلت الصفحة. الإشعارات لا تُحذف أبدًا، بل تُسحب "
 "فقط."
+
+#: templates/errors/404.html:8
+msgid "Search the register"
+msgstr "ابحث في السجل"
+
+#: templates/errors/404.html:9
+msgid "Search notices, e.g. Eid 2026"
+msgstr "ابحث في الإشعارات، مثل عيد 2026"
+
+#: templates/errors/404.html:14
+msgid "All notices"
+msgstr "جميع الإشعارات"
+
+#: templates/errors/404.html:15
+msgid "About Daftar"
+msgstr "عن دفتر"
 
 #: templates/errors/429.html:5
 msgid "Slow down a little."
@@ -1307,9 +1344,41 @@ msgstr "تنزيل CSV"
 msgid "Download JSON"
 msgstr "تنزيل JSON"
 
+#: templates/offline.html:4
+msgid "No connection"
+msgstr "لا يوجد اتصال"
+
+#: templates/offline.html:5
+msgid "You are offline."
+msgstr "أنت غير متصل."
+
+#: templates/offline.html:6
+msgid ""
+"Daftar cannot reach the internet right now. Check your Wi-Fi or mobile data."
+" This page reloads by itself as soon as your connection is back."
+msgstr ""
+"لا يستطيع دفتر الوصول إلى الإنترنت الآن. تحقّق من شبكة Wi-Fi أو بيانات "
+"الجوال. ستُعاد تحميل هذه الصفحة تلقائيًا فور عودة الاتصال."
+
+#: templates/offline.html:8 templates/offline.html:10
+msgid "Checking your connection…"
+msgstr "جارٍ التحقق من الاتصال…"
+
+#: templates/offline.html:9
+msgid "Still offline. Trying again in a few seconds."
+msgstr "ما زلت غير متصل. سنحاول مجددًا خلال ثوانٍ."
+
+#: templates/offline.html:10
+msgid "You are back online."
+msgstr "عاد اتصالك بالإنترنت."
+
+#: templates/offline.html:11
+msgid "Try again"
+msgstr "أعد المحاولة"
+
 #: templates/partials/footer.html:6 templates/partials/header.html:5
 msgid "Daftar home"
-msgstr "الصفحة الرئيسية لدفتر"
+msgstr "Daftar: الصفحة الرئيسية"
 
 #: templates/partials/footer.html:10
 msgid ""

@@ -30,7 +30,7 @@ def test_atom_feed_lists_published_notices_newest_first(client, issuer):
     assert [e.findtext(f"{ATOM}title") for e in entries] == ["National holiday", "Eid holiday"]
     eid = entries[1]
     assert eid.findtext(f"{ATOM}id") == f"urn:uuid:{first.public_id}"
-    assert eid.find(f"{ATOM}link").get("href") == f"http://testserver/notices/{first.public_id}/"
+    assert eid.find(f"{ATOM}link").get("href") == f"http://testserver{first.get_absolute_url()}"
     assert "Eid: 2026-03-20 to 2026-03-22" in eid.findtext(f"{ATOM}summary")
 
 

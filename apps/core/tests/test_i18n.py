@@ -89,10 +89,10 @@ def test_reviewer_pages_are_not_localized(client, db):
 
 def test_notice_page_breadcrumbs_and_schema_follow_the_language(client, issuer):
     notice = make(issuer, "Eid holiday")
-    body = client.get(f"/ar/notices/{notice.public_id}/").content.decode()
+    body = client.get(f"/ar/notices/{notice.public_id}/eid-holiday/").content.decode()
     assert '<a href="/ar/notices/">الإشعارات</a>' in body
     assert '"inLanguage": "ar"' in body
-    assert f'<link rel="canonical" href="{settings.SITE_URL}/ar/notices/{notice.public_id}/">' in body
+    assert f'<link rel="canonical" href="{settings.SITE_URL}/ar/notices/{notice.public_id}/eid-holiday/">' in body
 
 
 def test_missing_page_renders_in_the_requested_language(client, db):
@@ -105,7 +105,7 @@ def test_sitemap_lists_every_language_with_alternates(client, issuer):
     notice = make(issuer, "Eid holiday")
     body = client.get("/sitemap.xml").content.decode()
     for prefix in ("", "/ur", "/ar"):
-        assert f"{prefix}/notices/{notice.public_id}/</loc>" in body
+        assert f"{prefix}/notices/{notice.public_id}/eid-holiday/</loc>" in body
         assert f"{prefix}/about/</loc>" in body
     assert 'hreflang="x-default"' in body
 
