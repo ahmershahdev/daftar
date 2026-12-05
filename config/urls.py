@@ -1,8 +1,9 @@
 from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
 
+from apps.notices.exports import NoticeFeed, citation, export
 from apps.notices.views import notice, public_document, register
 
 admin.site.site_header = "Daftar"
@@ -14,6 +15,9 @@ urlpatterns = [
     path("desk/", include("apps.notices.urls")),
     path("api/v1/", include("apps.notices.api_urls")),
     path("notices/<uuid:public_id>/document/", public_document, name="notice_document"),
+    re_path(r"^notices/(?P<public_id>[0-9a-f-]{36})/cite\.(?P<fmt>bib|json)$", citation, name="notice_citation"),
+    path("notices/feed/", NoticeFeed(), name="notice_feed"),
+    re_path(r"^notices/export\.(?P<fmt>csv|json)$", export, name="notice_export"),
     path("", include("apps.core.site_urls")),
 ]
 # English stays unprefixed so existing links keep working; Urdu and Arabic live under /ur/ and /ar/.

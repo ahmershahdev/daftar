@@ -26,6 +26,11 @@
     </fieldset>
   </form>
 
+  <div class="register__tools">
+    <a class="link-u" href="{% url 'notice_feed' %}{% querystring q=None issued_from=None issued_to=None sort=None cursor=None %}">{% translate "Subscribe (Atom feed)" %}</a>
+    <a class="link-u" href="{% url 'notice_export' 'csv' %}{% querystring cursor=None %}" rel="nofollow" download>{% translate "Download CSV" %}</a>
+    <a class="link-u" href="{% url 'notice_export' 'json' %}{% querystring cursor=None %}" rel="nofollow" download>{% translate "Download JSON" %}</a>
+  </div>
   <p class="results__status" id="results-status" role="status">{% include "notices/_results_status.html" %}</p>
   <div id="results">{% include "notices/_results.html" %}</div>
 </div>

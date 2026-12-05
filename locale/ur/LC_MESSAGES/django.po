@@ -3,8 +3,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Daftar\n"
-"Report-Msgid-Bugs-To: https://github.com/ahmershahdev/daftar/issues\n"
-"POT-Creation-Date: 2026-12-05 13:37+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 14:02+0000\n"
 "PO-Revision-Date: 2026-12-05 14:00+0000\n"
 "Last-Translator: Daftar contributors\n"
 "Language-Team: Daftar contributors <https://github.com/ahmershahdev/daftar/issues>\n"
@@ -63,10 +63,17 @@ msgstr "اسکرپٹ، منسلکات یا خودکار عمل والی PDF فا
 msgid "The image is damaged or too large to process."
 msgstr "تصویر خراب ہے یا پروسیس کرنے کے لیے بہت بڑی ہے۔"
 
-#: apps/core/seo.py:87 templates/base.html:62
+#: apps/core/seo.py:87 templates/base.html:63
 #: templates/partials/header.html:13 templates/partials/header.html:50
 msgid "Home"
 msgstr "صفحۂ اوّل"
+
+#: apps/core/tests/test_i18n.py:51 templates/notices/_results_status.html:1
+#, python-format
+msgid "%(n)s notice matches."
+msgid_plural "%(n)s notices match."
+msgstr[0] "%(n)s نوٹس ملا۔"
+msgstr[1] "%(n)s نوٹس ملے۔"
 
 #: apps/core/views.py:14
 msgid "Daftar: Pakistan & Gulf holiday notices archive"
@@ -401,7 +408,7 @@ msgstr "اسکین نہیں ہوا"
 msgid "Stored encrypted; never shown publicly."
 msgstr "خفیہ کاری کے ساتھ محفوظ؛ کبھی عوامی طور پر ظاہر نہیں ہوتا۔"
 
-#: apps/notices/seo.py:24 apps/notices/views.py:28
+#: apps/notices/seo.py:27 apps/notices/views.py:28
 #: templates/partials/header.html:14 templates/partials/header.html:51
 msgid "Notices"
 msgstr "نوٹس"
@@ -430,15 +437,19 @@ msgstr "اردو"
 msgid "Arabic"
 msgstr "عربی"
 
-#: templates/base.html:53
+#: templates/base.html:42
+msgid "Daftar: new notices"
+msgstr "دفتر: نئے نوٹس"
+
+#: templates/base.html:54
 msgid "Skip to content"
 msgstr "مواد پر جائیں"
 
-#: templates/base.html:60
+#: templates/base.html:61
 msgid "Breadcrumb"
 msgstr "راستہ"
 
-#: templates/base.html:74
+#: templates/base.html:75
 msgid "Back to top"
 msgstr "اوپر جائیں"
 
@@ -808,13 +819,6 @@ msgstr[0] "%(n)s سے زیادہ نوٹس ملے۔"
 msgstr[1] "%(n)s سے زیادہ نوٹس ملے۔"
 
 #: templates/notices/_results_status.html:1
-#, python-format
-msgid "%(n)s notice matches."
-msgid_plural "%(n)s notices match."
-msgstr[0] "%(n)s نوٹس ملا۔"
-msgstr[1] "%(n)s نوٹس ملے۔"
-
-#: templates/notices/_results_status.html:1
 msgid "No notices match."
 msgstr "کوئی نوٹس نہیں ملا۔"
 
@@ -998,11 +1002,15 @@ msgstr "فائل کی صورت میں جمع کیا گیا"
 msgid "To check your copy, compare its SHA-256 with the one above."
 msgstr "اپنی نقل جانچنے کے لیے اس کا SHA-256 اوپر والے سے ملائیں۔"
 
-#: templates/notices/notice.html:64
+#: templates/notices/notice.html:63
+msgid "Cite this notice"
+msgstr "اس نوٹس کا حوالہ دیں"
+
+#: templates/notices/notice.html:74
 msgid "Text of the notice"
 msgstr "نوٹس کا متن"
 
-#: templates/notices/notice.html:65
+#: templates/notices/notice.html:75
 msgid ""
 "Read from the scanned file by OCR, so it may contain mistakes. The original "
 "file is the authority."
@@ -1010,7 +1018,7 @@ msgstr ""
 "یہ متن اسکین شدہ فائل سے OCR کے ذریعے پڑھا گیا ہے، اس لیے غلطیاں ممکن ہیں۔ "
 "اصل فائل ہی مستند ہے۔"
 
-#: templates/notices/notice.html:65
+#: templates/notices/notice.html:75
 msgid ""
 "Taken from the file's own text layer. The original file is the authority."
 msgstr "یہ متن فائل کی اپنی تحریری تہہ سے لیا گیا ہے۔ اصل فائل ہی مستند ہے۔"
@@ -1034,6 +1042,18 @@ msgstr ""
 #: templates/notices/register.html:19
 msgid "Filters"
 msgstr "فلٹر"
+
+#: templates/notices/register.html:30
+msgid "Subscribe (Atom feed)"
+msgstr "سبسکرائب کریں (Atom فیڈ)"
+
+#: templates/notices/register.html:31
+msgid "Download CSV"
+msgstr "CSV ڈاؤن لوڈ کریں"
+
+#: templates/notices/register.html:32
+msgid "Download JSON"
+msgstr "JSON ڈاؤن لوڈ کریں"
 
 #: templates/partials/footer.html:6 templates/partials/header.html:5
 msgid "Daftar home"

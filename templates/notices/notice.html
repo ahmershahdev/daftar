@@ -59,6 +59,16 @@
     </section>
   </div>
 
+  <section class="panel notice__cite" aria-labelledby="cite-title">
+    <h2 id="cite-title">{% translate "Cite this notice" %}</h2>
+    <p class="notice__citation" dir="ltr">{{ notice.issuer.name }} ({{ notice.issuer.country.name }}). ({{ notice.issued_on|date:"Y-m-d" }}). <em>{{ notice.title }}</em>{% if notice.reference_number %} (No. {{ notice.reference_number }}){% endif %}. Daftar. {{ SITE_URL }}{{ notice.get_absolute_url }}. SHA-256: <span class="mono">{{ notice.sha256 }}</span></p>
+    <p class="notice__citefiles">
+      <a class="link-u" href="{% url 'notice_citation' notice.public_id 'bib' %}" download>BibTeX</a>
+      <a class="link-u" href="{% url 'notice_citation' notice.public_id 'json' %}" download>CSL-JSON</a>
+      <a class="link-u" href="{% url 'api:notice' notice.public_id %}">JSON API</a>
+    </p>
+  </section>
+
   {% if notice.text %}
     <section class="panel" aria-labelledby="text-title">
       <h2 id="text-title">{% translate "Text of the notice" %}</h2>
