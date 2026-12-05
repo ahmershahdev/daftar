@@ -1,5 +1,9 @@
 import os
+from pathlib import Path
 
+from config.env import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent.parent / ".env")
 os.environ.setdefault("DJANGO_SECRET_KEY", "dev-only-insecure-key-change-me-0123456789abcdef")
 os.environ.setdefault("CLAMAV_REQUIRED", "false")
 os.environ.setdefault("REVIEW_REQUIRE_SECOND_PERSON", "false")

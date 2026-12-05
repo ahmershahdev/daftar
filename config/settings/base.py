@@ -118,6 +118,26 @@ AUTH_PASSWORD_VALIDATORS = [
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "core:home"
 
+# Resend's SMTP gateway: the API key is the password. Without a key, mail is printed to the console.
+RESEND_API_KEY = env("RESEND_API_KEY", "")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "Daftar <noreply@localhost>")
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.resend.com",
+            "port": 465,
+            "use_ssl": True,
+            "username": "resend",
+            "password": RESEND_API_KEY,
+            "timeout": 10,
+        },
+    }
+    if RESEND_API_KEY
+    else {"BACKEND": "django.core.mail.backends.console.EmailBackend"}
+}
+
 AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
