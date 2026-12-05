@@ -3,8 +3,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Daftar\n"
-"Report-Msgid-Bugs-To: https://github.com/ahmershahdev/daftar/issues\n"
-"POT-Creation-Date: 2026-12-05 13:37+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 14:02+0000\n"
 "PO-Revision-Date: 2026-12-05 14:00+0000\n"
 "Last-Translator: Daftar contributors\n"
 "Language-Team: Daftar contributors <https://github.com/ahmershahdev/daftar/issues>\n"
@@ -63,10 +63,21 @@ msgstr ""
 msgid "The image is damaged or too large to process."
 msgstr "الصورة تالفة أو أكبر من أن تُعالَج."
 
-#: apps/core/seo.py:87 templates/base.html:62
+#: apps/core/seo.py:87 templates/base.html:63
 #: templates/partials/header.html:13 templates/partials/header.html:50
 msgid "Home"
 msgstr "الرئيسية"
+
+#: apps/core/tests/test_i18n.py:51 templates/notices/_results_status.html:1
+#, python-format
+msgid "%(n)s notice matches."
+msgid_plural "%(n)s notices match."
+msgstr[0] "%(n)s إشعار مطابق."
+msgstr[1] "%(n)s إشعار مطابق."
+msgstr[2] "%(n)s إشعار مطابق."
+msgstr[3] "%(n)s إشعارات مطابقة."
+msgstr[4] "%(n)s إشعارًا مطابقًا."
+msgstr[5] "%(n)s إشعار مطابق."
 
 #: apps/core/views.py:14
 msgid "Daftar: Pakistan & Gulf holiday notices archive"
@@ -398,7 +409,7 @@ msgstr "لم يُفحص"
 msgid "Stored encrypted; never shown publicly."
 msgstr "يُخزَّن مشفّرًا ولا يُعرض علنًا أبدًا."
 
-#: apps/notices/seo.py:24 apps/notices/views.py:28
+#: apps/notices/seo.py:27 apps/notices/views.py:28
 #: templates/partials/header.html:14 templates/partials/header.html:51
 msgid "Notices"
 msgstr "الإشعارات"
@@ -427,15 +438,19 @@ msgstr "الأردية"
 msgid "Arabic"
 msgstr "العربية"
 
-#: templates/base.html:53
+#: templates/base.html:42
+msgid "Daftar: new notices"
+msgstr "دفتر: إشعارات جديدة"
+
+#: templates/base.html:54
 msgid "Skip to content"
 msgstr "انتقل إلى المحتوى"
 
-#: templates/base.html:60
+#: templates/base.html:61
 msgid "Breadcrumb"
 msgstr "مسار التنقل"
 
-#: templates/base.html:74
+#: templates/base.html:75
 msgid "Back to top"
 msgstr "العودة إلى الأعلى"
 
@@ -802,17 +817,6 @@ msgstr[4] "أكثر من %(n)s إشعارًا مطابقًا."
 msgstr[5] "أكثر من %(n)s إشعار مطابق."
 
 #: templates/notices/_results_status.html:1
-#, python-format
-msgid "%(n)s notice matches."
-msgid_plural "%(n)s notices match."
-msgstr[0] "%(n)s إشعار مطابق."
-msgstr[1] "%(n)s إشعار مطابق."
-msgstr[2] "%(n)s إشعار مطابق."
-msgstr[3] "%(n)s إشعارات مطابقة."
-msgstr[4] "%(n)s إشعارًا مطابقًا."
-msgstr[5] "%(n)s إشعار مطابق."
-
-#: templates/notices/_results_status.html:1
 msgid "No notices match."
 msgstr "لا توجد إشعارات مطابقة."
 
@@ -993,11 +997,15 @@ msgstr "قُدّم كملف"
 msgid "To check your copy, compare its SHA-256 with the one above."
 msgstr "للتحقق من نسختك، قارن بصمة SHA-256 الخاصة بها بالبصمة أعلاه."
 
-#: templates/notices/notice.html:64
+#: templates/notices/notice.html:63
+msgid "Cite this notice"
+msgstr "استشهد بهذا الإشعار"
+
+#: templates/notices/notice.html:74
 msgid "Text of the notice"
 msgstr "نص الإشعار"
 
-#: templates/notices/notice.html:65
+#: templates/notices/notice.html:75
 msgid ""
 "Read from the scanned file by OCR, so it may contain mistakes. The original "
 "file is the authority."
@@ -1005,7 +1013,7 @@ msgstr ""
 "قُرئ هذا النص من الملف الممسوح بالتعرف الضوئي، لذا قد يحتوي على أخطاء. الملف"
 " الأصلي هو المرجع."
 
-#: templates/notices/notice.html:65
+#: templates/notices/notice.html:75
 msgid ""
 "Taken from the file's own text layer. The original file is the authority."
 msgstr "أُخذ هذا النص من طبقة النص في الملف نفسه. الملف الأصلي هو المرجع."
@@ -1029,6 +1037,18 @@ msgstr ""
 #: templates/notices/register.html:19
 msgid "Filters"
 msgstr "المرشحات"
+
+#: templates/notices/register.html:30
+msgid "Subscribe (Atom feed)"
+msgstr "اشترك (موجز Atom)"
+
+#: templates/notices/register.html:31
+msgid "Download CSV"
+msgstr "تنزيل CSV"
+
+#: templates/notices/register.html:32
+msgid "Download JSON"
+msgstr "تنزيل JSON"
 
 #: templates/partials/footer.html:6 templates/partials/header.html:5
 msgid "Daftar home"

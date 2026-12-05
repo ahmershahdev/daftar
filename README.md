@@ -22,7 +22,9 @@ makes the text searchable in English, Urdu and Arabic.
 ## Status
 
 Reviewers can add a notice from a link or an upload on the desk (`/desk/`). Daftar validates and scans it,
-fingerprints it, links a Wayback snapshot and extracts its text in the background. Search comes next.
+fingerprints it, links a Wayback snapshot and extracts its text in the background. Published notices are
+searchable at `/notices/` in English, Urdu and Arabic, each with its own page, and are available through a JSON API,
+an Atom feed, CSV and JSON exports, and citation files.
 
 | Milestone | State |
 | --- | --- |
@@ -32,8 +34,8 @@ fingerprints it, links a Wayback snapshot and extracts its text in the backgroun
 | Public notice pages | Done |
 | Translations (Urdu, Arabic, right-to-left) | Done |
 | JSON API | Done |
-| Atom feeds, CSV export, citations | Next |
-| Review workflow with edit history | Planned |
+| Atom feeds, CSV export, citations | Done |
+| Review workflow with edit history | Next |
 
 ## Stack
 
@@ -83,6 +85,15 @@ curl 'https://daftar.example.org/api/v1/holidays/?year=2026&country=PK'
 ```
 
 Errors are JSON as well: `{"error": "...", "fields": {...}}` with status 400 or 404.
+
+### Feeds and exports
+
+- **Atom feed:** `/notices/feed/` lists the 50 most recently added notices. Add `country`, `issuer` or `scope` to
+  follow only those, for example `/notices/feed/?country=PK`.
+- **CSV and JSON:** `/notices/export.csv` and `/notices/export.json` download every notice matching the register's
+  filters, up to 10,000 rows. CSV cells that a spreadsheet would run as a formula are prefixed with `'`.
+- **Citations:** every notice page offers BibTeX (`/notices/<id>/cite.bib`) and CSL-JSON (`/notices/<id>/cite.json`)
+  for Zotero and other reference managers. Both include the SHA-256.
 
 ## Project layout
 

@@ -97,14 +97,17 @@ def _excerpt(window, needle):
     return mark_safe(marked)  # noqa: S308 - every piece is escaped
 
 
-def search(params, cursor=None, snippets=True):
-    """Run a validated SearchForm's cleaned_data against published notices, one keyset page at a time."""
+def _sort(params):
     q = params.get("q") or ""
     sort = params.get("sort") or ("relevance" if q else "newest")
-    if sort == "relevance" and not q:
-        sort = "newest"
+    return "newest" if sort == "relevance" and not q else sort
 
-    qs = Notice.objects.filter(status=Notice.Status.PUBLISHED).select_related("issuer__country").only(*LIST_FIELDS)
+
+def matching(params, snippets=False, fields=LIST_FIELDS):
+    """Published notices matching a validated SearchForm's cleaned_data, in the requested order."""
+    q = params.get("q") or ""
+    sort = _sort(params)
+    qs = Notice.objects.filter(status=Notice.Status.PUBLISHED).select_related("issuer__country").only(*fields)
     if params.get("country"):
         qs = qs.filter(issuer__country=params["country"])
     if params.get("issuer"):
@@ -116,8 +119,7 @@ def search(params, cursor=None, snippets=True):
     if params.get("issued_to"):
         qs = qs.filter(issued_on__lte=params["issued_to"])
 
-    arabic = bool(q) and is_arabic_script(q)
-    if q and arabic:
+    if q and is_arabic_script(q):
         needle = fold(q)
         qs = qs.filter(Q(search_folded__contains=needle) | Q(search_folded__trigram_word_similar=needle))
         qs = qs.annotate(
@@ -147,7 +149,15 @@ def search(params, cursor=None, snippets=True):
         "oldest": ["issued_on", "pk"],
         "newest": ["-issued_on", "-pk"],
     }[sort]
-    qs = qs.order_by(*order)
+    return qs.order_by(*order)
+
+
+def search(params, cursor=None, snippets=True):
+    """Run a validated SearchForm's cleaned_data against published notices, one keyset page at a time."""
+    q = params.get("q") or ""
+    sort = _sort(params)
+    arabic = bool(q) and is_arabic_script(q)
+    qs = matching(params, snippets=snippets)
 
     fingerprint = _fingerprint({**params, "sort": sort})
     keys = _decode_cursor(cursor, fingerprint)
