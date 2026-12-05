@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="wrap desk">
+  {% if duplicate %}<p class="notice-banner" role="status">{% translate "This exact file was already in the register, so nothing new was stored. Here is the existing record." %}</p>{% endif %}
+  <header class="desk__head">
+    <span class="eyebrow">{{ notice.issuer.country.name }} · {{ notice.issuer.name }}</span>
+    <h1>{{ notice.title }}</h1>
+    <p class="mono">{{ notice.issued_on|date:"j F Y" }}{% if notice.reference_number %} · {{ notice.reference_number }}{% endif %} · {{ notice.get_scope_display }}</p>
+  </header>
+
+  <div class="desk__grid">
+    <section class="panel" aria-labelledby="processing-title">
+      <h2 id="processing-title">{% translate "Processing" %}</h2>
+      {% include "notices/_status.html" %}
+      {% if perms.notices.change_notice %}
+        <form method="post" action="{% url 'notices:reprocess' notice.public_id %}">{% csrf_token %}
+          {% translate "Run again" as again %}{% include "partials/button.html" with label=again type="submit" variant="ghost" size="sm" %}
+        </form>
+      {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="record-title">
+      <h2 id="record-title">{% translate "Record" %}</h2>
+      <dl class="facts">
+        <div><dt>SHA-256</dt><dd class="mono">{{ notice.sha256 }}</dd></div>
+        <div><dt>{% translate "Type" %}</dt><dd>{{ notice.mime_type }}</dd></div>
+        <div><dt>{% translate "Source" %}</dt><dd>{% if notice.source_url %}<a class="link-u" href="{{ notice.source_url }}" rel="noopener noreferrer">{{ notice.source_url|truncatechars:60 }}</a>{% else %}{% translate "Uploaded file" %}{% endif %}</dd></div>
+        <div><dt>{% translate "Status" %}</dt><dd>{{ notice.get_status_display }}</dd></div>
+      </dl>
+      {% url 'notices:document' notice.public_id as doc_url %}
+      {% translate "Download original" as dl %}{% include "partials/button.html" with label=dl href=doc_url size="sm" %}
+    </section>
+  </div>
+
+  {% if notice.text %}
+    <section class="panel" aria-labelledby="text-title">
+      <h2 id="text-title">{% translate "Extracted text" %}</h2>
+      <pre class="extracted" dir="auto">{{ notice.text|truncatechars:6000 }}</pre>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

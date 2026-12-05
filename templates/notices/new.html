@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="wrap desk">
+  <header class="desk__head">
+    <span class="eyebrow">{% translate "Desk" %}</span>
+    <h1>{% translate "Add a notice" %}</h1>
+    <p>{% translate "Paste the official link or upload the file. Daftar checks it, fingerprints it, then archives and reads it in the background." %}</p>
+  </header>
+
+  <form class="panel form" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<ul class="errors" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+
+    <fieldset class="form__group">
+      <legend>{% translate "Source" %}</legend>
+      {% include "notices/_field.html" with field=form.url %}
+      <div class="field{% if form.document.errors %} field--error{% endif %}">
+        <span class="field__label">{{ form.document.label }} <span class="field__opt">PDF, PNG, JPG, WEBP · 25 MB</span></span>
+        <label class="drop" for="{{ form.document.id_for_label }}" data-drop>
+          <input type="file" name="{{ form.document.html_name }}" id="{{ form.document.id_for_label }}" accept=".pdf,.png,.jpg,.jpeg,.webp" class="drop__input">
+          <span class="drop__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M6.5 9.5 12 4l5.5 5.5M4 20h16"/></svg></span>
+          <span class="drop__text" data-drop-text>{% translate "Drop a file here or choose one" %}</span>
+        </label>
+        {% if form.document.errors %}<p class="field__error">{{ form.document.errors|join:" " }}</p>{% endif %}
+      </div>
+    </fieldset>
+
+    <fieldset class="form__group">
+      <legend>{% translate "Catalogue" %}</legend>
+      {% include "notices/_field.html" with field=form.title %}
+      <div class="form__row">
+        {% include "notices/_field.html" with field=form.issuer %}
+        {% include "notices/_field.html" with field=form.issued_on %}
+      </div>
+      <div class="form__row">
+        {% include "notices/_field.html" with field=form.scope %}
+        {% include "notices/_field.html" with field=form.reference_number %}
+      </div>
+    </fieldset>
+
+    {% translate "Add to the register" as submit %}
+    {% include "partials/button.html" with label=submit type="submit" %}
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{
+  "name": "Daftar",
+  "short_name": "Daftar",
+  "description": "Open archive of official holiday notices from Pakistan and the Gulf.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3EFE6",
+  "theme_color": "#A6301C",
+  "icons": [
+    {"src": "/static/img/logo-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/static/img/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

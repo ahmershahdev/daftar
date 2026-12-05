@@ -1,0 +1,21 @@
+{% load i18n %}
+<div class="status" id="status"{% if notice.archive_status in "pending running" or notice.extraction_status in "pending running" %} hx-get="{% url 'notices:detail' notice.public_id %}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %} aria-live="polite">
+  <div class="status__row">
+    {% if notice.scan_result == "clean" %}
+      <span class="chip chip--done">{% translate "Stored" %}</span>
+      <span>{% translate "Validated, scanned for malware and fingerprinted." %}</span>
+    {% else %}
+      <span class="chip chip--skipped">{% translate "Stored" %}</span>
+      <span>{% translate "Validated and fingerprinted. Not scanned: the virus scanner was offline." %}</span>
+    {% endif %}
+  </div>
+  <div class="status__row">
+    <span class="chip chip--{{ notice.archive_status }}">{{ notice.get_archive_status_display }}</span>
+    <span>{% translate "Wayback snapshot" %}{% if notice.wayback_url %}: <a class="link-u" href="{{ notice.wayback_url }}" rel="noopener noreferrer">{{ notice.wayback_url|truncatechars:64 }}</a>{% endif %}</span>
+  </div>
+  <div class="status__row">
+    <span class="chip chip--{{ notice.extraction_status }}">{{ notice.get_extraction_status_display }}</span>
+    <span>{% translate "Text extraction" %}{% if notice.text_method %} · {{ notice.get_text_method_display }}, {{ notice.text|length }} {% translate "characters" %}{% endif %}</span>
+  </div>
+  {% if notice.processing_error %}<p class="status__error">{{ notice.processing_error }}</p>{% endif %}
+</div>

@@ -1,0 +1,67 @@
+name: daftar
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: daftar
+      POSTGRES_USER: daftar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-daftar-dev}
+    volumes: [pgdata:/var/lib/postgresql]
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U daftar -d daftar"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["127.0.0.1:6379:6379"]
+
+  clamav:
+    image: clamav/clamav:stable
+    profiles: ["full"]
+    ports: ["127.0.0.1:3310:3310"]
+    volumes: [clamdb:/var/lib/clamav]
+
+  web:
+    build: .
+    profiles: ["full"]
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      REDIS_URL: redis://redis:6379/0
+      CLAMAV_HOST: clamav
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+      clamav: {condition: service_started}
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: [media:/app/media]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  worker:
+    build: .
+    profiles: ["full"]
+    command: ["python", "manage.py", "db_worker", "--queue-name", "default"]
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      REDIS_URL: redis://redis:6379/0
+      CLAMAV_HOST: clamav
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: [media:/app/media]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+volumes:
+  pgdata:
+  clamdb:
+  media:

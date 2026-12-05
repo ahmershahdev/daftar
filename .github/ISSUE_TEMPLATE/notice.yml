@@ -1,0 +1,29 @@
+name: Submit a notice
+description: Suggest an official circular or holiday notice for the archive.
+labels: ["notice"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Link to the notice
+      description: The official source (ministry, gazette, central bank, exchange). Not a news article if the original exists.
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: country
+    attributes:
+      label: Country
+      options: [Pakistan, United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman]
+    validations:
+      required: true
+  - type: input
+    id: issuer
+    attributes:
+      label: Issuing body
+      placeholder: Cabinet Division
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Holidays decided, who it applies to, or the notice it amends.

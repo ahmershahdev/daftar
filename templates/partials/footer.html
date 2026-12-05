@@ -1,0 +1,42 @@
+{% load i18n %}
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="{% url 'core:home' %}" aria-label="{% translate 'Daftar home' %}">
+          {% include "partials/logo_mark.html" %}
+          <span class="brand__word">Daftar</span>
+        </a>
+        <p class="footer__about">{% translate "An open register of official holiday notices from Pakistan and the Gulf." %}</p>
+      </div>
+      <nav aria-labelledby="f-project">
+        <h2 id="f-project">{% translate "Project" %}</h2>
+        <ul>
+          <li><a class="link-u" href="{% url 'core:about' %}">{% translate "About" %}</a></li>
+          <li><a class="link-u" href="{{ REPOSITORY_URL }}" rel="noopener">GitHub</a></li>
+          <li><a class="link-u" href="{{ REPOSITORY_URL }}/wiki" rel="noopener">{% translate "Wiki" %}</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-contribute">
+        <h2 id="f-contribute">{% translate "Contribute" %}</h2>
+        <ul>
+          <li><a class="link-u" href="{{ REPOSITORY_URL }}/blob/main/CONTRIBUTING.md" rel="noopener">{% translate "Guide" %}</a></li>
+          <li><a class="link-u" href="{{ REPOSITORY_URL }}/issues" rel="noopener">{% translate "Report a notice" %}</a></li>
+          <li><a class="link-u" href="{{ REPOSITORY_URL }}/blob/main/CODE_OF_CONDUCT.md" rel="noopener">{% translate "Code of conduct" %}</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-legal">
+        <h2 id="f-legal">{% translate "Legal" %}</h2>
+        <ul>
+          <li><a class="link-u" href="{{ REPOSITORY_URL }}/blob/main/LICENSE.txt" rel="noopener">{% translate "MIT licence" %}</a></li>
+          <li><a class="link-u" href="{{ REPOSITORY_URL }}/blob/main/SECURITY.md" rel="noopener">{% translate "Security" %}</a></li>
+          <li><a class="link-u" href="{% url 'core:sitemap' %}">{% translate "Sitemap" %}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__base">
+      <span>© <span data-year>2026</span> Daftar · {% translate "Built in the open" %}</span>
+      <span class="footer__status">{% translate "In development" %}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,43 @@
+[project]
+name = "daftar"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "argon2-cffi>=25.1",
+    "cryptography>=51",
+    "django>=6.1,<6.2",
+    "django-htmx>=1.29",
+    "django-tasks-db>=0.13.0",
+    "gunicorn>=27.0.1",
+    "httpx>=0.29.0",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3",
+    "pypdfium2>=5.15.2",
+    "redis>=8.2.0",
+    "whitenoise[brotli]>=6.12",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "DJ", "SIM", "RUF"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/tests/*" = ["S101", "S105", "S106"]
+"config/settings/*" = ["F405"]

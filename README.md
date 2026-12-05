@@ -1,4 +1,15 @@
-# Daftar
+<p align="center">
+  <img src="static/img/logo.svg" width="96" height="96" alt="Daftar logo: a D-shaped register page inside a seal">
+</p>
+
+<h1 align="center">Daftar</h1>
+
+<p align="center"><em>The official word, kept and verifiable.</em></p>
+
+<p align="center">
+  <a href="https://github.com/ahmershahdev/daftar/actions/workflows/ci.yml"><img src="https://github.com/ahmershahdev/daftar/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/licence-MIT-A6301C" alt="MIT licence"></a>
+</p>
 
 Daftar (دفتر, "office" or "register") is an open, searchable archive of official government circulars and holiday
 notices from Pakistan and the Gulf.
@@ -8,25 +19,81 @@ notices) are scattered PDFs and press posts that move or disappear. Daftar keeps
 snapshot and SHA-256, records who issued it and who it applies to, links amendments to the notice they replace, and
 makes the text searchable in English, Urdu and Arabic.
 
-## Planned features
+## Status
 
-- Ingest from a URL or an upload: fetch, archive on the Wayback Machine, store the file and extract its text.
-- Catalogue by country, issuing body, scope (all government, banks, exchange, one ministry), dates and holidays decided.
-- PostgreSQL full-text search for English, trigram search for Urdu and Arabic, filters and cursor pagination.
-- Timelines per country and year, citation export (CSV, JSON), a public JSON API and Atom feeds.
-- Review workflow with full edit history.
-- Interface in English, Urdu and Arabic (right-to-left).
+Reviewers can add a notice from a link or an upload on the desk (`/desk/`). Daftar validates and scans it,
+fingerprints it, links a Wayback snapshot and extracts its text in the background. Search comes next.
+
+| Milestone | State |
+| --- | --- |
+| Models, admin, security, design system | Done |
+| URL fetch, Wayback archiving, text extraction (PDF text and OCR) | Done |
+| Full-text search (English), trigram search (Urdu, Arabic) | Next |
+| Public notice pages and translations (RTL) | Planned |
+| JSON API, Atom feeds, CSV/JSON citation export | Planned |
+| Review workflow with edit history | Planned |
 
 ## Stack
 
-Django templates and forms with HTMX, PostgreSQL with `django.contrib.postgres`, Django's tasks framework, Docker
-Compose and GitHub Actions.
+Django 6.1 templates and forms with HTMX, PostgreSQL with `django.contrib.postgres`, Redis cache, Django's tasks
+framework, ClamAV, WhiteNoise, Docker Compose and GitHub Actions. Python 3.14, managed with [uv](https://docs.astral.sh/uv/).
 
-## Status
+## Quick start
 
-Not started yet. Milestones: models and admin, URL fetch and text extraction, search, public pages and translations,
-API and review workflow, docs and hosting.
+```sh
+git clone https://github.com/ahmershahdev/daftar.git && cd daftar
+docker compose up -d db redis          # Postgres 18 and Redis on localhost
+uv sync
+uv run python manage.py migrate
+uv run python manage.py seed_issuers      # 7 countries, 25 issuing bodies
+uv run python manage.py createsuperuser
+uv run python manage.py runserver
+```
 
-## License
+Open http://localhost:8000 and sign in, then go to `/desk/`. Background tasks run inline in development; in
+production the `worker` service runs `manage.py db_worker`. Development settings disable the virus-scanner requirement; run
+`docker compose --profile full up -d clamav` to scan uploads locally.
 
-[MIT](LICENSE)
+Tests and linting:
+
+```sh
+uv run pytest
+uv run ruff check . && uv run ruff format --check .
+```
+
+## Project layout
+
+```
+config/            settings (base, dev, test, prod), URLs, WSGI/ASGI
+apps/core/         pages, SEO helpers, sitemap, error views
+apps/core/security rate limiting, headers, upload scanning, field encryption
+apps/notices/      Country, Issuer, Notice, Holiday models, ingest services, admin
+templates/         base layout, partials (header, footer, button, logo), pages
+static/            css/app.css, js/app.js, self-hosted fonts, brand images
+```
+
+## Security
+
+| Concern | How it is handled |
+| --- | --- |
+| Passwords | Argon2id first in `PASSWORD_HASHERS`; 12-character minimum |
+| CSRF | Django middleware, HttpOnly `__Host-` cookie in production, token sent as a header for HTMX |
+| XSS | Strict CSP with per-request nonces and `strict-dynamic`, no inline styles or `unsafe-*` |
+| SQL injection | ORM with bound parameters only; ruff's `S608` rule flags string-built SQL |
+| Uploads | Size limit, extension allow-list, magic-byte check, PDF active-content scan, image verification, ClamAV |
+| Race conditions | Unique SHA-256 constraint with idempotent ingest, optimistic locking on edits, atomic rate counters |
+| Encryption | HTTPS with HSTS preload; contact details encrypted at rest with rotating Fernet keys |
+| Rate limiting | Per-IP fixed windows in Redis; tighter limits on sign-in and ingest |
+| SSRF | Link fetching resolves DNS itself, refuses private and reserved addresses, connects to the checked IP, re-checks every redirect, caps size and type |
+| Headers | HSTS, COOP, CORP, Permissions-Policy, Referrer-Policy, `X-Frame-Options: DENY`, `nosniff` |
+
+Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+Notices, translations and code are all welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[code of conduct](CODE_OF_CONDUCT.md). Longer guides live in the [wiki](https://github.com/ahmershahdev/daftar/wiki).
+
+## Licence
+
+[MIT](LICENSE.txt)
