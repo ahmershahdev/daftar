@@ -1,4 +1,4 @@
-FROM python:3.14-slim AS build
+FROM python:3.15-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.12 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
@@ -10,7 +10,7 @@ RUN DJANGO_SECRET_KEY="$(.venv/bin/python -c 'import secrets; print(secrets.toke
     FIELD_ENCRYPTION_KEYS="$(.venv/bin/python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())')" \
     DJANGO_SETTINGS_MODULE=config.settings.prod .venv/bin/python manage.py collectstatic --noinput
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 # The app runs from its own virtualenv, so the base image's pip (and the packages it vendors) is removed.
 RUN apt-get update \
     && apt-get upgrade -y \
