@@ -21,6 +21,8 @@ RUN apt-get update \
 RUN useradd --system --uid 10001 --no-create-home daftar
 WORKDIR /app
 COPY --from=build --chown=daftar /app /app
+# A new named volume copies this directory's owner, so uploads can be written without running as root.
+RUN mkdir -p /app/media && chown daftar /app/media
 ENV PATH=/app/.venv/bin:$PATH PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DJANGO_SETTINGS_MODULE=config.settings.prod
 USER daftar
 EXPOSE 8000

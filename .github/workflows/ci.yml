@@ -38,7 +38,8 @@ jobs:
         run: |
           sudo apt-get install -y -qq gettext
           for po in locale/*/LC_MESSAGES/django.po; do msgfmt --check -o /dev/null "$po"; done
-      - run: uv run pytest
+      - name: Tests (100% coverage required)
+        run: uv run pytest --cov
       - name: Generate throwaway keys
         run: |
           secret=$(.venv/bin/python -c "import secrets; print(secrets.token_urlsafe(50))")
@@ -56,3 +57,57 @@ jobs:
           # Without a key the console backend is used, which the deploy check rightly rejects; nothing is sent here.
           RESEND_API_KEY: ci-placeholder
         run: uv run python manage.py check --deploy --fail-level WARNING
+
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: daftar
+          POSTGRES_USER: daftar
+          POSTGRES_PASSWORD: daftar-dev
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U daftar" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run playwright install --with-deps chromium
+      - name: Browser journeys
+        run: uv run pytest e2e
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Start the production image behind TLS
+        run: |
+          sudo apt-get install -y -qq openssl >/dev/null
+          mkdir -p loadtest/certs
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=lb"             -keyout loadtest/certs/key.pem -out loadtest/certs/cert.pem 2>/dev/null
+          {
+            echo "DJANGO_SECRET_KEY=$(openssl rand -hex 32)"
+            echo "FIELD_ENCRYPTION_KEYS=$(openssl rand -base64 32 | tr '+/' '-_')"
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)"
+            echo "LOADTEST_STAFF_PASSWORD=$(openssl rand -hex 16)"
+            echo "DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,lb"
+            echo "SITE_URL=https://localhost:8443"
+            echo "TRUSTED_PROXY_COUNT=1"
+            echo "CLAMAV_REQUIRED=false"
+          } > loadtest/.env
+          cd loadtest
+          docker compose up -d --build --wait db redis web1 lb
+          docker compose exec -T web1 python manage.py migrate --noinput
+          docker compose exec -T web1 python manage.py shell -c "$(cat seed.py)"
+          docker compose up -d worker
+      - name: Smoke checks
+        run: |
+          for i in $(seq 30); do curl -skf https://localhost:8443/healthz && break; sleep 2; done
+          python3 scripts/smoke.py https://localhost:8443 --insecure
+      - name: Logs on failure
+        if: failure()
+        run: cd loadtest && docker compose logs --tail 100 web1 lb

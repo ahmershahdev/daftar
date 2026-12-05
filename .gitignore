@@ -9,3 +9,8 @@ media/
 *.sqlite3
 .coverage
 htmlcov/
+
+# Load-test secrets and results
+loadtest/.env
+loadtest/results/
+loadtest/certs/

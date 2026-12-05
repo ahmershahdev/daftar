@@ -81,7 +81,7 @@ DATABASES = {
         "NAME": env("POSTGRES_DB", "daftar"),
         "USER": env("POSTGRES_USER", "daftar"),
         "PASSWORD": env("POSTGRES_PASSWORD", ""),
-        "HOST": env("POSTGRES_HOST", "localhost"),
+        "HOST": env("POSTGRES_HOST", "127.0.0.1"),
         "PORT": env("POSTGRES_PORT", "5432"),
         "CONN_MAX_AGE": 60,
         "CONN_HEALTH_CHECKS": True,
@@ -94,7 +94,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": env("REDIS_URL", "redis://localhost:6379/0"),
+        "LOCATION": env("REDIS_URL", "redis://127.0.0.1:6379/0"),
         "KEY_PREFIX": "daftar",
         "TIMEOUT": 300,
     }
@@ -194,7 +194,7 @@ FILE_UPLOAD_PERMISSIONS = 0o640
 FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o750
 UPLOAD_MAX_BYTES = 25 * 1024 * 1024
 CLAMAV = {
-    "HOST": env("CLAMAV_HOST", "localhost"),
+    "HOST": env("CLAMAV_HOST", "127.0.0.1"),
     "PORT": int(env("CLAMAV_PORT", "3310")),
     "TIMEOUT": 30,
     "REQUIRED": env_bool("CLAMAV_REQUIRED", True),

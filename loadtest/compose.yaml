@@ -1,0 +1,70 @@
+# Load-test stack: production image behind nginx with TLS, plus Locust. See docs/testing.md.
+# Run from the repository root: loadtest/run.sh a|b|c [users] [duration]
+name: daftar-loadtest
+
+x-app: &app
+  build: ..
+  env_file: .env
+  environment:
+    POSTGRES_HOST: db
+    REDIS_URL: redis://redis:6379/0
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_started}
+  read_only: true
+  tmpfs: [/tmp]
+  volumes: [media:/app/media]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: daftar
+      POSTGRES_USER: daftar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U daftar -d daftar"]
+      interval: 3s
+      retries: 20
+    command: ["postgres", "-c", "max_connections=200"]
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  web1:
+    <<: *app
+    command: ["gunicorn", "config.wsgi", "--bind", "0.0.0.0:8000", "--workers", "${WORKERS:-3}", "--forwarded-allow-ips", "*"]
+    cpus: ${WEB_CPUS:-1.5}
+
+  web2:
+    <<: *app
+    profiles: ["two"]
+    command: ["gunicorn", "config.wsgi", "--bind", "0.0.0.0:8000", "--workers", "${WORKERS:-3}", "--forwarded-allow-ips", "*"]
+    cpus: ${WEB_CPUS:-1.5}
+
+  worker:
+    <<: *app
+    command: ["python", "manage.py", "db_worker", "--queue-name", "default"]
+
+  lb:
+    image: nginx:1.29-alpine
+    volumes:
+      - ./${NGINX_CONF:-nginx-one.conf}:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+      - ./server.inc:/etc/nginx/conf.d/server.inc:ro
+    depends_on: [web1]
+    ports: ["127.0.0.1:8443:443"]
+
+  locust:
+    image: locustio/locust:2.43.1
+    profiles: ["run"]
+    volumes: [".:/mnt/loadtest"]
+    working_dir: /mnt/loadtest
+    env_file: .env
+    depends_on: [lb]
+
+volumes:
+  media:

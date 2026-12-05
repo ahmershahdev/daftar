@@ -31,6 +31,28 @@ def _get_json(client, url, **kwargs):
     raise WaybackError(f"archive.org did not respond ({url.split('/')[2]}).")
 
 
+def _auth(access, secret):
+    return {"Authorization": f"LOW {access}:{secret}", "Accept": "application/json"}
+
+
+def check_keys():
+    """Return today's Save Page Now quota, proving the configured keys are accepted."""
+    access, secret = settings.WAYBACK_ACCESS_KEY, settings.WAYBACK_SECRET_KEY
+    if not (access and secret):
+        raise WaybackError("Set WAYBACK_ACCESS_KEY and WAYBACK_SECRET_KEY in .env.")
+    with _client() as client:
+        try:
+            response = client.get(STATUS_ENDPOINT + "user", headers=_auth(access, secret))
+        except httpx.HTTPError as exc:
+            raise WaybackError("archive.org could not be reached.") from exc
+    if response.status_code in (401, 403):
+        raise WaybackError("archive.org rejected the keys.")
+    try:
+        return response.raise_for_status().json()
+    except (httpx.HTTPError, ValueError) as exc:
+        raise WaybackError(f"archive.org answered HTTP {response.status_code}.") from exc
+
+
 def latest_snapshot(url):
     with _client() as client:
         try:
@@ -66,7 +88,7 @@ def save(url, *, poll_seconds=5, max_wait=180):
             raise WaybackError("No existing snapshot. Add Wayback keys to request a new capture.")
         return snapshot
 
-    auth = {"Authorization": f"LOW {access}:{secret}", "Accept": "application/json"}
+    auth = _auth(access, secret)
     with _client() as client:
         try:
             job = client.post(SAVE_ENDPOINT, headers=auth, data={"url": url, "skip_first_archive": "1"}).json()

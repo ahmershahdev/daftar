@@ -9,8 +9,8 @@
 
   {% url 'register' as register_url %}
   <form class="panel search" method="get" action="{{ register_url }}" role="search" novalidate
-        hx-get="{{ register_url }}" hx-target="#results" hx-push-url="true" hx-sync="this:replace"
-        hx-trigger="submit, change, keyup changed delay:400ms from:#{{ form.q.id_for_label }}">
+        hx-get="{{ register_url }}" hx-target="#results" hx-push-url="true" hx-sync="this:queue last"
+        hx-trigger="submit, change, input changed delay:400ms from:#{{ form.q.id_for_label }}">
     <div class="search__query">
       {% include "notices/_field.html" with field=form.q plain=True %}
       {% translate "Search" as search_label %}{% include "partials/button.html" with label=search_label type="submit" %}
