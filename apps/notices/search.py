@@ -97,7 +97,7 @@ def _excerpt(window, needle):
     return mark_safe(marked)  # noqa: S308 - every piece is escaped
 
 
-def search(params, cursor=None):
+def search(params, cursor=None, snippets=True):
     """Run a validated SearchForm's cleaned_data against published notices, one keyset page at a time."""
     q = params.get("q") or ""
     sort = params.get("sort") or ("relevance" if q else "newest")
@@ -126,20 +126,21 @@ def search(params, cursor=None):
         )
     elif q:
         query = SearchQuery(q, search_type="websearch", config="english")
-        qs = qs.filter(search_vector=query).annotate(
-            rank=_exact(SearchRank(F("search_vector"), query)),
-            headline=SearchHeadline(
-                "text",
-                query,
-                config="english",
-                start_sel=_OPEN,
-                stop_sel=_CLOSE,
-                max_words=35,
-                min_words=15,
-                max_fragments=2,
-                fragment_delimiter=" … ",
-            ),
-        )
+        qs = qs.filter(search_vector=query).annotate(rank=_exact(SearchRank(F("search_vector"), query)))
+        if snippets:
+            qs = qs.annotate(
+                headline=SearchHeadline(
+                    "text",
+                    query,
+                    config="english",
+                    start_sel=_OPEN,
+                    stop_sel=_CLOSE,
+                    max_words=35,
+                    min_words=15,
+                    max_fragments=2,
+                    fragment_delimiter=" … ",
+                ),
+            )
 
     order = {
         "relevance": ["-rank", "-pk"],
@@ -159,7 +160,7 @@ def search(params, cursor=None):
     for notice in rows:
         if arabic:
             notice.snippet = _excerpt(notice.excerpt_window, q)
-        elif q:
+        elif q and snippets:
             notice.snippet = _highlight(notice.headline)
         else:
             notice.snippet = ""
