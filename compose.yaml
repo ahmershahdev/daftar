@@ -48,6 +48,8 @@ services:
     build: .
     profiles: ["full"]
     command: ["python", "manage.py", "db_worker", "--queue-name", "default"]
+    mem_limit: 2g
+    pids_limit: 128
     env_file: .env
     environment:
       POSTGRES_HOST: db
