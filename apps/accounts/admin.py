@@ -1,4 +1,5 @@
 from django.contrib import admin, messages
+from django.contrib.admin import ActionLocation
 from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
@@ -81,8 +82,8 @@ class UserSessionAdmin(ReadOnlyAdmin):
         queryset.delete()
         self.message_user(request, f"{count} browser(s) signed out.", messages.SUCCESS)
 
-    def get_actions(self, request):
-        actions = super().get_actions(request)
+    def get_actions(self, request, action_location=ActionLocation.CHANGE_LIST):
+        actions = super().get_actions(request, action_location)
         actions.pop("delete_selected", None)
         return actions
 

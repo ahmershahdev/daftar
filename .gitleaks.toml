@@ -7,4 +7,6 @@ regexes = [
   '''ZGV2LW9ubHktZmllbGQta2V5LWRvLW5vdC11c2UtISE=''',
   # RFC 6238 published test vector, used by the TOTP tests.
   '''GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ''',
+  # Browser-test password from an early commit on feat/testing; the tests now generate one per run.
+  '''e2e-Passw0rd-long''',
 ]

@@ -319,6 +319,17 @@ function initVerify() {
   });
 }
 
+function initCleanSearch() {
+  // Empty filters and the default sort change nothing, so they are kept out of the request and the shared link.
+  document.addEventListener("htmx:configRequest", (event) => {
+    if (!event.detail.elt.matches?.("form.search")) return;
+    const params = event.detail.parameters;
+    for (const name of Object.keys(params)) {
+      if (params[name] === "" || (name === "sort" && params[name] === "relevance")) delete params[name];
+    }
+  });
+}
+
 function initServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));
@@ -337,4 +348,5 @@ initDropzones();
 initYear();
 initConnection();
 initVerify();
+initCleanSearch();
 initServiceWorker();

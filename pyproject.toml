@@ -22,7 +22,9 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "pytest-django>=4.14.0",
+    "pytest-playwright>=0.10.0",
     "ruff>=0.17.6",
 ]
 
@@ -30,6 +32,28 @@ dev = [
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 python_files = ["test_*.py"]
 addopts = "-q"
+# Browser tests need Playwright's browsers, so they run on their own: uv run pytest e2e
+testpaths = ["apps"]
+markers = ["e2e: drives a real browser against a live server"]
+
+[tool.coverage.run]
+source = ["apps", "config"]
+branch = false
+omit = [
+    "*/tests/*",
+    "*/migrations/*",
+    # Server entry points and per-environment settings; CI's deploy check loads the production settings.
+    "config/asgi.py",
+    "config/wsgi.py",
+    "config/settings/dev.py",
+    "config/settings/prod.py",
+]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+skip_covered = true
+exclude_also = ['if __name__ == "__main__":']
 
 [tool.ruff]
 line-length = 120
@@ -45,6 +69,9 @@ ignore = ["RUF012"]
 "config/settings/dev.py" = ["E402"]
 "config/settings/test.py" = ["E402"]
 "*/tests/*" = ["S101", "S105", "S106", "S314"]
+"e2e/*" = ["S101", "S105", "S106"]
+# Simulated visitors pick pages at random; nothing here is security-sensitive.
+"loadtest/*" = ["S311"]
 "config/settings/*" = ["F405"]
 # The folding table is Arabic-script letters by design.
 "apps/notices/textfold.py" = ["RUF001", "RUF003"]

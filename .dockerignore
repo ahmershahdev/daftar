@@ -6,3 +6,5 @@ staticfiles
 **/__pycache__
 .pytest_cache
 .ruff_cache
+loadtest
+e2e
