@@ -695,3 +695,5 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
 .error-page__links a { color: var(--ink-2); text-underline-offset: 0.25em; }
 .error-page__links a:hover { color: var(--seal); }
 @media (prefers-reduced-motion: reduce) { .net, .offline__dot { animation: none; } }
+.offline [data-when][hidden] { display: none; }
+[data-state="online"] .offline__dot { background: #2F8F5B; animation: none; }

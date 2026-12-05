@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.urls import reverse
 from django.utils import translation
 from django.utils.dateformat import format as date_format
 from django.utils.text import Truncator
@@ -27,6 +28,8 @@ def notice_meta(notice):
         breadcrumbs=((_("Notices"), "/notices/"), (Truncator(notice.title).chars(40), path)),
         extra_schema=(_document_schema(notice, settings.SITE_URL + notice.get_absolute_url()),),
         i18n=True,
+        image=reverse("notice_og_image", args=[notice.public_id]),
+        image_alt=Truncator(f"Daftar: {notice.title}, issued by {notice.issuer.name}").chars(120),
     )
 
 

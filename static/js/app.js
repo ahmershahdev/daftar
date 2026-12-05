@@ -239,17 +239,29 @@ function initConnection() {
   const status = page.querySelector("[data-offline-status]");
   // The service worker serves this page in place of the one that failed, so reloading opens the page the reader wanted.
   const servedInPlace = location.pathname !== page.dataset.offlinePath;
+  const setState = (state) => {
+    page.dataset.state = state;
+    for (const el of page.querySelectorAll("[data-when]")) el.hidden = el.dataset.when !== state;
+    const title = page.querySelector("[data-offline-title]");
+    title.textContent = state === "online" ? title.dataset.onlineText : title.dataset.offlineText;
+  };
   let delay = 3000;
   let timer;
   const attempt = async () => {
     clearTimeout(timer);
     status.textContent = status.dataset.checking;
     if (await reachable()) {
-      status.textContent = status.dataset.back;
       show(false);
-      if (servedInPlace) location.reload();
+      if (servedInPlace) {
+        status.textContent = status.dataset.back;
+        location.reload();
+        return;
+      }
+      setState("online");
+      status.textContent = "";
       return;
     }
+    setState("offline");
     status.textContent = status.dataset.waiting;
     delay = Math.min(delay * 1.5, 30000);
     timer = setTimeout(attempt, delay);
@@ -259,6 +271,10 @@ function initConnection() {
     attempt();
   });
   addEventListener("online", attempt);
+  addEventListener("offline", () => {
+    setState("offline");
+    attempt();
+  });
   attempt();
 }
 

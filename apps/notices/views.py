@@ -1,10 +1,12 @@
+import hashlib
 from dataclasses import replace
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db.models import Count
-from django.http import FileResponse
+from django.http import FileResponse, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.cache import patch_vary_headers
@@ -15,7 +17,7 @@ from apps.core.security.ratelimit import ratelimit
 from apps.core.security.safe_http import FetchError
 from apps.core.seo import Meta
 
-from . import review, services
+from . import og, review, services
 from .forms import HolidayFormSet, IngestForm, NoticeEditForm, SearchForm, TransitionForm, holidays_from
 from .models import Notice
 from .search import search
@@ -251,3 +253,18 @@ def notice(request, public_id, slug=""):
 @ratelimit("public-document", limit=30, window=60, methods=("GET", "HEAD"))
 def public_document(request, public_id):
     return _document_response(_public(public_id))
+
+
+@require_safe
+@ratelimit("og-image", limit=60, window=60, methods=("GET", "HEAD"))
+def og_image(request, public_id):
+    n = _public(public_id)
+    key = f"og:v1:{n.public_id}:{n.version}:{n.status}:{n.updated_at.timestamp()}"
+    png = cache.get(key)
+    if png is None:
+        png = og.render(n)
+        cache.set(key, png, 60 * 60 * 24 * 7)
+    response = HttpResponse(png, content_type="image/png")
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    response.headers["ETag"] = f'"{hashlib.sha256(key.encode()).hexdigest()[:20]}"'
+    return response

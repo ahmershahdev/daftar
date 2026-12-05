@@ -26,15 +26,16 @@
   <meta property="og:title" content="{{ meta.title }}">
   <meta property="og:description" content="{{ meta.description }}">
   <meta property="og:url" content="{{ meta.canonical }}">
-  <meta property="og:image" content="{{ SITE_URL }}{% static 'img/og.png' %}">
+  <meta property="og:image" content="{{ meta.image_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Daftar: the official word, kept.">
+  <meta property="og:image:alt" content="{{ meta.image_description }}">
   <meta property="og:locale" content="{{ LANG|og_locale }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ meta.title }}">
   <meta name="twitter:description" content="{{ meta.description }}">
-  <meta name="twitter:image" content="{{ SITE_URL }}{% static 'img/og.png' %}">
+  <meta name="twitter:image" content="{{ meta.image_url }}">
+  <meta name="twitter:image:alt" content="{{ meta.image_description }}">
 
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="icon" href="{% static 'img/favicon-32.png' %}" sizes="32x32" type="image/png">

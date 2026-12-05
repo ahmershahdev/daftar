@@ -1,13 +1,21 @@
 {% extends "base.html" %}{% load i18n %}
 {% block content %}
-<section class="error-page offline wrap" data-offline-page data-offline-path="{{ request.path }}">
-  <span class="error-page__code"><span class="offline__dot" aria-hidden="true"></span>{% translate "No connection" %}</span>
-  <h1>{% translate "You are offline." %}</h1>
-  <p>{% translate "Daftar cannot reach the internet right now. Check your Wi-Fi or mobile data. This page reloads by itself as soon as your connection is back." %}</p>
+<section class="error-page offline wrap" data-offline-page data-offline-path="{{ request.path }}" data-state="checking">
+  <span class="error-page__code"><span class="offline__dot" aria-hidden="true"></span><span data-when="offline">{% translate "No connection" %}</span><span data-when="online" hidden>{% translate "Connected" %}</span></span>
+  <h1 data-offline-title data-offline-text="{% translate 'You are offline.' %}" data-online-text="{% translate 'Your connection is working.' %}">{% translate "You are offline." %}</h1>
+  <div class="offline__state" data-when="offline">
+    <p>{% translate "Daftar cannot reach the internet right now. Check your Wi-Fi or mobile data. This page reloads by itself as soon as your connection is back." %}</p>
+  </div>
+  <div class="offline__state" data-when="online" hidden>
+    <p>{% translate "This page is only shown when Daftar cannot load. You are online, so carry on browsing." %}</p>
+  </div>
   <p class="offline__status" data-offline-status aria-live="polite"
      data-checking="{% translate 'Checking your connection…' %}"
      data-waiting="{% translate 'Still offline. Trying again in a few seconds.' %}"
      data-back="{% translate 'You are back online.' %}">{% translate "Checking your connection…" %}</p>
-  <div>{% translate "Try again" as again %}{% include "partials/button.html" with label=again attrs="data-offline-retry" %}</div>
+  <div class="offline__actions">
+    <span data-when="offline">{% translate "Try again" as again %}{% include "partials/button.html" with label=again attrs="data-offline-retry" %}</span>
+    <span data-when="online" hidden>{% url 'core:home' as home_url %}{% translate "Go to the register" as go %}{% include "partials/button.html" with label=go href=home_url %}</span>
+  </div>
 </section>
 {% endblock %}

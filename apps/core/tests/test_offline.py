@@ -43,3 +43,11 @@ def test_404_page_offers_a_way_back(client):
     page = response.content.decode()
     assert 'role="search"' in page and 'action="/notices/"' in page
     assert page.count("<h1") == 1 and "noindex" in page
+
+
+@pytest.mark.django_db
+def test_offline_page_has_both_states_and_one_heading(client):
+    page = client.get("/offline/").content.decode()
+    assert page.count("<h1") == 1
+    assert 'data-when="offline"' in page and 'data-when="online" hidden' in page
+    assert 'data-online-text="Your connection is working."' in page
