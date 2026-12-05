@@ -31,7 +31,8 @@ fingerprints it, links a Wayback snapshot and extracts its text in the backgroun
 | Full-text search (English), trigram search (Urdu, Arabic) | Done |
 | Public notice pages | Done |
 | Translations (Urdu, Arabic, right-to-left) | Done |
-| JSON API, Atom feeds, CSV/JSON citation export | Next |
+| JSON API | Done |
+| Atom feeds, CSV export, citations | Next |
 | Review workflow with edit history | Planned |
 
 ## Stack
@@ -61,6 +62,27 @@ Tests and linting:
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
+
+## API
+
+A read-only JSON API at `/api/v1/` serves published notices. It needs no key, allows cross-origin requests,
+responses are cacheable for five minutes, and each client IP may make 120 requests a minute.
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /api/v1/notices/` | Published notices, 20 per page. Accepts the register's filters: `q`, `country`, `issuer` (id), `scope`, `issued_from`, `issued_to`, `sort` (`relevance`, `newest`, `oldest`). Follow `next` for the next page. |
+| `GET /api/v1/notices/<id>/` | One notice with its SHA-256, holidays, amendment links, extracted text and a link to the original file. Withdrawn notices are included, marked by `status`. |
+| `GET /api/v1/holidays/?year=2026&country=PK` | Holidays from published notices that fall in a year, filterable by `country` and `scope`. |
+| `GET /api/v1/issuers/?country=PK` | Issuing bodies, with the ids the `issuer` filter takes. |
+
+A holiday whose notice was later amended lists the amending notices in `superseded_by`. The amendment may move or
+cancel the holiday, so check `superseded_by` before relying on the dates.
+
+```sh
+curl 'https://daftar.example.org/api/v1/holidays/?year=2026&country=PK'
+```
+
+Errors are JSON as well: `{"error": "...", "fields": {...}}` with status 400 or 404.
 
 ## Project layout
 
