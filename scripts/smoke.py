@@ -22,8 +22,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 opener = urllib.request.build_opener(NoRedirect)
 if "--insecure" in sys.argv:
-    unverified = ssl.create_default_context()
     # Opt-in for local Docker and CI, where the certificate is self-signed; real sites are always verified.
+    unverified = ssl.create_default_context()  # NOSONAR
     unverified.check_hostname = False  # NOSONAR
     unverified.verify_mode = ssl.CERT_NONE  # NOSONAR
     opener = urllib.request.build_opener(NoRedirect, urllib.request.HTTPSHandler(context=unverified))
