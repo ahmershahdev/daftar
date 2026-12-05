@@ -164,7 +164,7 @@ def search(params, cursor=None, snippets=True):
     if keys:
         qs = qs.filter(_after(sort, keys))
 
-    rows = list(qs[: PAGE_SIZE + 1])
+    rows = list(qs.prefetch_related("holidays")[: PAGE_SIZE + 1])
     more = len(rows) > PAGE_SIZE
     rows = rows[:PAGE_SIZE]
     for notice in rows:

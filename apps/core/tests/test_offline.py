@@ -51,3 +51,14 @@ def test_offline_page_has_both_states_and_one_heading(client):
     assert page.count("<h1") == 1
     assert 'data-when="offline"' in page and 'data-when="online" hidden' in page
     assert 'data-online-text="Your connection is working."' in page
+
+
+def test_unversioned_static_files_are_not_cached_for_long(client, settings):
+    response = client.get("/static/js/app.js")
+    max_age = int(response.headers["Cache-Control"].split("max-age=")[1].split(",")[0])
+    assert response.status_code == 200 and max_age <= 60
+
+
+def test_service_worker_revalidates_unversioned_files(client):
+    script = client.get("/sw.js").content
+    assert b'cache: "no-cache"' in script and b'cache: "reload"' in script

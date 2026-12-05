@@ -2181,3 +2181,11 @@ msgid ""
 msgstr ""
 "گوگل سے سائن ان صرف اس پتے کے لیے کام کرتا ہے جو منتظم نے آپ کے اکاؤنٹ میں "
 "شامل کیا ہو۔"
+
+msgid "Open source"
+msgstr "اوپن سورس"
+
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s دن"
+msgstr[1] "%(days)s دن"

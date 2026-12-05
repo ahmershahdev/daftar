@@ -28,6 +28,10 @@ without uploading it.
   <img src="docs/screenshots/notice-light.png" width="49%" alt="A notice page with its holidays, record and SHA-256 proof">
   <img src="docs/screenshots/verify-dark.png" width="49%" alt="The verify page, which fingerprints a file in the browser">
 </p>
+<p align="center">
+  <img src="docs/screenshots/register-light.png" width="70%" alt="The searchable register of notices with filters and exports">
+  <img src="docs/screenshots/mobile-notice-dark.png" width="27%" alt="A notice page on a phone in the dark theme">
+</p>
 
 ## Status
 

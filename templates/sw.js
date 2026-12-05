@@ -9,7 +9,7 @@ const STATIC = "{{ static_url }}";
 const HASHED = /\.[0-9a-f]{12}\.[a-z0-9]+$/;
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...ASSETS, ...Object.values(OFFLINE)])).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...ASSETS, ...Object.values(OFFLINE)].map((url) => new Request(url, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -48,8 +48,9 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
+  // Unversioned files keep their name when they change, so the HTTP cache must be revalidated every time.
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: "no-cache" })
       .then((response) => {
         if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, response.clone()));
         return response;

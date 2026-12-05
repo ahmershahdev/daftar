@@ -244,6 +244,7 @@ function initConnection() {
     for (const el of page.querySelectorAll("[data-when]")) el.hidden = el.dataset.when !== state;
     const title = page.querySelector("[data-offline-title]");
     title.textContent = state === "online" ? title.dataset.onlineText : title.dataset.offlineText;
+    document.title = `${title.textContent.replace(/[.۔]$/, "")} · Daftar`;
   };
   let delay = 3000;
   let timer;

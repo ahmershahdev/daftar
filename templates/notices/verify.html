@@ -26,12 +26,12 @@
     <div class="verify__result" aria-live="polite">
       {% if checked %}
         {% if not valid %}
-          <div class="result result--bad">
+          <div class="verdict verdict--bad">
             <h2>{% translate "That is not a SHA-256 fingerprint." %}</h2>
             <p>{% translate "A fingerprint is 64 characters, 0 to 9 and a to f." %}</p>
           </div>
         {% elif match %}
-          <div class="result result--ok">
+          <div class="verdict verdict--ok">
             <span class="pill pill--ok">{% if match.status == match.Status.WITHDRAWN %}{% translate "Match, withdrawn" %}{% else %}{% translate "Match" %}{% endif %}</span>
             <h2>{% translate "This file is in the archive, unchanged." %}</h2>
             <p><a class="link-u" href="{{ match.get_absolute_url }}">{{ match.title }}</a></p>
@@ -39,14 +39,14 @@
             {% if match.status == match.Status.WITHDRAWN %}<p>{% translate "Its issuer later withdrew this notice." %}</p>{% endif %}
           </div>
         {% else %}
-          <div class="result result--bad">
+          <div class="verdict verdict--bad">
             <h2>{% translate "No archived notice has this fingerprint." %}</h2>
             <p>{% translate "The file may have been edited, re-saved or re-scanned, or it is a notice we have not archived. Even a one-byte change gives a completely different fingerprint." %}</p>
           </div>
         {% endif %}
         <p class="mono verify__hash">{{ sha256 }}</p>
       {% else %}
-        <div class="result">
+        <div class="verdict">
           <h2>{% translate "How it works" %}</h2>
           <ol class="setup-steps">
             <li>{% translate "Every notice in Daftar is stored with the SHA-256 fingerprint of the original file." %}</li>
