@@ -1,6 +1,9 @@
+from allauth.socialaccount.providers.google import views as google_views
+from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth import views as auth_views
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
@@ -72,6 +75,21 @@ class LoginView(auth_views.LoginView):
     template_name = "registration/login.html"
     redirect_authenticated_user = True
     extra_context = {"meta": LOGIN}
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(google_signin=settings.GOOGLE_SIGNIN_ENABLED, **kwargs)
+
+
+def google_start(request):
+    if request.method != "POST":
+        return redirect("login")
+    return google_views.oauth2_login(request)
+
+
+@require_safe
+def google_cancelled(request):
+    messages.info(request, _("Google sign-in was cancelled."))
+    return redirect("login")
 
 
 @require_safe
