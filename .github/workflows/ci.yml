@@ -34,6 +34,10 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run python manage.py makemigrations --check --dry-run
+      - name: Translation catalogs
+        run: |
+          sudo apt-get install -y -qq gettext
+          for po in locale/*/LC_MESSAGES/django.po; do msgfmt --check -o /dev/null "$po"; done
       - run: uv run pytest
       - name: Deploy checklist
         env:

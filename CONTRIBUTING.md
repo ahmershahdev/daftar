@@ -9,8 +9,25 @@ or exchange) rather than a news article whenever the original exists. If the not
 
 ## Translate
 
-The interface is planned in English, Urdu and Arabic. Translation files will live in `locale/`. Urdu and Arabic are
-right-to-left: the CSS uses logical properties (`margin-inline`, `inset-inline-start`), so avoid `left`/`right`.
+The public pages are in English, Urdu and Arabic: English at `/`, Urdu under `/ur/` and Arabic under `/ar/`.
+Translations live in `locale/<lang>/LC_MESSAGES/django.po`, and the compiled `.mo` files are committed, so you
+can run the site without installing gettext. Urdu and Arabic are right-to-left: the CSS uses logical properties
+(`margin-inline`, `inset-inline-start`), so avoid `left`/`right`.
+
+After changing a string, refresh the catalogs, fill in the new `msgstr` entries, then compile. Both commands
+need GNU gettext. If you don't have it (on Windows, for example), run them in Docker:
+
+```sh
+uv run python manage.py makemessages -l ur -l ar --no-obsolete --ignore='.venv/*'
+uv run python manage.py compilemessages --ignore='.venv/*'
+
+# without gettext installed
+docker run --rm -v "$PWD:/src" -w /src -e UV_PROJECT_ENVIRONMENT=/tmp/venv ghcr.io/astral-sh/uv:python3.14-bookworm-slim   sh -c "apt-get update -qq && apt-get install -y -qq gettext && uv sync --frozen -q &&          uv run --no-sync python manage.py makemessages -l ur -l ar --no-obsolete --ignore='.venv/*' &&          uv run --no-sync python manage.py compilemessages --ignore='.venv/*'"
+```
+
+Keep page titles at 60 characters or fewer and descriptions between 50 and 160 in every language;
+`apps/core/tests/test_i18n.py` checks this. Native speakers reviewing the existing Urdu and Arabic wording is one
+of the most useful contributions you can make.
 
 ## Write code
 

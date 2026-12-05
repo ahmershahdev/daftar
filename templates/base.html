@@ -1,4 +1,4 @@
-{% load static i18n %}<!DOCTYPE html>
+{% load static i18n daftar %}<!DOCTYPE html>
 {% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
 <html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}" data-theme="light">
 <head>
@@ -16,7 +16,8 @@
   <meta name="description" content="{{ meta.description }}">
   <meta name="robots" content="{{ meta.robots }}">
   <link rel="canonical" href="{{ meta.canonical }}">
-  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+  {% for code, url in meta.alternates %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+  {% endfor %}  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F0E0B" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
 
@@ -29,7 +30,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Daftar: the official word, kept.">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{{ LANG|og_locale }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ meta.title }}">
   <meta name="twitter:description" content="{{ meta.description }}">
@@ -59,7 +60,7 @@
       <nav class="crumbs wrap" aria-label="{% translate 'Breadcrumb' %}">
         <ol>
           <li><a href="{% url 'core:home' %}">{% translate "Home" %}</a></li>
-          {% for name, url in meta.breadcrumbs %}
+          {% for name, url in meta.localized_breadcrumbs %}
             <li>{% if forloop.last %}<span aria-current="page">{{ name }}</span>{% else %}<a href="{{ url }}">{{ name }}</a>{% endif %}</li>
           {% endfor %}
         </ol>

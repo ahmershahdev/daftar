@@ -1,0 +1,1146 @@
+# Daftar interface translations.
+# This file is distributed under the same license as the Daftar package (MIT).
+msgid ""
+msgstr ""
+"Project-Id-Version: Daftar\n"
+"Report-Msgid-Bugs-To: https://github.com/ahmershahdev/daftar/issues\n"
+"POT-Creation-Date: 2026-12-05 13:37+0000\n"
+"PO-Revision-Date: 2026-12-05 14:00+0000\n"
+"Last-Translator: Daftar contributors\n"
+"Language-Team: Daftar contributors <https://github.com/ahmershahdev/daftar/issues>\n"
+"Language: ur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/core/security/ratelimit.py:46
+msgid "Too many requests · Daftar"
+msgstr "بہت زیادہ درخواستیں · دفتر"
+
+#: apps/core/security/ratelimit.py:47
+msgid ""
+"Too many requests reached the Daftar archive from your connection. Please "
+"wait and retry."
+msgstr ""
+"آپ کے کنکشن سے دفتر آرکائیو کو بہت زیادہ درخواستیں موصول ہوئیں۔ براہِ کرم "
+"کچھ دیر بعد دوبارہ کوشش کریں۔"
+
+#: apps/core/security/uploads.py:77
+#, python-format
+msgid "File is larger than %(mb)d MB."
+msgstr "فائل %(mb)d MB سے بڑی ہے۔"
+
+#: apps/core/security/uploads.py:81
+#, python-format
+msgid "Only %(types)s files are accepted."
+msgstr "صرف %(types)s فائلیں قبول کی جاتی ہیں۔"
+
+#: apps/core/security/uploads.py:88
+msgid "The file's contents do not match its extension."
+msgstr "فائل کا مواد اس کی ایکسٹینشن سے مطابقت نہیں رکھتا۔"
+
+#: apps/core/security/uploads.py:101
+msgid ""
+"Uploads are paused while the virus scanner is offline. Try again shortly."
+msgstr ""
+"وائرس اسکینر بند ہونے کی وجہ سے اپ لوڈ روک دیے گئے ہیں۔ تھوڑی دیر بعد کوشش "
+"کریں۔"
+
+#: apps/core/security/uploads.py:109
+msgid "This file was flagged as malicious and was not stored."
+msgstr "اس فائل کو نقصان دہ قرار دیا گیا اور محفوظ نہیں کیا گیا۔"
+
+#: apps/core/security/uploads.py:116
+msgid "The PDF is truncated or damaged."
+msgstr "PDF نامکمل یا خراب ہے۔"
+
+#: apps/core/security/uploads.py:118
+msgid "PDFs with scripts, attachments or auto-run actions are not accepted."
+msgstr "اسکرپٹ، منسلکات یا خودکار عمل والی PDF فائلیں قبول نہیں کی جاتیں۔"
+
+#: apps/core/security/uploads.py:125
+msgid "The image is damaged or too large to process."
+msgstr "تصویر خراب ہے یا پروسیس کرنے کے لیے بہت بڑی ہے۔"
+
+#: apps/core/seo.py:87 templates/base.html:62
+#: templates/partials/header.html:13 templates/partials/header.html:50
+msgid "Home"
+msgstr "صفحۂ اوّل"
+
+#: apps/core/views.py:14
+msgid "Daftar: Pakistan & Gulf holiday notices archive"
+msgstr "دفتر: پاکستان اور خلیج کے تعطیلاتی نوٹسوں کا آرکائیو"
+
+#: apps/core/views.py:16
+msgid ""
+"An open archive of official holiday circulars from Pakistan and the Gulf, "
+"each kept with its Wayback snapshot, SHA-256 fingerprint and searchable "
+"text."
+msgstr ""
+"پاکستان اور خلیجی ممالک کے سرکاری تعطیلاتی سرکلرز کا کھلا آرکائیو، ہر ایک "
+"ویبیک اسنیپ شاٹ، SHA-256 فنگرپرنٹ اور قابلِ تلاش متن کے ساتھ۔"
+
+#: apps/core/views.py:23
+msgid "About Daftar: why official notices need an archive"
+msgstr "دفتر کا تعارف: سرکاری نوٹسوں کو آرکائیو کیوں چاہیے"
+
+#: apps/core/views.py:25
+msgid ""
+"Why Daftar keeps verifiable copies of government holiday circulars, how each"
+" document is fingerprinted, and how you can contribute."
+msgstr ""
+"دفتر سرکاری تعطیلاتی سرکلرز کی قابلِ تصدیق نقول کیوں رکھتا ہے، ہر دستاویز کا"
+" فنگرپرنٹ کیسے بنتا ہے، اور آپ کیسے حصہ ڈال سکتے ہیں۔"
+
+#: apps/core/views.py:29 templates/core/about.html:4
+#: templates/partials/footer.html:15 templates/partials/header.html:15
+#: templates/partials/header.html:52
+msgid "About"
+msgstr "تعارف"
+
+#: apps/core/views.py:42
+msgid "Kept"
+msgstr "محفوظ"
+
+#: apps/core/views.py:43
+msgid ""
+"Every circular is stored with a Wayback snapshot, so a moved or deleted link"
+" is never the end of it."
+msgstr ""
+"ہر سرکلر ویبیک اسنیپ شاٹ کے ساتھ محفوظ ہوتا ہے، اس لیے لنک بدل جائے یا حذف "
+"ہو جائے تب بھی ریکارڈ باقی رہتا ہے۔"
+
+#: apps/core/views.py:45
+msgid "Verifiable"
+msgstr "قابلِ تصدیق"
+
+#: apps/core/views.py:45
+msgid ""
+"A SHA-256 fingerprint proves the file you read is the file that was issued."
+msgstr ""
+"SHA-256 فنگرپرنٹ ثابت کرتا ہے کہ آپ کے سامنے وہی فائل ہے جو جاری کی گئی تھی۔"
+
+#: apps/core/views.py:46
+msgid "Connected"
+msgstr "مربوط"
+
+#: apps/core/views.py:46
+msgid ""
+"Amendments link back to the notice they replace, so the latest word is "
+"always clear."
+msgstr ""
+"ترامیم اس نوٹس سے جڑی ہوتی ہیں جس کی جگہ وہ لیتی ہیں، اس لیے تازہ ترین حکم "
+"ہمیشہ واضح رہتا ہے۔"
+
+#: apps/core/views.py:47
+msgid "Readable"
+msgstr "قابلِ مطالعہ"
+
+#: apps/core/views.py:47
+msgid ""
+"Full text in English, Urdu and Arabic, searchable by issuer, scope and date."
+msgstr ""
+"انگریزی، اردو اور عربی میں مکمل متن، جاری کنندہ، دائرۂ کار اور تاریخ کے لحاظ"
+" سے قابلِ تلاش۔"
+
+#: apps/core/views.py:50
+msgid "Pakistan"
+msgstr "پاکستان"
+
+#: apps/core/views.py:51
+msgid "United Arab Emirates"
+msgstr "متحدہ عرب امارات"
+
+#: apps/core/views.py:52
+msgid "Saudi Arabia"
+msgstr "سعودی عرب"
+
+#: apps/core/views.py:53
+msgid "Qatar"
+msgstr "قطر"
+
+#: apps/core/views.py:54
+msgid "Kuwait"
+msgstr "کویت"
+
+#: apps/core/views.py:55
+msgid "Bahrain"
+msgstr "بحرین"
+
+#: apps/core/views.py:56
+msgid "Oman"
+msgstr "عمان"
+
+#: apps/core/views.py:106
+msgid ""
+"This page of the Daftar archive of government holiday notices could not be "
+"shown."
+msgstr "سرکاری تعطیلاتی نوٹسوں کے دفتر آرکائیو کا یہ صفحہ دکھایا نہیں جا سکا۔"
+
+#: apps/core/views.py:114
+msgid "Page not found · Daftar"
+msgstr "صفحہ نہیں ملا · دفتر"
+
+#: apps/core/views.py:120
+msgid "Something went wrong · Daftar"
+msgstr "کچھ غلط ہو گیا · دفتر"
+
+#: apps/core/views.py:126
+msgid "Access denied · Daftar"
+msgstr "رسائی نہیں ملی · دفتر"
+
+#: apps/core/views.py:134
+msgid "Session expired · Daftar"
+msgstr "سیشن ختم ہو گیا · دفتر"
+
+#: apps/notices/forms.py:11
+msgid "Link to the notice"
+msgstr "نوٹس کا لنک"
+
+#: apps/notices/forms.py:18
+msgid "Or upload the file"
+msgstr "یا فائل اپ لوڈ کریں"
+
+#: apps/notices/forms.py:23 templates/notices/desk.html:14
+msgid "Title"
+msgstr "عنوان"
+
+#: apps/notices/forms.py:24 apps/notices/forms.py:53
+#: templates/notices/notice.html:42
+msgid "Issued by"
+msgstr "جاری کنندہ"
+
+#: apps/notices/forms.py:25
+msgid "Date issued"
+msgstr "تاریخِ اجرا"
+
+#: apps/notices/forms.py:26 apps/notices/forms.py:58
+#: templates/notices/notice.html:43
+msgid "Applies to"
+msgstr "کن پر لاگو"
+
+#: apps/notices/forms.py:27
+msgid "Reference number"
+msgstr "حوالہ نمبر"
+
+#: apps/notices/forms.py:32
+msgid "Give either a link or a file, not both."
+msgstr "لنک یا فائل میں سے ایک دیں، دونوں نہیں۔"
+
+#: apps/notices/forms.py:41
+msgid "Best match"
+msgstr "بہترین مطابقت"
+
+#: apps/notices/forms.py:41
+msgid "Newest first"
+msgstr "نئے پہلے"
+
+#: apps/notices/forms.py:41
+msgid "Oldest first"
+msgstr "پرانے پہلے"
+
+#: apps/notices/forms.py:44 templates/notices/register.html:16
+msgid "Search"
+msgstr "تلاش"
+
+#: apps/notices/forms.py:47
+msgid "Eid ul-Fitr, عید الفطر, circular number…"
+msgstr "عید الفطر، Eid ul-Fitr، سرکلر نمبر…"
+
+#: apps/notices/forms.py:50 templates/core/home.html:95
+#: templates/notices/desk.html:14
+msgid "Country"
+msgstr "ملک"
+
+#: apps/notices/forms.py:50
+msgid "All countries"
+msgstr "تمام ممالک"
+
+#: apps/notices/forms.py:56
+msgid "Any issuer"
+msgstr "کوئی بھی جاری کنندہ"
+
+#: apps/notices/forms.py:58
+msgid "Anyone"
+msgstr "سب"
+
+#: apps/notices/forms.py:59 templates/notices/notice.html:23
+msgid "From"
+msgstr "سے"
+
+#: apps/notices/forms.py:60 templates/notices/notice.html:23
+msgid "To"
+msgstr "تک"
+
+#: apps/notices/forms.py:61
+msgid "Sort"
+msgstr "ترتیب"
+
+#: apps/notices/forms.py:67
+msgid "The end date is before the start date."
+msgstr "اختتامی تاریخ ابتدائی تاریخ سے پہلے ہے۔"
+
+#: apps/notices/models.py:18
+msgid "Must be a lowercase SHA-256 hex digest."
+msgstr "چھوٹے حروف میں SHA-256 ہیکس ڈائجسٹ ہونا چاہیے۔"
+
+#: apps/notices/models.py:33
+msgid "ISO 3166-1 alpha-2"
+msgstr "ISO 3166-1 alpha-2"
+
+#: apps/notices/models.py:39
+msgid "countries"
+msgstr "ممالک"
+
+#: apps/notices/models.py:47
+msgid "Cabinet / Prime Minister's office"
+msgstr "کابینہ / وزیرِ اعظم آفس"
+
+#: apps/notices/models.py:48
+msgid "Civil service / establishment"
+msgstr "سول سروس / اسٹیبلشمنٹ"
+
+#: apps/notices/models.py:49
+msgid "Central bank"
+msgstr "مرکزی بینک"
+
+#: apps/notices/models.py:50 apps/notices/models.py:73
+msgid "Stock exchange"
+msgstr "اسٹاک ایکسچینج"
+
+#: apps/notices/models.py:51
+msgid "Ministry or department"
+msgstr "وزارت یا محکمہ"
+
+#: apps/notices/models.py:52
+msgid "Provincial or emirate government"
+msgstr "صوبائی یا اماراتی حکومت"
+
+#: apps/notices/models.py:53
+msgid "Other"
+msgstr "دیگر"
+
+#: apps/notices/models.py:71
+msgid "All government offices"
+msgstr "تمام سرکاری دفاتر"
+
+#: apps/notices/models.py:72
+msgid "Banks"
+msgstr "بینک"
+
+#: apps/notices/models.py:74
+msgid "One ministry or department"
+msgstr "ایک وزارت یا محکمہ"
+
+#: apps/notices/models.py:75
+msgid "One province or emirate"
+msgstr "ایک صوبہ یا امارت"
+
+#: apps/notices/models.py:76
+msgid "General public"
+msgstr "عوام الناس"
+
+#: apps/notices/models.py:79
+msgid "Pending"
+msgstr "زیرِ التوا"
+
+#: apps/notices/models.py:80
+msgid "Running"
+msgstr "جاری"
+
+#: apps/notices/models.py:81
+msgid "Done"
+msgstr "مکمل"
+
+#: apps/notices/models.py:82
+msgid "Failed"
+msgstr "ناکام"
+
+#: apps/notices/models.py:83
+msgid "Skipped"
+msgstr "چھوڑ دیا گیا"
+
+#: apps/notices/models.py:86
+msgid "Embedded PDF text"
+msgstr "PDF میں موجود متن"
+
+#: apps/notices/models.py:87
+msgid "OCR"
+msgstr "OCR"
+
+#: apps/notices/models.py:88
+msgid "No text found"
+msgstr "کوئی متن نہیں ملا"
+
+#: apps/notices/models.py:91
+msgid "Draft"
+msgstr "مسودہ"
+
+#: apps/notices/models.py:92
+msgid "In review"
+msgstr "زیرِ جائزہ"
+
+#: apps/notices/models.py:93
+msgid "Published"
+msgstr "شائع شدہ"
+
+#: apps/notices/models.py:94
+msgid "Withdrawn"
+msgstr "واپس لیا گیا"
+
+#: apps/notices/models.py:111
+msgid "Clean"
+msgstr "صاف"
+
+#: apps/notices/models.py:111
+msgid "Not scanned"
+msgstr "اسکین نہیں ہوا"
+
+#: apps/notices/models.py:137
+msgid "Stored encrypted; never shown publicly."
+msgstr "خفیہ کاری کے ساتھ محفوظ؛ کبھی عوامی طور پر ظاہر نہیں ہوتا۔"
+
+#: apps/notices/seo.py:24 apps/notices/views.py:28
+#: templates/partials/header.html:14 templates/partials/header.html:51
+msgid "Notices"
+msgstr "نوٹس"
+
+#: apps/notices/views.py:22
+msgid "Search official holiday notices · Daftar"
+msgstr "سرکاری تعطیلاتی نوٹس تلاش کریں · دفتر"
+
+#: apps/notices/views.py:24
+msgid ""
+"Search official holiday notices from Pakistan and the Gulf by issuer, "
+"country, scope and date, in English, Urdu and Arabic."
+msgstr ""
+"پاکستان اور خلیج کے سرکاری تعطیلاتی نوٹس جاری کنندہ، ملک، دائرۂ کار اور "
+"تاریخ کے لحاظ سے انگریزی، اردو اور عربی میں تلاش کریں۔"
+
+#: config/settings/base.py:118
+msgid "English"
+msgstr "انگریزی"
+
+#: config/settings/base.py:118
+msgid "Urdu"
+msgstr "اردو"
+
+#: config/settings/base.py:118
+msgid "Arabic"
+msgstr "عربی"
+
+#: templates/base.html:53
+msgid "Skip to content"
+msgstr "مواد پر جائیں"
+
+#: templates/base.html:60
+msgid "Breadcrumb"
+msgstr "راستہ"
+
+#: templates/base.html:74
+msgid "Back to top"
+msgstr "اوپر جائیں"
+
+#: templates/core/about.html:5
+msgid "Why official notices"
+msgstr "سرکاری نوٹسوں کو"
+
+#: templates/core/about.html:5
+msgid "need an archive."
+msgstr "آرکائیو کیوں چاہیے۔"
+
+#: templates/core/about.html:6
+msgid ""
+"A holiday is decided in a circular, announced in a press post and forgotten "
+"within a year. Daftar keeps the paper trail."
+msgstr ""
+"چھٹی کا فیصلہ ایک سرکلر میں ہوتا ہے، اعلان ایک پریس پوسٹ میں، اور سال بھر "
+"میں سب بھول جاتے ہیں۔ دفتر کاغذی ریکارڈ محفوظ رکھتا ہے۔"
+
+#: templates/core/about.html:10
+msgid "The problem"
+msgstr "مسئلہ"
+
+#: templates/core/about.html:11
+msgid ""
+"Public holidays in Pakistan and the Gulf are set by cabinet and civil-"
+"service circulars, gazettes, and central-bank and stock-exchange notices. "
+"They are published as scanned PDFs on ministry sites, shared as images, and "
+"quietly replaced when dates change. Links break and amendments overwrite the"
+" original."
+msgstr ""
+"پاکستان اور خلیج میں عام تعطیلات کابینہ اور سول سروس کے سرکلرز، گزٹ، اور "
+"مرکزی بینک و اسٹاک ایکسچینج کے نوٹسوں کے ذریعے طے ہوتی ہیں۔ یہ وزارتوں کی "
+"ویب سائٹس پر اسکین شدہ PDF کی صورت میں شائع ہوتے ہیں، تصویروں کی شکل میں "
+"پھیلتے ہیں، اور تاریخیں بدلنے پر خاموشی سے بدل دیے جاتے ہیں۔ لنک ٹوٹ جاتے "
+"ہیں اور ترامیم اصل کو مٹا دیتی ہیں۔"
+
+#: templates/core/about.html:17
+msgid "What Daftar does"
+msgstr "دفتر کیا کرتا ہے"
+
+#: templates/core/about.html:18
+msgid ""
+"Each notice is stored with a <strong>Wayback Machine snapshot</strong> and a"
+" <strong>SHA-256 fingerprint</strong>, so anyone can check that the file "
+"they hold is the one that was issued. Daftar records who issued it, who it "
+"applies to and which holidays it decides, and links amendments to the notice"
+" they replace."
+msgstr ""
+"ہر نوٹس <strong>ویبیک مشین اسنیپ شاٹ</strong> اور <strong>SHA-256 "
+"فنگرپرنٹ</strong> کے ساتھ محفوظ ہوتا ہے، تاکہ کوئی بھی جانچ سکے کہ اس کے پاس"
+" موجود فائل وہی ہے جو جاری ہوئی تھی۔ دفتر درج کرتا ہے کہ نوٹس کس نے جاری "
+"کیا، کن پر لاگو ہے اور کون سی تعطیلات طے کرتا ہے، اور ترامیم کو اس نوٹس سے "
+"جوڑتا ہے جس کی جگہ وہ لیتی ہیں۔"
+
+#: templates/core/about.html:23
+msgid "Who it is for"
+msgstr "یہ کس کے لیے ہے"
+
+#: templates/core/about.html:24
+msgid ""
+"Journalists checking a date, HR and payroll teams planning closures, "
+"researchers studying how holidays are decided, and developers who need a "
+"reliable public API."
+msgstr ""
+"تاریخ کی تصدیق کرنے والے صحافی، تعطیلات کی منصوبہ بندی کرنے والی HR اور پے "
+"رول ٹیمیں، تعطیلات کے فیصلوں پر تحقیق کرنے والے محققین، اور قابلِ اعتماد "
+"عوامی API کے خواہاں ڈویلپرز۔"
+
+#: templates/core/about.html:28
+msgid "Open by default"
+msgstr "بنیادی طور پر کھلا"
+
+#: templates/core/about.html:29
+msgid ""
+"The code is MIT licensed and developed in public. Contributions of notices, "
+"translations and code are welcome."
+msgstr ""
+"کوڈ MIT لائسنس کے تحت ہے اور کھلے عام تیار ہوتا ہے۔ نوٹس، تراجم اور کوڈ کی "
+"صورت میں تعاون کا خیر مقدم ہے۔"
+
+#: templates/core/about.html:34
+msgid "Read the contributing guide"
+msgstr "تعاون کی رہنمائی پڑھیں"
+
+#: templates/core/home.html:7
+msgid "Pakistan & the Gulf · Official notices"
+msgstr "پاکستان اور خلیج · سرکاری نوٹس"
+
+#: templates/core/home.html:9
+msgid "The official word,"
+msgstr "سرکاری حکم،"
+
+#: templates/core/home.html:10
+msgid "kept"
+msgstr "محفوظ"
+
+#: templates/core/home.html:10
+msgid "and"
+msgstr "اور"
+
+#: templates/core/home.html:11
+msgid "verifiable."
+msgstr "قابلِ تصدیق۔"
+
+#: templates/core/home.html:13
+msgid ""
+"Holiday circulars, gazettes and central-bank notices are scattered PDFs that"
+" move or vanish. Daftar keeps each one with its Wayback snapshot and "
+"SHA-256, and makes the text searchable."
+msgstr ""
+"تعطیلاتی سرکلرز، گزٹ اور مرکزی بینک کے نوٹس بکھری ہوئی PDF فائلیں ہیں جو جگہ"
+" بدلتی یا غائب ہو جاتی ہیں۔ دفتر ہر ایک کو اس کے ویبیک اسنیپ شاٹ اور SHA-256"
+" کے ساتھ رکھتا ہے اور متن کو قابلِ تلاش بناتا ہے۔"
+
+#: templates/core/home.html:19
+msgid "Why it matters"
+msgstr "یہ کیوں اہم ہے"
+
+#: templates/core/home.html:20
+msgid "Follow on GitHub"
+msgstr "GitHub پر فالو کریں"
+
+#: templates/core/home.html:23
+msgid "countries planned"
+msgstr "ممالک منصوبے میں"
+
+#: templates/core/home.html:24
+msgid "languages"
+msgstr "زبانیں"
+
+#: templates/core/home.html:25
+msgid "open source"
+msgstr "اوپن سورس"
+
+#: templates/core/home.html:29
+msgid "Illustration of an archived notice"
+msgstr "آرکائیو شدہ نوٹس کی مثال"
+
+#: templates/core/home.html:31
+msgid "Specimen"
+msgstr "نمونہ"
+
+#: templates/core/home.html:33
+msgid "Public holiday on account of Eid ul-Fitr"
+msgstr "عید الفطر کے موقع پر عام تعطیل"
+
+#: templates/core/home.html:36
+msgid "Issuer"
+msgstr "جاری کنندہ"
+
+#: templates/core/home.html:37
+msgid "Scope"
+msgstr "دائرۂ کار"
+
+#: templates/core/home.html:38
+msgid "Archived"
+msgstr "آرکائیو"
+
+#: templates/core/home.html:51
+msgid "How it works"
+msgstr "طریقۂ کار"
+
+#: templates/core/home.html:52
+msgid "From a fragile link to a permanent record."
+msgstr "کمزور لنک سے مستقل ریکارڈ تک۔"
+
+#: templates/core/home.html:54
+msgid ""
+"Every notice goes through the same four steps before it appears in the "
+"register."
+msgstr "رجسٹر میں شامل ہونے سے پہلے ہر نوٹس انہی چار مراحل سے گزرتا ہے۔"
+
+#: templates/core/home.html:57
+msgid "Fetch"
+msgstr "حصول"
+
+#: templates/core/home.html:57
+msgid ""
+"Paste a URL or upload the file. It is checked for type, size and malware "
+"before anything is stored."
+msgstr ""
+"URL چسپاں کریں یا فائل اپ لوڈ کریں۔ محفوظ کرنے سے پہلے اس کی قسم، سائز اور "
+"میلویئر کی جانچ ہوتی ہے۔"
+
+#: templates/core/home.html:58 templates/notices/desk.html:14
+msgid "Archive"
+msgstr "آرکائیو"
+
+#: templates/core/home.html:58
+msgid ""
+"A Wayback Machine snapshot is requested so the original source stays "
+"reachable."
+msgstr ""
+"ویبیک مشین اسنیپ شاٹ کی درخواست کی جاتی ہے تاکہ اصل ماخذ تک رسائی برقرار "
+"رہے۔"
+
+#: templates/core/home.html:59
+msgid "Fingerprint"
+msgstr "فنگرپرنٹ"
+
+#: templates/core/home.html:59
+msgid "The file's SHA-256 is recorded. The same file is never stored twice."
+msgstr ""
+"فائل کا SHA-256 درج کیا جاتا ہے۔ ایک ہی فائل کبھی دو بار محفوظ نہیں ہوتی۔"
+
+#: templates/core/home.html:60 templates/notices/new.html:29
+msgid "Catalogue"
+msgstr "اندراج"
+
+#: templates/core/home.html:60
+msgid ""
+"Issuer, scope, dates and holidays are recorded, and amendments link to what "
+"they replace."
+msgstr ""
+"جاری کنندہ، دائرۂ کار، تاریخیں اور تعطیلات درج ہوتی ہیں، اور ترامیم اصل نوٹس"
+" سے جڑتی ہیں۔"
+
+#: templates/core/home.html:69
+msgid "Principles"
+msgstr "اصول"
+
+#: templates/core/home.html:70
+msgid "Built to be trusted, not just found."
+msgstr "صرف ملنے کے لیے نہیں، بھروسے کے لیے بنایا گیا۔"
+
+#: templates/core/home.html:88
+msgid "Coverage"
+msgstr "دائرہ"
+
+#: templates/core/home.html:89
+msgid "Seven countries, one register."
+msgstr "سات ممالک، ایک رجسٹر۔"
+
+#: templates/core/home.html:91
+msgid ""
+"The issuers we plan to track first. Nothing is archived yet; this is the "
+"roadmap."
+msgstr ""
+"وہ ادارے جن پر ہم پہلے نظر رکھیں گے۔ ابھی کچھ آرکائیو نہیں ہوا؛ یہ لائحۂ عمل"
+" ہے۔"
+
+#: templates/core/home.html:94
+msgid "Planned countries and issuers"
+msgstr "منصوبہ بند ممالک اور ادارے"
+
+#: templates/core/home.html:95
+msgid "Code"
+msgstr "کوڈ"
+
+#: templates/core/home.html:95
+msgid "Planned sources"
+msgstr "منصوبہ بند ذرائع"
+
+#: templates/core/home.html:109
+msgid "Help build the register."
+msgstr "رجسٹر بنانے میں مدد کریں۔"
+
+#: templates/core/home.html:110
+msgid ""
+"Found a circular that should be kept? Open an issue with the link, or pick "
+"up a task on GitHub."
+msgstr ""
+"کوئی سرکلر ملا جو محفوظ ہونا چاہیے؟ لنک کے ساتھ ایشو کھولیں، یا GitHub پر "
+"کوئی کام اٹھائیں۔"
+
+#: templates/core/home.html:113
+msgid "Start contributing"
+msgstr "تعاون شروع کریں"
+
+#: templates/errors/403.html:4 templates/errors/404.html:4
+#: templates/errors/429.html:4 templates/errors/500.html:4
+msgid "Error"
+msgstr "خرابی"
+
+#: templates/errors/403.html:5
+msgid "Your session expired."
+msgstr "آپ کا سیشن ختم ہو گیا۔"
+
+#: templates/errors/403.html:5
+msgid "You do not have access to this page."
+msgstr "آپ کو اس صفحے تک رسائی حاصل نہیں۔"
+
+#: templates/errors/403.html:6
+msgid ""
+"For your security the form could not be submitted. Reload the page and try "
+"again."
+msgstr ""
+"آپ کی حفاظت کے لیے فارم جمع نہیں ہو سکا۔ صفحہ دوبارہ لوڈ کر کے کوشش کریں۔"
+
+#: templates/errors/403.html:6
+msgid "If you think this is a mistake, sign in with a reviewer account."
+msgstr "اگر آپ کے خیال میں یہ غلطی ہے تو جائزہ کار اکاؤنٹ سے سائن ان کریں۔"
+
+#: templates/errors/403.html:7 templates/errors/404.html:7
+#: templates/errors/429.html:7 templates/errors/500.html:7
+msgid "Back to the register"
+msgstr "رجسٹر پر واپس"
+
+#: templates/errors/404.html:5
+msgid "This page is not in the register."
+msgstr "یہ صفحہ رجسٹر میں نہیں ہے۔"
+
+#: templates/errors/404.html:6
+msgid ""
+"The link may be mistyped, or the page may have moved. Notices themselves are"
+" never deleted, only withdrawn."
+msgstr ""
+"ممکن ہے لنک غلط لکھا گیا ہو یا صفحہ منتقل ہو گیا ہو۔ نوٹس کبھی حذف نہیں "
+"ہوتے، صرف واپس لیے جاتے ہیں۔"
+
+#: templates/errors/429.html:5
+msgid "Slow down a little."
+msgstr "ذرا آہستہ۔"
+
+#: templates/errors/429.html:6
+#, python-format
+msgid "Too many requests from your connection. Try again in %(s)s second."
+msgid_plural ""
+"Too many requests from your connection. Try again in %(s)s seconds."
+msgstr[0] ""
+"آپ کے کنکشن سے بہت زیادہ درخواستیں آئیں۔ %(s)s سیکنڈ بعد دوبارہ کوشش کریں۔"
+msgstr[1] ""
+"آپ کے کنکشن سے بہت زیادہ درخواستیں آئیں۔ %(s)s سیکنڈ بعد دوبارہ کوشش کریں۔"
+
+#: templates/errors/500.html:5
+msgid "Something went wrong on our side."
+msgstr "ہماری طرف سے کچھ غلط ہو گیا۔"
+
+#: templates/errors/500.html:6
+msgid "The error has been logged. Please try again in a moment."
+msgstr "خرابی درج کر لی گئی ہے۔ براہِ کرم کچھ دیر بعد کوشش کریں۔"
+
+#: templates/notices/_field.html:2
+msgid "optional"
+msgstr "اختیاری"
+
+#: templates/notices/_more.html:1
+msgid "More results"
+msgstr "مزید نتائج"
+
+#: templates/notices/_more.html:4
+msgid "Show more"
+msgstr "مزید دکھائیں"
+
+#: templates/notices/_more.html:8
+msgid "Back to the first page"
+msgstr "پہلے صفحے پر واپس"
+
+#: templates/notices/_results.html:7
+msgid "Nothing matches that search. Try fewer words or remove a filter."
+msgstr "اس تلاش سے کچھ نہیں ملا۔ کم الفاظ آزمائیں یا کوئی فلٹر ہٹا دیں۔"
+
+#: templates/notices/_results.html:8
+msgid "No notices have been published yet."
+msgstr "ابھی کوئی نوٹس شائع نہیں ہوا۔"
+
+#: templates/notices/_results_status.html:1
+msgid "Check the highlighted fields."
+msgstr "نمایاں خانے درست کریں۔"
+
+#: templates/notices/_results_status.html:1
+#, python-format
+msgid "More than %(n)s notice matches."
+msgid_plural "More than %(n)s notices match."
+msgstr[0] "%(n)s سے زیادہ نوٹس ملے۔"
+msgstr[1] "%(n)s سے زیادہ نوٹس ملے۔"
+
+#: templates/notices/_results_status.html:1
+#, python-format
+msgid "%(n)s notice matches."
+msgid_plural "%(n)s notices match."
+msgstr[0] "%(n)s نوٹس ملا۔"
+msgstr[1] "%(n)s نوٹس ملے۔"
+
+#: templates/notices/_results_status.html:1
+msgid "No notices match."
+msgstr "کوئی نوٹس نہیں ملا۔"
+
+#: templates/notices/_rows.html:9 templates/notices/notice.html:53
+msgid "Archived copy"
+msgstr "آرکائیو شدہ نقل"
+
+#: templates/notices/_rows.html:10
+msgid "Original source"
+msgstr "اصل ماخذ"
+
+#: templates/notices/_status.html:5 templates/notices/_status.html:8
+msgid "Stored"
+msgstr "محفوظ شدہ"
+
+#: templates/notices/_status.html:6
+msgid "Validated, scanned for malware and fingerprinted."
+msgstr "تصدیق، میلویئر اسکین اور فنگرپرنٹ مکمل۔"
+
+#: templates/notices/_status.html:9
+msgid ""
+"Validated and fingerprinted. Not scanned: the virus scanner was offline."
+msgstr "تصدیق اور فنگرپرنٹ مکمل۔ اسکین نہیں ہوا: وائرس اسکینر بند تھا۔"
+
+#: templates/notices/_status.html:14
+msgid "Wayback snapshot"
+msgstr "ویبیک اسنیپ شاٹ"
+
+#: templates/notices/_status.html:18
+msgid "Text extraction"
+msgstr "متن کا حصول"
+
+#: templates/notices/_status.html:18
+msgid "characters"
+msgstr "حروف"
+
+#: templates/notices/desk.html:6 templates/notices/new.html:5
+#: templates/partials/header.html:17 templates/partials/header.html:54
+msgid "Desk"
+msgstr "ڈیسک"
+
+#: templates/notices/desk.html:7
+msgid "Recent notices"
+msgstr "حالیہ نوٹس"
+
+#: templates/notices/desk.html:9 templates/notices/new.html:6
+msgid "Add a notice"
+msgstr "نوٹس شامل کریں"
+
+#: templates/notices/desk.html:13
+msgid "Most recently added notices"
+msgstr "تازہ ترین شامل کیے گئے نوٹس"
+
+#: templates/notices/desk.html:14
+msgid "Text"
+msgstr "متن"
+
+#: templates/notices/desk.html:27
+msgid "Nothing in the register yet. Add the first notice."
+msgstr "رجسٹر ابھی خالی ہے۔ پہلا نوٹس شامل کریں۔"
+
+#: templates/notices/detail.html:4
+msgid ""
+"This exact file was already in the register, so nothing new was stored. Here"
+" is the existing record."
+msgstr ""
+"یہی فائل پہلے سے رجسٹر میں موجود تھی، اس لیے کچھ نیا محفوظ نہیں ہوا۔ یہ "
+"موجودہ ریکارڈ ہے۔"
+
+#: templates/notices/detail.html:13
+msgid "Processing"
+msgstr "پروسیسنگ"
+
+#: templates/notices/detail.html:17
+msgid "Run again"
+msgstr "دوبارہ چلائیں"
+
+#: templates/notices/detail.html:23 templates/notices/notice.html:40
+msgid "Record"
+msgstr "ریکارڈ"
+
+#: templates/notices/detail.html:26
+msgid "Type"
+msgstr "قسم"
+
+#: templates/notices/detail.html:27 templates/notices/new.html:15
+#: templates/notices/notice.html:54 templates/partials/header.html:16
+#: templates/partials/header.html:53
+msgid "Source"
+msgstr "ماخذ"
+
+#: templates/notices/detail.html:27
+msgid "Uploaded file"
+msgstr "اپ لوڈ شدہ فائل"
+
+#: templates/notices/detail.html:28
+msgid "Status"
+msgstr "حیثیت"
+
+#: templates/notices/detail.html:28
+msgid "Public page"
+msgstr "عوامی صفحہ"
+
+#: templates/notices/detail.html:31 templates/notices/notice.html:57
+msgid "Download original"
+msgstr "اصل فائل ڈاؤن لوڈ کریں"
+
+#: templates/notices/detail.html:37
+msgid "Extracted text"
+msgstr "حاصل شدہ متن"
+
+#: templates/notices/new.html:7
+msgid ""
+"Paste the official link or upload the file. Daftar checks it, fingerprints "
+"it, then archives and reads it in the background."
+msgstr ""
+"سرکاری لنک چسپاں کریں یا فائل اپ لوڈ کریں۔ دفتر اسے جانچتا ہے، فنگرپرنٹ "
+"بناتا ہے، پھر پس منظر میں آرکائیو کر کے پڑھتا ہے۔"
+
+#: templates/notices/new.html:22
+msgid "Drop a file here or choose one"
+msgstr "فائل یہاں چھوڑیں یا منتخب کریں"
+
+#: templates/notices/new.html:41
+msgid "Add to the register"
+msgstr "رجسٹر میں شامل کریں"
+
+#: templates/notices/notice.html:5
+msgid ""
+"This notice was withdrawn by its issuer. It stays in the register as a "
+"record of what was announced."
+msgstr ""
+"یہ نوٹس جاری کنندہ نے واپس لے لیا۔ اعلان کے ریکارڈ کے طور پر یہ رجسٹر میں "
+"موجود رہے گا۔"
+
+#: templates/notices/notice.html:8
+msgid "A later notice amends this one:"
+msgstr "ایک بعد کے نوٹس نے اس میں ترمیم کی ہے:"
+
+#: templates/notices/notice.html:20
+msgid "Holidays announced"
+msgstr "اعلان کردہ تعطیلات"
+
+#: templates/notices/notice.html:22
+msgid "Holidays in this notice"
+msgstr "اس نوٹس میں تعطیلات"
+
+#: templates/notices/notice.html:23
+msgid "Holiday"
+msgstr "تعطیل"
+
+#: templates/notices/notice.html:23
+msgid "Days"
+msgstr "دن"
+
+#: templates/notices/notice.html:44
+msgid "Amends"
+msgstr "ترمیم کرتا ہے"
+
+#: templates/notices/notice.html:45
+msgid "Amended by"
+msgstr "ترمیم شدہ از"
+
+#: templates/notices/notice.html:50
+msgid "Proof"
+msgstr "ثبوت"
+
+#: templates/notices/notice.html:53
+msgid "Wayback Machine"
+msgstr "ویبیک مشین"
+
+#: templates/notices/notice.html:53
+msgid "Not archived yet"
+msgstr "ابھی آرکائیو نہیں ہوا"
+
+#: templates/notices/notice.html:54
+msgid "Submitted as a file"
+msgstr "فائل کی صورت میں جمع کیا گیا"
+
+#: templates/notices/notice.html:58
+msgid "To check your copy, compare its SHA-256 with the one above."
+msgstr "اپنی نقل جانچنے کے لیے اس کا SHA-256 اوپر والے سے ملائیں۔"
+
+#: templates/notices/notice.html:64
+msgid "Text of the notice"
+msgstr "نوٹس کا متن"
+
+#: templates/notices/notice.html:65
+msgid ""
+"Read from the scanned file by OCR, so it may contain mistakes. The original "
+"file is the authority."
+msgstr ""
+"یہ متن اسکین شدہ فائل سے OCR کے ذریعے پڑھا گیا ہے، اس لیے غلطیاں ممکن ہیں۔ "
+"اصل فائل ہی مستند ہے۔"
+
+#: templates/notices/notice.html:65
+msgid ""
+"Taken from the file's own text layer. The original file is the authority."
+msgstr "یہ متن فائل کی اپنی تحریری تہہ سے لیا گیا ہے۔ اصل فائل ہی مستند ہے۔"
+
+#: templates/notices/register.html:5
+msgid "Register"
+msgstr "رجسٹر"
+
+#: templates/notices/register.html:6
+msgid "Search the notices"
+msgstr "نوٹس تلاش کریں"
+
+#: templates/notices/register.html:7
+msgid ""
+"Every published notice, with its archived copy. Search in English, Urdu or "
+"Arabic, then narrow by country, issuer, scope or date."
+msgstr ""
+"ہر شائع شدہ نوٹس، اپنی آرکائیو شدہ نقل کے ساتھ۔ انگریزی، اردو یا عربی میں "
+"تلاش کریں، پھر ملک، جاری کنندہ، دائرۂ کار یا تاریخ سے محدود کریں۔"
+
+#: templates/notices/register.html:19
+msgid "Filters"
+msgstr "فلٹر"
+
+#: templates/partials/footer.html:6 templates/partials/header.html:5
+msgid "Daftar home"
+msgstr "دفتر کا صفحۂ اوّل"
+
+#: templates/partials/footer.html:10
+msgid ""
+"An open register of official holiday notices from Pakistan and the Gulf."
+msgstr "پاکستان اور خلیج کے سرکاری تعطیلاتی نوٹسوں کا کھلا رجسٹر۔"
+
+#: templates/partials/footer.html:13
+msgid "Project"
+msgstr "منصوبہ"
+
+#: templates/partials/footer.html:17
+msgid "Wiki"
+msgstr "وکی"
+
+#: templates/partials/footer.html:21
+msgid "Contribute"
+msgstr "تعاون"
+
+#: templates/partials/footer.html:23
+msgid "Guide"
+msgstr "رہنمائی"
+
+#: templates/partials/footer.html:24
+msgid "Report a notice"
+msgstr "نوٹس کی اطلاع دیں"
+
+#: templates/partials/footer.html:25
+msgid "Code of conduct"
+msgstr "ضابطۂ اخلاق"
+
+#: templates/partials/footer.html:29
+msgid "Legal"
+msgstr "قانونی"
+
+#: templates/partials/footer.html:31
+msgid "MIT licence"
+msgstr "MIT لائسنس"
+
+#: templates/partials/footer.html:32
+msgid "Security"
+msgstr "سیکیورٹی"
+
+#: templates/partials/footer.html:33
+msgid "Sitemap"
+msgstr "سائٹ میپ"
+
+#: templates/partials/footer.html:38
+msgid "Built in the open"
+msgstr "کھلے عام تیار کردہ"
+
+#: templates/partials/footer.html:39
+msgid "In development"
+msgstr "زیرِ تعمیر"
+
+#: templates/partials/header.html:11
+msgid "Primary"
+msgstr "مرکزی"
+
+#: templates/partials/header.html:22
+msgid "Language"
+msgstr "زبان"
+
+#: templates/partials/header.html:26
+msgid "Dark theme"
+msgstr "گہرا تھیم"
+
+#: templates/partials/header.html:35
+msgid "Sign out"
+msgstr "سائن آؤٹ"
+
+#: templates/partials/header.html:38 templates/partials/header.html:55
+#: templates/registration/login.html:43
+msgid "Sign in"
+msgstr "سائن ان"
+
+#: templates/partials/header.html:40
+msgid "Menu"
+msgstr "مینو"
+
+#: templates/partials/header.html:49
+msgid "Mobile"
+msgstr "موبائل"
+
+#: templates/registration/login.html:6
+msgid "Reviewer sign-in"
+msgstr "جائزہ کار سائن ان"
+
+#: templates/registration/login.html:7
+msgid "For editors who review and publish notices."
+msgstr "ان مدیران کے لیے جو نوٹسوں کا جائزہ لے کر شائع کرتے ہیں۔"
+
+#: templates/registration/login.html:17
+msgid "Username"
+msgstr "صارف نام"
+
+#: templates/registration/login.html:23
+msgid "Password"
+msgstr "پاس ورڈ"
+
+#: templates/registration/login.html:28
+msgid "Show password"
+msgstr "پاس ورڈ دکھائیں"
+
+#: templates/registration/login.html:28
+msgid "Hide password"
+msgstr "پاس ورڈ چھپائیں"

@@ -1,6 +1,8 @@
 from django.conf import settings
+from django.utils import translation
 from django.utils.dateformat import format as date_format
 from django.utils.text import Truncator
+from django.utils.translation import gettext as _
 
 from apps.core.seo import DESCRIPTION_MAX, TITLE_MAX, Meta
 
@@ -8,7 +10,9 @@ _SUFFIX = " · Daftar"
 
 
 def notice_meta(notice):
-    path = notice.get_absolute_url()
+    # Meta adds the language prefix itself, so it needs the unprefixed path.
+    with translation.override(settings.LANGUAGE_CODE):
+        path = notice.get_absolute_url()
     title = Truncator(notice.title).chars(TITLE_MAX - len(_SUFFIX)) + _SUFFIX
     description = Truncator(
         f"{notice.issuer.name}, {notice.issuer.country.name}, {date_format(notice.issued_on, 'j F Y')}. "
@@ -20,8 +24,9 @@ def notice_meta(notice):
         path=path,
         og_type="article",
         robots="noindex, follow" if notice.status == notice.Status.WITHDRAWN else "index, follow",
-        breadcrumbs=(("Notices", "/notices/"), (Truncator(notice.title).chars(40), path)),
-        extra_schema=(_document_schema(notice, settings.SITE_URL + path),),
+        breadcrumbs=((_("Notices"), "/notices/"), (Truncator(notice.title).chars(40), path)),
+        extra_schema=(_document_schema(notice, settings.SITE_URL + notice.get_absolute_url()),),
+        i18n=True,
     )
 
 

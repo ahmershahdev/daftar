@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.cache import patch_vary_headers
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST, require_safe
 
 from apps.core.security.ratelimit import ratelimit
@@ -18,13 +19,14 @@ from .search import search
 from .seo import notice_meta
 
 REGISTER = Meta(
-    title="Search official holiday notices · Daftar",
-    description=(
+    title=_("Search official holiday notices · Daftar"),
+    description=_(
         "Search official holiday notices from Pakistan and the Gulf by issuer, country, scope and date, "
         "in English, Urdu and Arabic."
     ),
     path="/notices/",
-    breadcrumbs=(("Notices", "/notices/"),),
+    breadcrumbs=((_("Notices"), "/notices/"),),
+    i18n=True,
 )
 
 can_add = permission_required("notices.add_notice", raise_exception=True)

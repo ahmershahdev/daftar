@@ -53,7 +53,9 @@ function initNavBlob() {
     const navBox = nav.getBoundingClientRect();
     const box = link.getBoundingClientRect();
     blob.style.inlineSize = `${box.width}px`;
-    blob.style.transform = `translateX(${box.left - navBox.left}px)`;
+    // The blob is anchored at inset-inline-start, which is the right edge in RTL.
+    const offset = getComputedStyle(nav).direction === "rtl" ? box.right - navBox.right : box.left - navBox.left;
+    blob.style.transform = `translateX(${offset}px)`;
     blob.style.opacity = "1";
   };
   for (const link of nav.querySelectorAll("a")) {

@@ -157,6 +157,8 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
 .link-u { position: relative; text-decoration: none; }
 .link-u::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -0.15em; block-size: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease-out); }
 .link-u:hover::after, .link-u:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+[dir="rtl"] .link-u::after { transform-origin: left; }
+[dir="rtl"] .link-u:hover::after, [dir="rtl"] .link-u:focus-visible::after { transform-origin: right; }
 
 /* ---------- Header ---------- */
 .header {
@@ -552,3 +554,37 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
 .notice__textnote { margin-block: -0.5rem 1rem; }
 .result__title a { color: inherit; text-decoration: none; }
 .result__title a:hover, .result__title a:focus-visible { color: var(--seal); }
+
+[dir="rtl"] .field select { background-position: 0.9rem 55%, 1.25rem 55%; }
+
+/* ---------- Languages ---------- */
+.langs { display: flex; gap: 0.15rem; padding: 0.2rem; border: 1px solid var(--rule); border-radius: 99px; }
+.langs a { display: grid; place-items: center; min-block-size: 1.9rem; padding-inline: 0.65rem; border-radius: 99px; font: 500 0.78rem/1 var(--sans); text-decoration: none; color: var(--ink-2); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+.langs a:hover { color: var(--ink); }
+.langs a[aria-current] { background: var(--ink); color: var(--paper); }
+.drawer__langs { display: flex; gap: 1.5rem; margin-block-start: 1.5rem; }
+.drawer__inner .drawer__langs a { font: 500 var(--step-1)/1.6 var(--sans); }
+.drawer__langs a[aria-current] { color: var(--seal); }
+.langs a:lang(ur), .drawer__langs a:lang(ur) { font-family: "Nastaliq", var(--sans); }
+
+:root:lang(ur) {
+  --serif: "Nastaliq", "Noto Nastaliq Urdu", "Instrument Serif", Georgia, serif;
+  --sans: "Nastaliq", "Noto Nastaliq Urdu", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Nastaliq", "Noto Nastaliq Urdu", "Geist Mono", ui-monospace, Consolas, monospace;
+}
+:root:lang(ar) {
+  --serif: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, "Instrument Serif", serif;
+  --sans: "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, "Geist", system-ui, sans-serif;
+  --mono: "Geist Mono", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, monospace;
+}
+/* Letter-spacing pulls joined Arabic-script letters apart, and the Latin rules set it at higher specificity. */
+:root:is(:lang(ur), :lang(ar)) body * { letter-spacing: normal !important; }
+:root:is(:lang(ur), :lang(ar)) em { font-style: normal; }
+/* Nastaliq stacks diagonally and needs far more vertical room than Latin; clipped boxes must grow with it. */
+:root:lang(ur) body { line-height: 2.1; }
+:root:lang(ur) :is(h1, h2, h3) { line-height: 1.75; }
+:root:lang(ur) .hero__title .line { padding-block: 0.5em 0.35em; margin-block-start: -0.3em; }
+:root:lang(ur) .btn__label { block-size: 2em; line-height: 2; }
+:root:lang(ar) :is(h1, h2, h3) { line-height: 1.35; font-weight: 600; }
+:root:lang(ar) .btn__label { block-size: 1.5em; line-height: 1.5; }
+@media (max-width: 720px) { .langs { display: none; } }

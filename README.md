@@ -30,8 +30,8 @@ fingerprints it, links a Wayback snapshot and extracts its text in the backgroun
 | URL fetch, Wayback archiving, text extraction (PDF text and OCR) | Done |
 | Full-text search (English), trigram search (Urdu, Arabic) | Done |
 | Public notice pages | Done |
-| Translations (Urdu, Arabic, right-to-left) | Next |
-| JSON API, Atom feeds, CSV/JSON citation export | Planned |
+| Translations (Urdu, Arabic, right-to-left) | Done |
+| JSON API, Atom feeds, CSV/JSON citation export | Next |
 | Review workflow with edit history | Planned |
 
 ## Stack
