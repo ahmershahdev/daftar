@@ -761,3 +761,11 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
 .result--bad { border-color: var(--seal); }
 .verify__hash { margin-block-start: 0.75rem; color: var(--ink-3); overflow-wrap: anywhere; font-size: 0.8rem; }
 .result .pill { justify-self: start; }
+.ledger--holidays td:first-child { inline-size: auto; padding-inline-start: 0; font: 400 var(--step-1)/1.25 var(--serif); color: var(--ink); }
+.ledger--holidays td:nth-child(2), .ledger--holidays td:nth-child(3) { font: 400 0.9rem/1.4 var(--mono); color: var(--ink-2); white-space: nowrap; }
+.ledger--holidays td:last-child, .ledger--holidays th:last-child { display: table-cell; text-align: end; font-family: var(--mono); }
+.ledger--holidays th:last-child { text-align: end; }
+@media (max-width: 40rem) {
+  .ledger--holidays th:nth-child(3), .ledger--holidays td:nth-child(3) { display: none; }
+}
+.ledger--holidays td:last-child, .ledger--holidays th:last-child { padding-inline-end: 0; }
