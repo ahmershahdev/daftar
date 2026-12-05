@@ -39,11 +39,17 @@ jobs:
           sudo apt-get install -y -qq gettext
           for po in locale/*/LC_MESSAGES/django.po; do msgfmt --check -o /dev/null "$po"; done
       - run: uv run pytest
+      - name: Generate throwaway keys
+        run: |
+          secret=$(uv run python -c "import secrets; print(secrets.token_urlsafe(50))")
+          fernet=$(uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
+          echo "::add-mask::$secret"
+          echo "::add-mask::$fernet"
+          echo "DJANGO_SECRET_KEY=$secret" >> "$GITHUB_ENV"
+          echo "FIELD_ENCRYPTION_KEYS=$fernet" >> "$GITHUB_ENV"
       - name: Deploy checklist
         env:
           DJANGO_SETTINGS_MODULE: config.settings.prod
-          DJANGO_SECRET_KEY: ci-${{ github.run_id }}-not-a-real-secret-but-long-enough-for-checks
-          FIELD_ENCRYPTION_KEYS: ZGV2LW9ubHktZmllbGQta2V5LWRvLW5vdC11c2UtISE=
           DJANGO_ALLOWED_HOSTS: example.org
           # Checks for generated columns read the server version, so the deploy check needs the database too.
           POSTGRES_PASSWORD: daftar-dev
