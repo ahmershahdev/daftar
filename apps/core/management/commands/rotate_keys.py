@@ -24,8 +24,8 @@ class Command(BaseCommand):
         for table, pk, column in encrypted_columns():
             done = 0
             # Table and column names come from model metadata and are quoted; values are bound parameters.
-            select = f"SELECT {q(pk)}, {q(column)} FROM {q(table)} WHERE {q(column)} <> ''"  # noqa: S608
-            update = f"UPDATE {q(table)} SET {q(column)} = %s WHERE {q(pk)} = %s"  # noqa: S608
+            select = f"SELECT {q(pk)}, {q(column)} FROM {q(table)} WHERE {q(column)} <> ''"  # noqa: S608  # nosec B608
+            update = f"UPDATE {q(table)} SET {q(column)} = %s WHERE {q(pk)} = %s"  # noqa: S608  # nosec B608
             with transaction.atomic(), connection.cursor() as cursor:
                 cursor.execute(select)
                 for row_id, token in cursor.fetchall():
