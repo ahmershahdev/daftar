@@ -29,7 +29,8 @@ fingerprints it, links a Wayback snapshot and extracts its text in the backgroun
 | Models, admin, security, design system | Done |
 | URL fetch, Wayback archiving, text extraction (PDF text and OCR) | Done |
 | Full-text search (English), trigram search (Urdu, Arabic) | Done |
-| Public notice pages and translations (RTL) | Next |
+| Public notice pages | Done |
+| Translations (Urdu, Arabic, right-to-left) | Next |
 | JSON API, Atom feeds, CSV/JSON citation export | Planned |
 | Review workflow with edit history | Planned |
 

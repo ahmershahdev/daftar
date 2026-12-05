@@ -82,11 +82,6 @@ def _decode_cursor(cursor, fingerprint):
     return data.get("k")
 
 
-def _web_url(url):
-    # Rows saved without full_clean() never ran the URL validator, so a javascript: link must not reach an href.
-    return url if url.startswith(("https://", "http://")) else ""
-
-
 def _highlight(fragment):
     return mark_safe(escape(fragment).replace(_OPEN, "<mark>").replace(_CLOSE, "</mark>"))  # noqa: S308 - escaped first
 
@@ -162,8 +157,6 @@ def search(params, cursor=None):
     more = len(rows) > PAGE_SIZE
     rows = rows[:PAGE_SIZE]
     for notice in rows:
-        notice.source_link = _web_url(notice.source_url)
-        notice.archive_link = _web_url(notice.wayback_url)
         if arabic:
             notice.snippet = _excerpt(notice.excerpt_window, q)
         elif q:

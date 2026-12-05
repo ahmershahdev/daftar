@@ -11,7 +11,7 @@
   </div>
   <div class="status__row">
     <span class="chip chip--{{ notice.archive_status }}">{{ notice.get_archive_status_display }}</span>
-    <span>{% translate "Wayback snapshot" %}{% if notice.wayback_url %}: <a class="link-u" href="{{ notice.wayback_url }}" rel="noopener noreferrer">{{ notice.wayback_url|truncatechars:64 }}</a>{% endif %}</span>
+    <span>{% translate "Wayback snapshot" %}{% if notice.archive_link %}: <a class="link-u" href="{{ notice.archive_link }}" rel="noopener noreferrer">{{ notice.archive_link|truncatechars:64 }}</a>{% endif %}</span>
   </div>
   <div class="status__row">
     <span class="chip chip--{{ notice.extraction_status }}">{{ notice.get_extraction_status_display }}</span>

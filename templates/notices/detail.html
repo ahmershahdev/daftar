@@ -24,8 +24,8 @@
       <dl class="facts">
         <div><dt>SHA-256</dt><dd class="mono">{{ notice.sha256 }}</dd></div>
         <div><dt>{% translate "Type" %}</dt><dd>{{ notice.mime_type }}</dd></div>
-        <div><dt>{% translate "Source" %}</dt><dd>{% if notice.source_url %}<a class="link-u" href="{{ notice.source_url }}" rel="noopener noreferrer">{{ notice.source_url|truncatechars:60 }}</a>{% else %}{% translate "Uploaded file" %}{% endif %}</dd></div>
-        <div><dt>{% translate "Status" %}</dt><dd>{{ notice.get_status_display }}</dd></div>
+        <div><dt>{% translate "Source" %}</dt><dd>{% if notice.source_link %}<a class="link-u" href="{{ notice.source_link }}" rel="noopener noreferrer">{{ notice.source_link|truncatechars:60 }}</a>{% else %}{% translate "Uploaded file" %}{% endif %}</dd></div>
+        <div><dt>{% translate "Status" %}</dt><dd>{{ notice.get_status_display }}{% if notice.is_public %} · <a class="link-u" href="{{ notice.get_absolute_url }}">{% translate "Public page" %}</a>{% endif %}</dd></div>
       </dl>
       {% url 'notices:document' notice.public_id as doc_url %}
       {% translate "Download original" as dl %}{% include "partials/button.html" with label=dl href=doc_url size="sm" %}
