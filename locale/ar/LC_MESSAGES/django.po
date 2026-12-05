@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Daftar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:18+0000\n"
+"POT-Creation-Date: 2026-12-05 14:47+0000\n"
 "PO-Revision-Date: 2026-12-05 14:00+0000\n"
 "Last-Translator: Daftar contributors\n"
 "Language-Team: Daftar contributors <https://github.com/ahmershahdev/daftar/issues>\n"
@@ -13,6 +13,29 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: apps/core/auth.py:34
+msgid "Google did not confirm an email address for this account."
+msgstr "لم يؤكد Google عنوان بريد إلكتروني لهذا الحساب."
+
+#: apps/core/auth.py:37
+msgid ""
+"No reviewer account uses this Google address. Ask an administrator to add "
+"you."
+msgstr ""
+"لا يستخدم أي حساب مراجع عنوان Google هذا. اطلب من أحد المسؤولين إضافتك."
+
+#: apps/core/auth.py:42
+msgid "Google sign-in is not allowed for this email domain."
+msgstr "تسجيل الدخول عبر Google غير مسموح لهذا النطاق."
+
+#: apps/core/auth.py:44
+msgid "This account is disabled."
+msgstr "هذا الحساب معطَّل."
+
+#: apps/core/auth.py:49
+msgid "Google sign-in did not complete. Try again."
+msgstr "لم يكتمل تسجيل الدخول عبر Google. حاول مجددًا."
 
 #: apps/core/security/ratelimit.py:46
 msgid "Too many requests · Daftar"
@@ -79,11 +102,11 @@ msgstr[3] "%(n)s إشعارات مطابقة."
 msgstr[4] "%(n)s إشعارًا مطابقًا."
 msgstr[5] "%(n)s إشعار مطابق."
 
-#: apps/core/views.py:14
+#: apps/core/views.py:17
 msgid "Daftar: Pakistan & Gulf holiday notices archive"
 msgstr "دفتر: أرشيف إشعارات العطل في باكستان والخليج"
 
-#: apps/core/views.py:16
+#: apps/core/views.py:19
 msgid ""
 "An open archive of official holiday circulars from Pakistan and the Gulf, "
 "each kept with its Wayback snapshot, SHA-256 fingerprint and searchable "
@@ -92,11 +115,11 @@ msgstr ""
 "أرشيف مفتوح لتعاميم العطل الرسمية في باكستان والخليج، يُحفظ كل منها مع لقطة "
 "Wayback وبصمة SHA-256 ونص قابل للبحث."
 
-#: apps/core/views.py:23
+#: apps/core/views.py:26
 msgid "About Daftar: why official notices need an archive"
 msgstr "عن دفتر: لماذا تحتاج الإشعارات الرسمية إلى أرشيف"
 
-#: apps/core/views.py:25
+#: apps/core/views.py:28
 msgid ""
 "Why Daftar keeps verifiable copies of government holiday circulars, how each"
 " document is fingerprinted, and how you can contribute."
@@ -104,101 +127,105 @@ msgstr ""
 "لماذا يحتفظ دفتر بنسخ قابلة للتحقق من تعاميم العطل الحكومية، وكيف تُنشأ بصمة"
 " كل وثيقة، وكيف يمكنك المساهمة."
 
-#: apps/core/views.py:29 templates/core/about.html:4
+#: apps/core/views.py:32 templates/core/about.html:4
 #: templates/partials/footer.html:15 templates/partials/header.html:15
 #: templates/partials/header.html:52
 msgid "About"
 msgstr "عن دفتر"
 
-#: apps/core/views.py:42
+#: apps/core/views.py:45
 msgid "Kept"
 msgstr "محفوظ"
 
-#: apps/core/views.py:43
+#: apps/core/views.py:46
 msgid ""
 "Every circular is stored with a Wayback snapshot, so a moved or deleted link"
 " is never the end of it."
 msgstr ""
 "يُحفظ كل تعميم مع لقطة من Wayback، فلا يضيع حتى لو نُقل رابطه أو حُذف."
 
-#: apps/core/views.py:45
+#: apps/core/views.py:48
 msgid "Verifiable"
 msgstr "قابل للتحقق"
 
-#: apps/core/views.py:45
+#: apps/core/views.py:48
 msgid ""
 "A SHA-256 fingerprint proves the file you read is the file that was issued."
 msgstr "تُثبت بصمة SHA-256 أن الملف الذي تقرؤه هو نفسه الملف الذي صدر."
 
-#: apps/core/views.py:46
+#: apps/core/views.py:49
 msgid "Connected"
 msgstr "مترابط"
 
-#: apps/core/views.py:46
+#: apps/core/views.py:49
 msgid ""
 "Amendments link back to the notice they replace, so the latest word is "
 "always clear."
 msgstr ""
 "ترتبط التعديلات بالإشعار الذي تحل محله، فيبقى القرار الأحدث واضحًا دائمًا."
 
-#: apps/core/views.py:47
+#: apps/core/views.py:50
 msgid "Readable"
 msgstr "مقروء"
 
-#: apps/core/views.py:47
+#: apps/core/views.py:50
 msgid ""
 "Full text in English, Urdu and Arabic, searchable by issuer, scope and date."
 msgstr ""
 "نص كامل بالإنجليزية والأردية والعربية، قابل للبحث حسب الجهة المُصدِرة "
 "والنطاق والتاريخ."
 
-#: apps/core/views.py:50
+#: apps/core/views.py:53
 msgid "Pakistan"
 msgstr "باكستان"
 
-#: apps/core/views.py:51
+#: apps/core/views.py:54
 msgid "United Arab Emirates"
 msgstr "الإمارات العربية المتحدة"
 
-#: apps/core/views.py:52
+#: apps/core/views.py:55
 msgid "Saudi Arabia"
 msgstr "المملكة العربية السعودية"
 
-#: apps/core/views.py:53
+#: apps/core/views.py:56
 msgid "Qatar"
 msgstr "قطر"
 
-#: apps/core/views.py:54
+#: apps/core/views.py:57
 msgid "Kuwait"
 msgstr "الكويت"
 
-#: apps/core/views.py:55
+#: apps/core/views.py:58
 msgid "Bahrain"
 msgstr "البحرين"
 
-#: apps/core/views.py:56
+#: apps/core/views.py:59
 msgid "Oman"
 msgstr "عُمان"
 
-#: apps/core/views.py:106
+#: apps/core/views.py:91
+msgid "Google sign-in was cancelled."
+msgstr "أُلغي تسجيل الدخول عبر Google."
+
+#: apps/core/views.py:124
 msgid ""
 "This page of the Daftar archive of government holiday notices could not be "
 "shown."
 msgstr "تعذّر عرض هذه الصفحة من أرشيف دفتر لإشعارات العطل الحكومية."
 
-#: apps/core/views.py:114
+#: apps/core/views.py:132
 msgid "Page not found · Daftar"
 msgstr "الصفحة غير موجودة · دفتر"
 
-#: apps/core/views.py:120
+#: apps/core/views.py:138
 msgid "Something went wrong · Daftar"
 msgstr "حدث خطأ ما · دفتر"
 
-#: apps/core/views.py:126
+#: apps/core/views.py:144
 msgid "Access denied · Daftar"
 msgstr "الوصول مرفوض · دفتر"
 
-#: apps/core/views.py:134
+#: apps/core/views.py:152
 msgid "Session expired · Daftar"
 msgstr "انتهت الجلسة · دفتر"
 
@@ -591,15 +618,15 @@ msgstr "غيّر شخص آخر هذا الإشعار أولًا. راجعه وح
 msgid "Done: %(action)s."
 msgstr "تم: %(action)s."
 
-#: config/settings/base.py:118
+#: config/settings/base.py:151
 msgid "English"
 msgstr "الإنجليزية"
 
-#: config/settings/base.py:118
+#: config/settings/base.py:151
 msgid "Urdu"
 msgstr "الأردية"
 
-#: config/settings/base.py:118
+#: config/settings/base.py:151
 msgid "Arabic"
 msgstr "العربية"
 
@@ -1389,3 +1416,18 @@ msgstr "إظهار كلمة المرور"
 #: templates/registration/login.html:28
 msgid "Hide password"
 msgstr "إخفاء كلمة المرور"
+
+#: templates/registration/login.html:48
+msgid "or"
+msgstr "أو"
+
+#: templates/registration/login.html:59
+msgid "Sign in with Google"
+msgstr "تسجيل الدخول عبر Google"
+
+#: templates/registration/login.html:62
+msgid ""
+"Google sign-in works only for an address an administrator has added to your "
+"account."
+msgstr ""
+"يعمل تسجيل الدخول عبر Google فقط لعنوان أضافه أحد المسؤولين إلى حسابك."

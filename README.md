@@ -114,6 +114,17 @@ Every notice moves through **draft → in review → published**, and can later 
 - Sending back, withdrawing and restoring need a reason. Edits use optimistic locking, so two people saving at once
   cannot overwrite each other. The Django admin is read-only for notices so that nothing skips the history.
 
+### Google sign-in
+
+Staff can sign in with Google as well as with a password. It is off until both keys are set, and nobody can create
+an account through it: a Google account gets in only if its verified address matches exactly one active Daftar user.
+
+1. In Google Cloud Console, create an OAuth client of type **Web application**.
+2. Add the redirect URI `<SITE_URL>/accounts/google/login/callback/`, for example
+   `https://daftar.example.org/accounts/google/login/callback/` (or `http://localhost:8000/...` locally).
+3. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. Optionally set `GOOGLE_ALLOWED_DOMAINS`.
+4. Give each staff user, in the admin, the email address of their Google account.
+
 ## Project layout
 
 ```
@@ -130,6 +141,7 @@ static/            css/app.css, js/app.js, self-hosted fonts, brand images
 | Concern | How it is handled |
 | --- | --- |
 | Passwords | Argon2id first in `PASSWORD_HASHERS`; 12-character minimum |
+| Google sign-in | Staff only, no sign-up; OAuth with PKCE and state, started by a POST; verified address must match one active user |
 | CSRF | Django middleware, HttpOnly `__Host-` cookie in production, token sent as a header for HTMX |
 | XSS | Strict CSP with per-request nonces and `strict-dynamic`, no inline styles or `unsafe-*` |
 | SQL injection | ORM with bound parameters only; ruff's `S608` rule flags string-built SQL |

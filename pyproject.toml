@@ -6,6 +6,7 @@ dependencies = [
     "argon2-cffi>=25.1",
     "cryptography>=51",
     "django>=6.1,<6.2",
+    "django-allauth[socialaccount]>=65.23.1",
     "django-htmx>=1.29",
     "django-tasks-db>=0.13.0",
     "gunicorn>=27.0.1",
