@@ -12,7 +12,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_http_methods, require_POST
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.core.security.ratelimit import hit
 from apps.core.seo import Meta
@@ -143,6 +143,7 @@ ACTION_LABELS = {
 }
 
 
+@require_safe
 @never_cache
 @login_required
 def security(request):

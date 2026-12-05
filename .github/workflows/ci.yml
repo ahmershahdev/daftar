@@ -53,4 +53,6 @@ jobs:
           DJANGO_ALLOWED_HOSTS: example.org
           # Checks for generated columns read the server version, so the deploy check needs the database too.
           POSTGRES_PASSWORD: daftar-dev
+          # Without a key the console backend is used, which the deploy check rightly rejects; nothing is sent here.
+          RESEND_API_KEY: ci-placeholder
         run: uv run python manage.py check --deploy --fail-level WARNING

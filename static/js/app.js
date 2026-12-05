@@ -267,7 +267,9 @@ function initConnection() {
     delay = Math.min(delay * 1.5, 30000);
     timer = setTimeout(attempt, delay);
   };
-  const run = () => attempt().catch(() => setState("offline"));
+  const run = () => {
+    attempt().catch(() => setState("offline"));
+  };
   page.querySelector("[data-offline-retry]")?.addEventListener("click", () => {
     delay = 3000;
     run();
@@ -297,7 +299,11 @@ function initVerify() {
     status.textContent = "";
     form.requestSubmit();
   };
-  const run = (file) => check(file).catch(() => { status.textContent = ""; });
+  const run = (file) => {
+    check(file).catch(() => {
+      status.textContent = "";
+    });
+  };
   input.addEventListener("change", () => run(input.files[0]));
   for (const type of ["dragenter", "dragover"]) {
     zone.addEventListener(type, (event) => {
