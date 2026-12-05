@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="verify wrap">
+  <header class="verify__head reveal">
+    <span class="eyebrow">{% translate "SHA-256 check" %}</span>
+    <h1>{% translate "Is this the official notice?" %}</h1>
+    <p>{% translate "Drop a PDF someone sent you. Your browser computes its SHA-256 fingerprint and we look it up in the archive. The file itself never leaves your device." %}</p>
+  </header>
+
+  <div class="verify__grid">
+    <form class="panel verify__form" method="get" action="{% url 'verify' %}" data-verify>
+      <label class="drop drop--big" for="verify-file" data-verify-drop>
+        <input type="file" id="verify-file" class="drop__input" accept=".pdf,.png,.jpg,.jpeg,.webp" data-verify-file>
+        <span class="drop__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M6.5 9.5 12 4l5.5 5.5M4 20h16"/></svg></span>
+        <span><strong data-verify-name>{% translate "Choose or drop a file" %}</strong><small>{% translate "PDF or image. Checked on your device." %}</small></span>
+      </label>
+      <p class="auth__or"><span>{% translate "or paste a fingerprint" %}</span></p>
+      <div class="field">
+        <label for="verify-hash">{% translate "SHA-256" %}</label>
+        <input class="input input--hash" id="verify-hash" name="sha256" value="{{ sha256 }}" maxlength="64" spellcheck="false" autocomplete="off" pattern="[0-9a-fA-F]{64}" data-verify-hash>
+      </div>
+      <p class="verify__working" data-verify-status aria-live="polite" data-hashing="{% translate 'Computing the fingerprint…' %}"></p>
+      {% translate "Check" as check %}{% include "partials/button.html" with label=check type="submit" full=True %}
+    </form>
+
+    <div class="verify__result" aria-live="polite">
+      {% if checked %}
+        {% if not valid %}
+          <div class="result result--bad">
+            <h2>{% translate "That is not a SHA-256 fingerprint." %}</h2>
+            <p>{% translate "A fingerprint is 64 characters, 0 to 9 and a to f." %}</p>
+          </div>
+        {% elif match %}
+          <div class="result result--ok">
+            <span class="pill pill--ok">{% if match.status == match.Status.WITHDRAWN %}{% translate "Match, withdrawn" %}{% else %}{% translate "Match" %}{% endif %}</span>
+            <h2>{% translate "This file is in the archive, unchanged." %}</h2>
+            <p><a class="link-u" href="{{ match.get_absolute_url }}">{{ match.title }}</a></p>
+            <p class="mono">{{ match.issuer.name }} · {{ match.issued_on|date:"j F Y" }}</p>
+            {% if match.status == match.Status.WITHDRAWN %}<p>{% translate "Its issuer later withdrew this notice." %}</p>{% endif %}
+          </div>
+        {% else %}
+          <div class="result result--bad">
+            <h2>{% translate "No archived notice has this fingerprint." %}</h2>
+            <p>{% translate "The file may have been edited, re-saved or re-scanned, or it is a notice we have not archived. Even a one-byte change gives a completely different fingerprint." %}</p>
+          </div>
+        {% endif %}
+        <p class="mono verify__hash">{{ sha256 }}</p>
+      {% else %}
+        <div class="result">
+          <h2>{% translate "How it works" %}</h2>
+          <ol class="setup-steps">
+            <li>{% translate "Every notice in Daftar is stored with the SHA-256 fingerprint of the original file." %}</li>
+            <li>{% translate "Any change to the file, however small, changes the fingerprint." %}</li>
+            <li>{% translate "If your copy's fingerprint matches, it is byte-for-byte the archived document." %}</li>
+          </ol>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

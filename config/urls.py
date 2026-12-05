@@ -4,7 +4,7 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 
 from apps.notices.exports import NoticeFeed, citation, export
-from apps.notices.views import notice, og_image, public_document, register
+from apps.notices.views import notice, og_image, public_document, register, verify
 
 admin.site.site_header = "Daftar"
 admin.site.site_title = "Daftar admin"
@@ -25,6 +25,7 @@ urlpatterns = [
 urlpatterns += i18n_patterns(
     path("", include("apps.core.urls")),
     path("notices/", register, name="register"),
+    path("verify/", verify, name="verify"),
     path("notices/<uuid:public_id>/", notice, name="notice"),
     path("notices/<uuid:public_id>/<slug:slug>/", notice, name="notice"),
     prefix_default_language=False,

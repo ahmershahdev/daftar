@@ -69,7 +69,13 @@ def site(db):
 def public_paths(notice):
     paths = []
     for lang in LANGS:
-        paths += [f"{lang}/", f"{lang}/about/", f"{lang}/notices/", f"{lang}{notice.get_absolute_url()}"]
+        paths += [
+            f"{lang}/",
+            f"{lang}/about/",
+            f"{lang}/notices/",
+            f"{lang}/verify/",
+            f"{lang}{notice.get_absolute_url()}",
+        ]
     return paths
 
 

@@ -1,4 +1,5 @@
 import hashlib
+import re
 from dataclasses import replace
 
 from django.contrib import messages
@@ -267,4 +268,36 @@ def og_image(request, public_id):
     response = HttpResponse(png, content_type="image/png")
     response.headers["Cache-Control"] = "public, max-age=86400"
     response.headers["ETag"] = f'"{hashlib.sha256(key.encode()).hexdigest()[:20]}"'
+    return response
+
+
+VERIFY = Meta(
+    title=_("Verify a holiday notice · Daftar"),
+    description=_(
+        "Check whether a PDF matches an archived official notice. The SHA-256 fingerprint is computed "
+        "in your browser; the file is never uploaded."
+    ),
+    path="/verify/",
+    breadcrumbs=((_("Verify"), "/verify/"),),
+    i18n=True,
+)
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
+
+
+@require_safe
+@ratelimit("verify", limit=60, window=60, methods=("GET", "HEAD"))
+def verify(request):
+    raw = request.GET.get("sha256", "").strip().lower()
+    context = {"meta": VERIFY, "sha256": raw[:64], "checked": bool(raw)}
+    if raw:
+        context["valid"] = bool(SHA256.match(raw))
+        if context["valid"]:
+            context["match"] = (
+                Notice.objects.select_related("issuer__country")
+                .filter(sha256=raw, status__in=[Notice.Status.PUBLISHED, Notice.Status.WITHDRAWN])
+                .first()
+            )
+    response = render(request, "notices/verify.html", context)
+    if raw:
+        response.headers["X-Robots-Tag"] = "noindex"
     return response

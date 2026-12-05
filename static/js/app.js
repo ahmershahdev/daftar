@@ -278,6 +278,38 @@ function initConnection() {
   attempt();
 }
 
+function initVerify() {
+  const form = document.querySelector("[data-verify]");
+  if (!form || !crypto.subtle) return;
+  const input = form.querySelector("[data-verify-file]");
+  const hash = form.querySelector("[data-verify-hash]");
+  const name = form.querySelector("[data-verify-name]");
+  const status = form.querySelector("[data-verify-status]");
+  const zone = form.querySelector("[data-verify-drop]");
+  const check = async (file) => {
+    if (!file) return;
+    name.textContent = file.name;
+    status.textContent = status.dataset.hashing;
+    const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    hash.value = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+    status.textContent = "";
+    form.requestSubmit();
+  };
+  input.addEventListener("change", () => check(input.files[0]));
+  for (const type of ["dragenter", "dragover"]) {
+    zone.addEventListener(type, (event) => {
+      event.preventDefault();
+      zone.classList.add("is-over");
+    });
+  }
+  zone.addEventListener("dragleave", () => zone.classList.remove("is-over"));
+  zone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    zone.classList.remove("is-over");
+    check(event.dataTransfer.files[0]);
+  });
+}
+
 function initServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   addEventListener("load", () => navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {}));
@@ -295,4 +327,5 @@ initPasswordToggles();
 initDropzones();
 initYear();
 initConnection();
+initVerify();
 initServiceWorker();

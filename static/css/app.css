@@ -742,3 +742,22 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
 .header__account { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border: 1px solid var(--rule-strong); border-radius: 50%; color: var(--ink); transition: border-color 0.3s, color 0.3s; }
 .header__account:hover { border-color: var(--seal); color: var(--seal); }
 .header__account svg { inline-size: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Verify ---------- */
+.verify { display: grid; gap: 2rem; padding-block: 1rem clamp(4rem, 10vw, 7rem); }
+.verify__head h1 { font-size: var(--step-4); margin-block: 0.75rem; max-inline-size: 16ch; }
+.verify__head p { color: var(--ink-2); max-inline-size: 40rem; }
+.verify__grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; }
+.verify__form { display: grid; gap: 0.5rem; }
+.drop--big { min-block-size: 8rem; }
+.drop strong { display: block; overflow-wrap: anywhere; }
+.drop small { display: block; color: var(--ink-3); margin-block-start: 0.25rem; }
+.input--hash { font-family: var(--mono); font-size: 0.85rem; }
+.verify__working { min-block-size: 1.2em; color: var(--ink-2); font-size: var(--step--1); }
+.result { display: grid; gap: 0.75rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+.result h2 { font-size: var(--step-2); margin: 0; }
+.result p { margin: 0; color: var(--ink-2); }
+.result--ok { border-color: rgb(47 143 91 / 0.45); }
+.result--bad { border-color: var(--seal); }
+.verify__hash { margin-block-start: 0.75rem; color: var(--ink-3); overflow-wrap: anywhere; font-size: 0.8rem; }
+.result .pill { justify-self: start; }
