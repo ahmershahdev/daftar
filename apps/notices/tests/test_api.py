@@ -5,27 +5,10 @@ from django.core.cache import cache
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
-from apps.notices.models import Country, Holiday, Issuer, Notice
+from apps.notices.models import Holiday, Notice
 from apps.notices.search import PAGE_SIZE
 
 from .factories import make
-
-
-@pytest.fixture(autouse=True)
-def fresh_cache():
-    cache.clear()
-
-
-@pytest.fixture
-def issuer(db):
-    country = Country.objects.create(code="PK", name="Pakistan")
-    return Issuer.objects.create(country=country, name="Cabinet Division", slug="cabinet", kind="cabinet")
-
-
-@pytest.fixture
-def ae_issuer(db):
-    country = Country.objects.create(code="AE", name="United Arab Emirates")
-    return Issuer.objects.create(country=country, name="FAHR", slug="fahr", kind="civil_service")
 
 
 def holiday(notice, name, start, end=None):

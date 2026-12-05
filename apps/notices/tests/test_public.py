@@ -3,16 +3,10 @@ import json
 import re
 
 import pytest
-from django.core.cache import cache
 
 from apps.notices.models import Country, Holiday, Issuer, Notice
 
 from .factories import make
-
-
-@pytest.fixture(autouse=True)
-def fresh_cache():
-    cache.clear()
 
 
 @pytest.fixture

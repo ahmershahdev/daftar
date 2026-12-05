@@ -7,13 +7,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 
 from apps.core.security import safe_http
 from apps.notices import extract, services
-from apps.notices.models import Country, Issuer, Notice
-
-
-@pytest.fixture
-def issuer(db):
-    country = Country.objects.create(code="PK", name="Pakistan")
-    return Issuer.objects.create(country=country, name="Cabinet Division", slug="cabinet", kind="cabinet")
+from apps.notices.models import Notice
 
 
 @pytest.fixture
