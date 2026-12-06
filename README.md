@@ -100,7 +100,7 @@ sequenceDiagram
     W->>W: Size, type, magic bytes, active content, ClamAV
     W->>DB: Notice (draft) + SHA-256 + Revision
     W-->>K: archive_notice, extract_text
-    K->>K: Wayback snapshot; parse in sandbox (text or OCR)
+    K->>K: Wayback snapshot, then parse in sandbox (text or OCR)
     K->>DB: wayback_url, text
     R->>W: Send for review
     P->>W: Publish (must be a different person)
